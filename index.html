@@ -83,10 +83,16 @@ th{font-size:13px;color:var(--mut);font-weight:600}
 .stat .big{font-size:24px}
 .banner{background:#fff3cd;color:#5c4400;border-radius:14px;padding:12px 14px;margin:10px 0;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .banner button{background:#5c4400;color:#fff;border:0}
-nav{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
-nav button{background:none;border:0;border-radius:0;font-size:14px;min-height:58px;color:var(--mut)}
+nav{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav button{background:none;border:0;border-radius:0;font-size:13.5px;padding:8px 2px;min-height:58px;color:var(--mut)}
 nav button.on{color:var(--acc);background:none;font-weight:700;box-shadow:inset 0 3px 0 var(--acc)}
-.empty nav button[data-s=cal],.empty nav button[data-s=pat],.empty nav button[data-s=next]{visibility:hidden}
+.empty nav button[data-s=cal],.empty nav button[data-s=pat],.empty nav button[data-s=next],.empty nav button[data-s=plan]{visibility:hidden}
+.cd{justify-content:center;margin-top:8px}.cd .tag{margin:0}
+.msg{font-size:18px;line-height:1.5;padding:14px;background:var(--soft);border-radius:14px;margin-bottom:10px}
+a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:12px;text-decoration:none;font-size:15px;font-weight:700;background:#1f9d55;color:#fff}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+.pr:last-child{border-bottom:0}.pr .tag{margin:0;color:#fff}
+.ok{color:var(--fer);font-weight:700}
 dialog{border:0;border-radius:20px;padding:0;width:min(560px,94vw);max-height:88vh;overflow:auto;overscroll-behavior:contain;background:var(--card);color:var(--ink)}
 dialog::backdrop{background:#0008}
 dialog .in{padding:18px}
@@ -111,12 +117,13 @@ dialog .in{padding:18px}
 <header><h1>تقويمي</h1><span class="mut" id="hdDate"></span></header>
 
 <section id="s-today" class="on">
-<div id="setup" class="card" hidden><h2 style="margin-top:0">أول مرة</h2><div class="mut">ثلاث معلومات، وبعدها كل شي ينحسب. تقدر تغيّرها بعدين من «المزيد».</div>
+<div class="banner" id="instB" hidden><span>إنت فاتحه من المتصفح. عشان يتذكر بياناتك دايماً: زر المشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية»، وبعدها افتحه من الأيقونة بس.</span><button id="instX">تمام</button></div>
+<div id="setup" class="card" hidden><h2 style="margin-top:0">أول مرة</h2><div class="mut">ثلاث معلومات تدخلها مرة وحدة بس، وبعدها كل شي ينحسب وينحفظ. تقدر تغيّرها بعدين من «المزيد».</div>
 <label class="lbl" for="setDate">أول يوم من آخر دورة</label><input type="date" id="setDate">
 <label class="lbl" for="setL">طول الدورة (يوم)</label><input type="number" id="setL" min="20" max="45" value="30" style="width:7em">
 <label class="lbl" for="setP">مدة الدم (أيام)</label><input type="number" id="setP" min="2" max="10" value="7" style="width:7em">
 <div style="margin-top:14px"><button class="pri w" id="setGo">ابدأ</button></div>
-<div class="mut" style="margin-top:12px">عندك نسخة احتياطية؟ استرجعها من «المزيد».</div></div>
+<div class="mut" style="margin-top:12px">عندك رابطك الخاص أو نسخة احتياطية؟ افتح الرابط، أو استرجع النسخة من «المزيد».</div></div>
 
 <div id="todayMain">
 <div class="banner" id="bkBanner" hidden><span id="bkBannerTxt"></span><button id="bkBannerBtn">خذ نسخة</button></div>
@@ -124,10 +131,12 @@ dialog .in{padding:18px}
 <div class="big" id="phName"></div>
 <div class="sub" id="phSub"></div>
 <div class="pers" id="phPers"></div>
+<div class="chips cd" id="countd"></div>
 
 <div class="card"><h3>الأيام الجاية</h3><div class="week" id="week"></div><div class="mut" id="weekTip" style="margin-top:10px"></div></div>
 <div class="card"><h3>وش ممكن تحس اليوم</h3><div id="phExp"></div><div class="meters" id="meters"></div><div class="ev" id="phEv" style="margin-top:10px"></div></div>
 <div class="card"><h3>خطتك اليوم</h3><ul class="plan" id="plan"></ul><div id="likesToday"></div></div>
+<div class="card"><h3>رسالة اليوم</h3><div class="msg" id="msgT"></div><div class="row"><a class="btn" id="msgWa" href="#" target="_blank" rel="noopener">أرسلها واتساب</a><button id="msgCopy">انسخ</button><button id="msgNext">غيّرها</button></div><div class="mut" style="margin-top:8px">على حسب مرحلتها اليوم. عدّلها بأسلوبك قبل لا ترسلها. [خبرة عملية]</div></div>
 <div class="card"><h3>احتمال الحمل</h3><div id="ferTxt"></div></div>
 <div class="card"><h3>الحكم الشرعي</h3><div id="shTxt"></div></div>
 
@@ -146,6 +155,17 @@ dialog .in{padding:18px}
 <div class="mnav"><button id="mPrev" aria-label="الشهر السابق">السابق</button><b id="mTitle"></b><button id="mNext" aria-label="الشهر الجاي">الجاي</button></div>
 <div class="cal" id="cal" style="margin-top:10px"></div>
 <div class="card" id="calKey"></div>
+</section>
+
+<section id="s-plan">
+<h2>خطط</h2>
+<div class="card"><h3>شيّك على أيام سفرة أو مناسبة</h3><div class="mut">اختار من يوم إلى يوم، ويطلع لك وش متوقع فيها.</div>
+<div class="row" style="margin-top:10px"><label for="plA" style="width:2.5em">من</label><input type="date" id="plA" style="flex:1"></div>
+<div class="row" style="margin-top:8px"><label for="plB" style="width:2.5em">إلى</label><input type="date" id="plB" style="flex:1"></div>
+<div class="row" style="margin-top:10px"><input type="checkbox" id="plU" style="min-height:auto;width:22px;height:22px"><label for="plU">عمرة</label></div>
+<div style="margin-top:12px"><button class="pri w" id="plGo">شوف</button></div>
+<div id="plOut" style="margin-top:12px"></div></div>
+<div class="card" id="ramCard" hidden><h3>رمضان</h3><div id="ramOut"></div></div>
 </section>
 
 <section id="s-pat">
@@ -182,11 +202,12 @@ dialog .in{padding:18px}
 <div class="card"><h3>اللي تحبه</h3><div class="mut">أكلها، حلاها، مشروبها، ورداتها. تطلع لك في أيام الألم والحساسية.</div>
 <div class="row" style="margin-top:8px"><input id="likeIn" placeholder="مثلاً: شوكولاتة داكنة" style="flex:1"><button id="likeAdd">أضف</button></div><div id="likes" style="margin-top:10px"></div></div>
 <div class="card"><h3>قفل برمز</h3><div class="row"><input id="pinSet" type="password" inputmode="numeric" placeholder="رمز جديد" autocomplete="off" style="width:9em"><button id="pinSave">حفظ</button><button id="pinClear">إلغاء القفل</button></div><div class="mut" id="pinState" style="margin-top:6px"></div></div>
+<div class="card"><h3>رابطك الخاص</h3><div class="mut">التطبيق يحفظ بياناتك في الجوال مرتين، ويحطها بعد داخل رابط خاص فيك. إذا انمسح التطبيق أو بدّلت جوالك، افتح هالرابط وكل شي يرجع. احفظه في الملاحظات، و<b>لا ترسله لأحد</b> لأن فيه بياناتها.</div><div class="row" style="margin-top:10px"><button class="pri" id="lnkCopy">انسخ رابطك الخاص</button></div><div class="mut" id="lnkState" style="margin-top:8px"></div></div>
 <div class="card"><h3>نسخة احتياطية</h3><div class="mut" id="bkState"></div>
 <div class="row" style="margin-top:10px"><button class="pri" id="bkFile">احفظ ملف</button><button id="bkCopy">انسخ نص</button></div>
 <label class="lbl" for="bkFileIn">استرجع من ملف</label><input type="file" id="bkFileIn" accept=".json,.txt,application/json,text/plain">
 <label class="lbl" for="bk">أو الصق النص</label><textarea id="bk" class="code"></textarea><div class="row"><button id="bkIn">استرجع من النص</button></div></div>
-<div class="card"><h3>شلون تثبته على الآيفون</h3><div class="mut">افتح رابط التطبيق في سفاري، واضغط زر المشاركة، وبعدين «إضافة إلى الشاشة الرئيسية». البيانات في جوالك بس، وما تنرسل لأي مكان.</div></div>
+<div class="card"><h3>شلون تثبته على الآيفون</h3><div class="mut">افتح الرابط في سفاري، واضغط زر المشاركة، وبعدين «إضافة إلى الشاشة الرئيسية». وافتحه دايماً من الأيقونة: الأيقونة لها حفظ خاص فيها، غير سفاري وغير الواتساب. البيانات في جوالك بس، وما تنرسل لأي مكان.</div></div>
 
 <h2>العلم ورا الحساب</h2>
 <div class="card sci">
@@ -197,6 +218,8 @@ dialog .in{padding:18px}
 <p><b>الألم:</b> يبدأ مع الدم أو قبله بساعات، وأغلبه يخف خلال يوم، وأقصاه حوالي ٣ أيام. [دليل قوي] <a href="https://www.ncbi.nlm.nih.gov/books/NBK560834/" target="_blank" rel="noopener">StatPearls</a>. والحرارة على البطن خففت الألم في التجارب [دليل متوسط] <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6214933" target="_blank" rel="noopener">Jo 2018</a>، والرياضة كذلك بس جودة الدراسات منخفضة. <a href="https://www.cochrane.org/CD004142" target="_blank" rel="noopener">Cochrane 2019</a></p>
 <p><b>قبل الدورة:</b> حوالي ٣٠٪ من النساء أعراضهن تأثر على يومهن، وحوالي ٥٪ بشكل شديد، وتروح خلال أيام من نزول الدم. [دليل قوي] <a href="https://www.aafp.org/pubs/afp/issues/2024/1200/practice-guidelines-premenstrual-disorders" target="_blank" rel="noopener">ACOG 2024</a>. والأكل يزيد حوالي ١٧٠ سعرة باليوم بعد الإباضة. [دليل متوسط] <a href="https://pubmed.ncbi.nlm.nih.gov/39008822/" target="_blank" rel="noopener">Tucker 2024</a>. لكن تقلب المزاج مو ثابت عند كل النساء. <a href="https://pubmed.ncbi.nlm.nih.gov/23036262/" target="_blank" rel="noopener">Romans 2012</a></p>
 <p><b>الانتظام:</b> الطبيعي طول من ٢٤ إلى ٣٨ يوم، والفرق بين أقصر وأطول دورة ٧ إلى ٩ أيام بالكثير، والدم ٨ أيام بالكثير. [دليل قوي] <a href="https://www.merckmanuals.com/professional/multimedia/table/normal-menstrual-parameters" target="_blank" rel="noopener">FIGO عبر Merck</a></p>
+<p><b>الحديد:</b> المرأة من ١٩ إلى ٥٠ سنة تحتاج ١٨ ملغ حديد باليوم، والرجل ٨. والدورة الغزيرة من أسباب نقصه، والأكل اللي فيه فيتامين C يزيد امتصاصه. [دليل قوي] <a href="https://medlineplus.gov/ency/article/002422.htm" target="_blank" rel="noopener">MedlinePlus</a></p>
+<p><b>رمضان والعمرة:</b> الحائض ما تصلي ولا تصوم [«أَلَيْسَ إِذَا حَاضَتْ لَمْ تُصَلِّ وَلَمْ تَصُمْ»] البخاري ٣٠٤، وتقضي الصوم بس [«فَنُؤْمَرُ بِقَضَاءِ الصَّوْمِ وَلَا نُؤْمَرُ بِقَضَاءِ الصَّلَاةِ»] مسلم ٣٣٥، وتسوي كل المناسك إلا الطواف [«غَيْرَ أَنْ لَا تَطُوفِي بِالْبَيْتِ حَتَّى تَطْهُرِي»] البخاري ٣٠٥. وتواريخ رمضان من تقويم أم القرى، وممكن تفرق يوم حسب رؤية الهلال.</p>
 <p><b>الحكم الشرعي:</b> [«اصْنَعُوا كُلَّ شَيْءٍ إِلَّا النِّكَاحَ»] رواه مسلم ٣٠٢. ﴿فَإِذَا تَطَهَّرْنَ فَأْتُوهُنَّ مِنْ حَيْثُ أَمَرَكُمُ اللَّهُ﴾ البقرة ٢٢٢.</p>
 <p class="mut">الجدول تقدير من المتوسطات ومن سجلها. علاماتها وكلامها أصدق من أي حساب.</p>
 </div>
@@ -206,6 +229,7 @@ dialog .in{padding:18px}
 <nav id="nav">
 <button data-s="today" class="on">اليوم</button>
 <button data-s="cal">التقويم</button>
+<button data-s="plan">خطط</button>
 <button data-s="pat">نمطها</button>
 <button data-s="next">الجاية</button>
 <button data-s="more">المزيد</button>
@@ -216,7 +240,7 @@ dialog .in{padding:18px}
 <script>
 {
 const K='tq2',KOLD='tq1';
-const DEF={v:2,starts:[],ends:{},L:30,P:7,auto:true,logs:{},notes:{},pin:'',likes:[],mode:'avoid',lastBackup:0};
+const DEF={v:3,starts:[],ends:{},L:30,P:7,auto:true,logs:{},notes:{},pin:'',likes:[],mode:'avoid',lastBackup:0,ts:0,hideInst:false};
 const clone=o=>JSON.parse(JSON.stringify(o));
 const isD=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s);
 const clampN=(v,a,b,d)=>{v=Math.round(+v);return isFinite(v)&&v?Math.min(b,Math.max(a,v)):d};
@@ -230,7 +254,7 @@ function norm(o){
  if(!Array.isArray(S.likes))S.likes=[];S.likes=S.likes.filter(x=>typeof x==='string').slice(0,40);
  S.L=clampN(S.L,20,45,30);S.P=clampN(S.P,2,10,7);S.auto=S.auto!==false;
  if(!['avoid','conceive','none'].includes(S.mode))S.mode='avoid';
- S.pin=typeof S.pin==='string'?S.pin:'';S.lastBackup=+S.lastBackup||0;S.v=2;
+ S.pin=typeof S.pin==='string'?S.pin:'';S.lastBackup=+S.lastBackup||0;S.ts=+S.ts||0;S.hideInst=!!S.hideInst;S.v=3;
  return S;
 }
 let S=clone(DEF);
@@ -239,7 +263,29 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let tt;const toast=m=>{const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2600)};
 let saveOK=true;
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(S));saveOK=true}catch(e){saveOK=false;toast('ما قدر يحفظ في الجوال')}};
+const SA=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+const b64u=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const ub64u=t=>{t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';const s=atob(t),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u};
+async function enc(o){const j=JSON.stringify(o);try{if(window.CompressionStream){const st=new Blob([j]).stream().pipeThrough(new CompressionStream('deflate-raw'));return'z'+b64u(new Uint8Array(await new Response(st).arrayBuffer()))}}catch(e){}return'j'+b64u(new TextEncoder().encode(j))}
+async function dec(t){const k=t[0],u=ub64u(t.slice(1));if(k==='z'){const st=new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return JSON.parse(await new Response(st).text())}return JSON.parse(new TextDecoder().decode(u))}
+let dbP=null;const idb=()=>dbP||(dbP=new Promise((res,rej)=>{const r=indexedDB.open('taqweemi',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
+const idbGet=async k=>{const db=await idb();return new Promise(res=>{const q=db.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)})};
+const idbSet=async(k,v)=>{const db=await idb();return new Promise(res=>{const tx=db.transaction('kv','readwrite');tx.objectStore('kv').put(v,k);tx.oncomplete=()=>res(true);tx.onerror=()=>res(false)})};
+let idbOK=null,urlOK=false,ht;
+async function writeHash(){try{if(!S.starts.length)return;const p=await enc(S);history.replaceState(null,'',location.pathname+location.search+'#d='+p);urlOK=true}catch(e){urlOK=false}}
+const saveRaw=()=>{const j=JSON.stringify(S);try{localStorage.setItem(K,j);saveOK=true}catch(e){saveOK=false}
+ idbSet(K,j).then(r=>{idbOK=r;if(!saveOK&&!r)toast('ما قدر يحفظ في الجوال')}).catch(()=>{idbOK=false;if(!saveOK)toast('ما قدر يحفظ في الجوال')});
+ clearTimeout(ht);ht=setTimeout(writeHash,250)};
+const save=()=>{S.ts=Date.now();saveRaw()};
+async function boot(){
+ const cands=[];
+ try{const v=await idbGet(K);idbOK=true;if(v)cands.push(['idb',JSON.parse(v)])}catch(e){idbOK=false}
+ try{const m=location.hash.match(/[#&]d=([A-Za-z0-9_-]+)/);if(m)cands.push(['url',await dec(m[1])])}catch(e){}
+ const cur=S.starts.length?S.ts:-1;let best=null,src='';
+ for(const[k,c]of cands){if(c&&Array.isArray(c.starts)&&c.starts.length&&(+c.ts||0)>cur&&(!best||(+c.ts||0)>(+best.ts||0))){best=c;src=k}}
+ if(best){S=norm(best);saveRaw();if(src==='url')toast('رجّعت بياناتك من رابطك الخاص');lockUp();all()}
+ else if(S.starts.length)saveRaw();
+}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 
 const AD='٠١٢٣٤٥٦٧٨٩',ar=x=>String(x).replace(/\d/g,c=>AD[c]).replace(/\./g,'٫');
@@ -267,7 +313,7 @@ p1:{n:'بداية الدورة',s:'ألم',c:'var(--p1)',m:[4,1,2,1,3],
 p2:{n:'باقي الدورة',s:'دورة',c:'var(--p2)',m:[2,2,3,2,2],
  exp:'الألم يخف، والطاقة ترجع شوي شوي.',
  ev:'[خبرة عملية] مع أساس فسيولوجي.',
- plan:[['مشي خفيف مع بعض إذا تقدر','[دليل متوسط] الرياضة خففت ألم الدورة، بس جودة الدراسات منخفضة (Cochrane 2019)'],['سهرة رايقة أو طلعة خفيفة','[خبرة عملية]'],['القرب كله مسموح إلا الجماع','[شرعي] مسلم ٣٠٢']]},
+ plan:[['مشي خفيف مع بعض إذا تقدر','[دليل متوسط] الرياضة خففت ألم الدورة، بس جودة الدراسات منخفضة (Cochrane 2019)'],['سهرة رايقة أو طلعة خفيفة','[خبرة عملية]'],['القرب كله مسموح إلا الجماع','[شرعي] مسلم ٣٠٢'],['عشاها خلّه فيه حديد: لحم أو عدس أو سبانخ، ومعاه شي فيه فيتامين C مثل البرتقال أو الطماطم','[دليل قوي] المرأة تحتاج ١٨ ملغ حديد باليوم والرجل ٨، والدورة الغزيرة من أسباب نقصه، وفيتامين C يزيد امتصاصه (MedlinePlus)']]},
 f:{n:'بعد الطهر',s:'نشاط',c:'var(--f)',m:[0,4,4,3,1],
  exp:'الطاقة والمزاج يرتفعون مع ارتفاع الإستروجين، والرغبة تبدأ تزيد.',
  ev:'[دليل متوسط] الأثر موجود عند كثير من النساء، بس حجمه يختلف من وحدة لوحدة.',
@@ -289,10 +335,68 @@ late:{n:'متأخرة',s:'متأخرة',c:'var(--late)',m:[0,2,2,2,3],
  ev:'التوتر والسفر والمرض ممكن يأخرونها.',
  plan:[['لا تبين قلقك قدامها','[خبرة عملية] التوتر نفسه ممكن يأخرها'],['إذا زاد التأخير عن أسبوع، اختبار الحمل المنزلي يوضح','[دليل قوي]'],['إذا تكرر التأخير بدون سبب، تستاهل استشارة','[خبرة عملية]']]}
 };
-const TAGS=[['good','مزاجها حلو'],['init','بادرت'],['sens','حساسة'],['pain','ألم'],['tired','تعبانة'],['sex','لقاء']];
+const TAGS=[['good','مزاجها حلو'],['close','حنونة وقريبة'],['init','بادرت'],['sens','حساسة'],['pain','ألم'],['tired','تعبانة'],['head','صداع'],['crave','تشتهي حلا'],['sex','لقاء']];
 const TN=Object.fromEntries(TAGS);
 const FER=['أقل (مو صفر)','ممكن','عالي','عالي جداً'];
 const ORD=['p1','p2','f','ov','lu','pm'];
+
+const MSG={
+p1:['شلونج الحين؟ إذا تبين شي خبريني وأجيبه لج 🤍','ارتاحي اليوم ولا تشيلين هم شي، أنا موجود','الله يخفف عنج يا قلبي 🤍','تبين أجيب لج شي حار تشربينه؟ ☕'],
+p2:['عساج أحسن اليوم؟ 🤍','تبين نطلع مشوار خفيف ولا نقعد رايقين؟','اشتقت لسوالفج 😌'],
+f:['عندي فكرة طلعة حلوة هالأسبوع، وش رايج؟ 😍','خبريني عن يومج، وش سويتين؟','تبين نجرب مكان جديد مع بعض؟','ضحكتج في بالي من الصبح 😌'],
+ov:['أفكر فيج من الصبح ❤️','متى أشوفج؟ 😍','ما تدرين شكثر أحبج ❤️','الليلة أبيها لج وحدج 🌹'],
+lu:['وش رايج نسوي سهرة رايقة الليلة؟','الحمد لله إنج في حياتي 🤍','خبريني عن يومج، أبي أسمع منج'],
+pm:['إذا تعبانة اليوم لا تشيلين هم، أنا موجود 🤍','مقدّرج وايد، وأدري إن هالأيام متعبة','تبين شي أجيبه لج وأنا راجع؟'],
+late:['شلونج اليوم؟ 🤍','خبريني إذا تبين شي']};
+let mOff=0;const doy=()=>Math.floor(today()/864e5);
+function msgList(ph){const a=(MSG[ph]||MSG.lu).slice();if((ph==='p1'||ph==='p2'||ph==='pm')&&S.likes.length)a.push('تبين أجيب لج '+S.likes[(doy()+mOff)%S.likes.length]+'؟ 🤍');return a}
+function renderMsg(ph){const a=msgList(ph),m=a[((doy()+mOff)%a.length+a.length)%a.length];$('msgT').textContent=m;$('msgWa').href='https://wa.me/?text='+encodeURIComponent(m)}
+const HF=(()=>{try{const f=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{year:'numeric',month:'numeric',day:'numeric'});return/islamic/.test(f.resolvedOptions().calendar)?f:null}catch(e){return null}})();
+const hij=d=>{const p={};HF.formatToParts(d).forEach(x=>p[x.type]=x.value);return{y:parseInt(p.year||p.relatedYear),m:+p.month,d:+p.day}};
+const hijTxt=d=>{try{return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-arab',{day:'numeric',month:'long'}).format(d)}catch(e){return''}};
+let ramC=null,ramK='';
+function ramadans(){const t=today(),k=ks(t);if(ramK===k)return ramC;ramK=k;ramC=[];if(!HF)return ramC;let cur=null;
+ for(let i=-420;i<=420;i++){const d=add(t,i),h=hij(d);if(h.m===9){if(!cur){cur={a:d,b:d,y:h.y};ramC.push(cur)}else cur.b=d}else cur=null}
+ if(ramC.length&&ramC[0].a<=add(t,-420))ramC.shift();if(ramC.length&&ramC[ramC.length-1].b>=add(t,420))ramC.pop();return ramC}
+const inRam=d=>ramadans().some(r=>d>=r.a&&d<=r.b);
+const isH=ph=>ph==='p1'||ph==='p2';
+function runs(ds){const out=[];let a=null,b=null;for(const d of ds){if(b&&diff(b,d)===1)b=d;else{if(a)out.push(rg(a,b));a=b=d}}if(a)out.push(rg(a,b));return out.join('، ')}
+const plural=k=>k===1?'يوم':k===2?'يومين':k<=10?ar(k)+' أيام':ar(k)+' يوم';
+function countHTML(I,t){if(I.ph==='late')return'';const s=I.start,O=I.len-13,ev=[];const push=(d,x)=>{const k=diff(t,d);if(k>0)ev.push([k,x])};
+ push(add(s,I.P),'الطهر المتوقع');push(add(s,O-6),'الذروة');push(add(s,I.len-6),'الحساسية');push(nextStart(),'الدورة الجاية');
+ return ev.sort((a,b)=>a[0]-b[0]).map(([k,x])=>`<span class="tag">${x} بعد ${plural(k)}</span>`).join('')}
+function findClear(A,n){const t=today(),m=Math.min(C.u,3);let best=null;
+ for(let o=-30;o<=60;o++){const s=add(A,o);if(s<t)continue;let ok=true;for(let i=-m;i<n+m&&ok;i++)if(isH(info(add(s,i)).ph))ok=false;if(ok&&(!best||Math.abs(o)<Math.abs(best.o)))best={s,o}}
+ return best&&best.s}
+let plDone=false;
+function renderPlan(quiet){
+ const a=$('plA').value,b=$('plB').value||a;if(!isD(a)){if(!quiet)toast('اختر التاريخ');return}
+ let A=pd(a),B=pd(b);if(B<A)[A,B]=[B,A];const n=diff(A,B)+1;if(n>90){if(!quiet)toast('أقصى شي ٩٠ يوم');return}
+ const um=$('plU').checked,hd=[],ov=[],fe=[];let pm=0,rows='';
+ for(let i=0;i<n;i++){const d=add(A,i),I=info(d);if(isH(I.ph))hd.push(d);if(I.ph==='ov')ov.push(d);if(I.fer>=2)fe.push(d);if(I.ph==='pm')pm++;
+  rows+=`<div class="pr"><span>${fdw(d)}</span><span class="tag" style="background:${PH[I.ph].c}">${PH[I.ph].n}${I.fer>=2&&S.mode!=='none'?' · خصوبة':''}</span></div>`}
+ const sm=[];
+ sm.push(hd.length?`<b>فيها ${plural(hd.length)} دورة متوقعة:</b> ${runs(hd)}.`:'<b class="ok">ما فيها دورة متوقعة.</b>');
+ if(ov.length)sm.push(`أيام الذروة فيها: ${runs(ov)}.`);
+ if(pm)sm.push(`فيها ${plural(pm)} من أيام الحساسية، فخلّ البرنامج فيها خفيف.`);
+ if(S.mode==='avoid'&&fe.length)sm.push(`أيام خصوبة عالية: ${runs(fe)}.`);
+ if(um){if(hd.length){sm.push('الطواف ما يصير وهي حائض لين تطهر، وباقي المناسك عادي [«غَيْرَ أَنْ لَا تَطُوفِي بِالْبَيْتِ حَتَّى تَطْهُرِي»] (البخاري ٣٠٥).');const alt=findClear(A,n);if(alt)sm.push(`أقرب فترة بنفس الطول بعيدة عن الدورة المتوقعة: <b>${rg(alt,add(alt,n-1))}</b>.`)}
+  else sm.push('<span class="ok">مناسبة للعمرة: ما فيها دورة متوقعة.</span>')}
+ sm.push('<span class="mut">التوقع ممكن يتقدم أو يتأخر يومين أو ثلاث، فخلّ عندك مجال.</span>');
+ $('plOut').innerHTML=sm.map(x=>`<p style="margin:0 0 8px">${x}</p>`).join('')+`<div style="margin-top:8px">${rows}</div>`;plDone=true;
+}
+function renderRam(){
+ const R=ramadans(),t=today();if(!R.length){$('ramCard').hidden=true;return}
+ const nx=R.find(r=>r.b>=t),pv=R.filter(r=>r.b<t).pop();let h='';
+ if(nx){const n=diff(nx.a,nx.b)+1,hd=[];for(let i=0;i<n;i++){const d=add(nx.a,i);if(isH(info(d).ph))hd.push(d)}const now=t>=nx.a;
+  h+=`<p style="margin-top:0"><b>رمضان ${ar(nx.y)}${now?' (الحين)':''}:</b> من ${fdw(nx.a)} إلى ${fdw(nx.b)}${now?'':' · باقي '+plural(diff(t,nx.a))}.</p>`;
+  h+=hd.length?`<p>متوقع تفطر <b>${plural(hd.length)}</b>: ${runs(hd)}. وتقضيها بعد رمضان، قبل رمضان اللي بعده.</p>`:'<p class="ok">ما فيه دورة متوقعة في رمضان.</p>';
+  h+='<ul class="plan"><li>خلّ موضوع فطرها بينكم، ولا تعلّق عليه قدام أحد<small>[خبرة عملية]</small></li><li>في أيامها خلّ سحورها وفطورها معاكم عادي، لا تحس إنها برا الجو<small>[خبرة عملية]</small></li></ul>'}
+ if(pv&&C.st.length&&pd(C.st[0])<=pv.a){let o=0;const n=diff(pv.a,pv.b)+1;for(let i=0;i<n;i++){const I=info(add(pv.a,i));if(!I.pred&&isH(I.ph))o++}
+  if(o)h+=`<p><b>رمضان ${ar(pv.y)} اللي فات:</b> حسب السجل عليها حوالي ${plural(o)} قضاء، وهي أدرى بالعدد.</p>`}
+ h+='<p class="mut">الحائض ما تصلي ولا تصوم [«أَلَيْسَ إِذَا حَاضَتْ لَمْ تُصَلِّ وَلَمْ تَصُمْ»] (البخاري ٣٠٤)، وتقضي الصوم بس [«فَنُؤْمَرُ بِقَضَاءِ الصَّوْمِ وَلَا نُؤْمَرُ بِقَضَاءِ الصَّلَاةِ»] (مسلم ٣٣٥). التواريخ من تقويم أم القرى، وممكن تفرق يوم حسب رؤية الهلال.</p>';
+ $('ramOut').innerHTML=h;$('ramCard').hidden=false;
+}
 
 let C;
 function stats(){
@@ -393,6 +497,9 @@ function ferHTML(I){
  return h;
 }
 function shariaTxt(I,date){
+ const r=shariaTxt0(I,date);return(inRam(date)&&isH(I.ph))?r+' وفي رمضان ما تصوم هالأيام، وتقضيها بعدين (مسلم ٣٣٥).':r;
+}
+function shariaTxt0(I,date){
  const e=!I.pred&&S.ends[ks(I.start)];
  if(e){const ed=pd(e);if(date<ed)return'أيام الحيض: الجماع ممنوع لين تطهر وتغتسل، وكل القرب غيره مسموح (مسلم ٣٠٢).';if(diff(ed,date)===0)return'طهرت اليوم: بعد ما تغتسل يرجع كل شي حلال ﴿فَإِذَا تَطَهَّرْنَ فَأْتُوهُنَّ﴾ (البقرة ٢٢٢).';return'طهر: ﴿فَإِذَا تَطَهَّرْنَ فَأْتُوهُنَّ﴾ (البقرة ٢٢٢).'}
  if(I.ph==='late')return'متأخرة: إذا ما نزل دم فهي طاهر.';
@@ -422,6 +529,8 @@ function renderToday(){
  if(pr.init)pt.push(`بادرت أكثر في الأيام ${ar(pr.init.a)}–${ar(pr.init.b)}`);
  if(pr.sens)pt.push(`حساسة أكثر في الأيام ${ar(pr.sens.a)}–${ar(pr.sens.b)}`);
  $('phPers').innerHTML=pt.length?pt.map(x=>`<span class="tag">حسب سجلها: ${x}</span>`).join(''):'';
+ $('countd').innerHTML=countHTML(I,t);
+ renderMsg(I.ph);
  let w='',best=null;
  for(let i=0;i<7;i++){const dt=add(t,i),J=info(dt);w+=`<div class="${i===0?'t':''}" style="background:${PH[J.ph].c}">${WS[dt.getDay()]}<b>${ar(dt.getDate())}</b>${PH[J.ph].s}</div>`;if(!best&&i>0&&(J.ph==='f'||J.ph==='ov'))best=dt}
  $('week').innerHTML=w;
@@ -540,6 +649,7 @@ function renderSet(){
  document.querySelectorAll('#modeBox button').forEach(b=>b.classList.toggle('on',b.dataset.m===S.mode));
  $('modeNote').textContent=S.mode==='avoid'?'يبين لك أيام تجنّب العلاقة الكاملة.':S.mode==='conceive'?'يبين لك أحسن أيام للحمل.':'يبين المعلومات بس.';
  $('likes').innerHTML=S.likes.map((x,i)=>`<span class="tag like">${esc(x)}<button data-i="${i}" aria-label="حذف">✕</button></span>`).join('');
+ $('lnkState').textContent=(saveOK?'محفوظ في الجوال ✓':'الحفظ في الجوال ما اشتغل ✗')+(idbOK?' · نسخة ثانية في الجوال ✓':'')+(urlOK?' · داخل الرابط ✓':'')+(SA?' · مفتوح من الأيقونة ✓':' · مفتوح من المتصفح');
  $('pinState').textContent=S.pin?'القفل شغّال، ويقفل كل ما تطلع من التطبيق.':'ما فيه قفل.';
  $('bkState').textContent=S.lastBackup?'آخر نسخة: '+fd(new Date(S.lastBackup))+'. خذ نسخة مرة بالشهر على الأقل.':'ما خذيت نسخة للحين. البيانات في هالجوال بس، فلو انحذف التطبيق تضيع بدون نسخة.';
 }
@@ -548,10 +658,11 @@ function all(){
  const empty=!S.starts.length;
  document.body.classList.toggle('empty',empty);
  $('setup').hidden=!empty;$('todayMain').hidden=empty;
- $('hdDate').textContent=fdw(today());
+ const hj=hijTxt(today());$('hdDate').textContent=fdw(today())+(hj?' · '+hj:'');
+ $('instB').hidden=SA||S.hideInst;
  renderSet();
  if(empty)return;
- C=stats();renderToday();renderCal();renderNext();renderPat();
+ C=stats();renderToday();renderCal();renderNext();renderPat();renderRam();if(plDone)renderPlan(true);
 }
 
 function ics(){
@@ -576,7 +687,12 @@ function importText(txt){
 }
 
 $('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;all();document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='s-'+b.dataset.s));scrollTo(0,0)};
-$('setGo').onclick=()=>{const v=$('setDate').value;if(!isD(v)){toast('اختر التاريخ');return}if(pd(v)>today()){toast('التاريخ في المستقبل');return}S.starts=[v];S.L=clampN($('setL').value,20,45,30);S.P=clampN($('setP').value,2,10,7);save();all();toast('تم')};
+$('setGo').onclick=()=>{const v=$('setDate').value;if(!isD(v)){toast('اختر التاريخ');return}if(pd(v)>today()){toast('التاريخ في المستقبل');return}S.starts=[v];S.L=clampN($('setL').value,20,45,30);S.P=clampN($('setP').value,2,10,7);save();all();toast(SA?'تم، وانحفظ':'تم. الحين أضفه للشاشة الرئيسية عشان يتذكر')};
+$('instX').onclick=()=>{S.hideInst=true;saveRaw();$('instB').hidden=true};
+$('msgNext').onclick=()=>{mOff++;renderMsg(info(today()).ph)};
+$('msgCopy').onclick=()=>{const m=$('msgT').textContent;try{navigator.clipboard.writeText(m).then(()=>toast('انسخت'),()=>toast('حدد النص وانسخه'))}catch(e){toast('حدد النص وانسخه')}};
+$('plGo').onclick=()=>renderPlan(false);
+$('lnkCopy').onclick=async()=>{clearTimeout(ht);await writeHash();const u=location.href;try{await navigator.clipboard.writeText(u);toast('انسخ. احفظه في الملاحظات');S.lastBackup=Date.now();save();all()}catch(e){$('bk').value=u;toast('حدد الرابط من خانة النص وانسخه')}};
 $('startToday').onclick=()=>toggleStart(ks(today()));
 $('endToday').onclick=()=>toggleEnd(ks(today()));
 $('todayNote').oninput=e=>setNote(ks(today()),e.target.value);
@@ -606,8 +722,9 @@ $('icsGo').onclick=()=>{if(!S.starts.length)return;giveFile(ics(),'taqweemi.ics'
 const unlock=()=>{if(hsh($('pinIn').value.trim())===S.pin){$('lock').style.display='none';$('pinIn').value='';$('pinErr').textContent=''}else $('pinErr').textContent='الرمز غلط'};
 $('pinGo').onclick=unlock;$('pinIn').onkeydown=e=>{if(e.key==='Enter')unlock()};
 const lockUp=()=>{if(S.pin){$('lock').style.display='flex';try{$('sh').open&&$('sh').close()}catch(e){}}};
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')lockUp();else all()});
-lockUp();all();
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){clearTimeout(ht);writeHash();lockUp()}else all()});
+lockUp();all();boot();
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
 </body>
