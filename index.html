@@ -338,6 +338,58 @@ main.enter{animation:appIn .6s var(--ease) both}
 @media(prefers-color-scheme:dark){#gd.th-s #gdBody,#gd.th-s .gd-top{background:#2b241a;color:#eadcc0}#gd.th-s .gdc blockquote,#gd.th-s .gdc .case{background:#3a3022}}
 .grec-t{display:block;width:100%;text-align:start;min-height:auto;line-height:1.5;padding:12px 14px;border:0;border-radius:16px;background:linear-gradient(135deg,rgba(255,79,139,.12),rgba(168,85,247,.12));margin-top:6px}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}body::before{animation:none}}
+
+/* ---------- v7 smart ---------- */
+.rr-w{padding:2px 16px 0}
+#ringR{width:100%;-webkit-appearance:none;appearance:none;height:6px;border-radius:9px;background:var(--line);outline:none;margin:4px 0;min-height:auto;padding:0;border:0}
+#ringR::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#ff4f8b,#a855f7);border:3px solid #fff;box-shadow:0 3px 10px rgba(255,79,139,.45)}
+#ringR::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#ff4f8b;border:3px solid #fff}
+.rr-h{font-size:12px;color:var(--mut);text-align:center}
+.scrubI{margin:8px 0 2px;padding:12px 14px;border-radius:18px;background:var(--soft);text-align:center;animation:up .3s var(--ease)}
+.scrubI b{font-size:17px}
+.scrubI .chips{justify-content:center;margin-top:6px}
+#ring path[data-d]{cursor:pointer}
+#ring path.sel{stroke:var(--ink);stroke-width:3.5}
+.pchip{display:inline-flex;align-items:center;gap:4px;border-radius:99px;padding:3px 10px;font-size:13px;background:var(--card);border:1px solid var(--line)}
+.fcg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.fct{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 0 6px;min-height:auto;border-radius:15px;background:var(--soft);border:0;border-top:4px solid var(--c);font-size:12px;line-height:1.3}
+.fct b{font-size:15px}.fct .em{font-size:20px;line-height:1.2}.fct i{font-style:normal;font-size:11px;color:var(--mut)}
+.fct.on{color:var(--ink);background:var(--card);box-shadow:0 0 0 2px var(--acc),var(--shadow);transform:translateY(-2px)}
+.fcd{margin-top:10px;padding:12px;border-radius:16px;background:var(--soft);animation:up .3s var(--ease)}
+.pbar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.pbar .bar{height:8px}
+.cf{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:1px 9px;margin-inline-start:6px;vertical-align:1px}
+.cf.ok{background:#dcefdc;color:#1e5a1e}.cf.mid{background:#fff1cc;color:#7a5600}.cf.no{background:var(--soft);color:var(--mut)}
+.lay{margin:10px 0 2px;justify-content:center}
+.lay button{font-size:13px;min-height:38px;padding:6px 12px}
+.cal button .pv{position:absolute;bottom:2px;left:0;right:0;font-size:10px;font-weight:700;line-height:1;opacity:.95}
+.cal button .st{position:absolute;top:-6px;right:-4px;font-size:13px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+.cal button.dim{opacity:.38}
+.prob{margin:12px 0;padding:12px 14px;border-radius:16px;background:var(--soft)}
+.prob h3{margin:0 0 6px}
+.bestL{display:flex;align-items:flex-end;gap:3px;height:110px;margin:12px 0 4px;padding-top:6px}
+.bestL button{flex:1;min-width:0;min-height:0;padding:0;border:0;border-radius:7px 7px 3px 3px;background:var(--c);opacity:.9;transition:height .5s var(--ease)}
+.bestL button.on{outline:2px solid var(--ink);outline-offset:1px;opacity:1}
+.btop{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:16px;margin:8px 0;background:var(--soft)}
+.btop .rk{flex:0 0 auto;width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:var(--grad);color:#fff;font-weight:800}
+.btop b{display:block}.btop small{color:var(--mut)}
+.iiL li{list-style:none;display:flex;gap:8px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.iiL{padding:0;margin:6px 0}
+.csiQ{margin:12px 0}.csiQ .chips button{font-size:13px;min-height:38px;padding:6px 10px}
+.spark{display:flex;align-items:flex-end;gap:6px;height:80px;margin:10px 0 2px}
+.spark div{flex:1;border-radius:8px 8px 3px 3px;background:var(--grad);position:relative;min-height:4px}
+.spark div span{position:absolute;top:-17px;left:0;right:0;text-align:center;font-size:11px;color:var(--mut)}
+.spkL{display:flex;gap:6px}.spkL span{flex:1;text-align:center;font-size:11px;color:var(--mut)}
+.pnb{flex:1;font-size:15px}
+.fc3d{perspective:1000px;margin:10px 0}
+.fc-in{position:relative;min-height:190px;transition:transform .6s var(--ease);transform-style:preserve-3d}
+.fc3d.flip .fc-in{transform:rotateY(180deg)}
+.fc-f,.fc-b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;padding:18px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.fc-f{background:linear-gradient(140deg,#3b0d2a,#8a1d5c 55%,#ff4f8b);color:#fff}
+.fc-b{background:var(--soft);transform:rotateY(180deg);font-size:18px;line-height:1.6}
+.fc-f small,.fc-b small{opacity:.8;font-size:12px}
+.fc-f b{font-size:20px;margin:6px 0}
+.tchart{width:100%;height:auto;margin-top:6px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -370,6 +422,7 @@ main.enter{animation:appIn .6s var(--ease) both}
 <div id="alerts"></div>
 <div class="hero" id="hero">
 <svg id="ring" viewBox="0 0 300 300" role="img" aria-label="حلقة الدورة الحالية"></svg>
+<div class="rr-w"><input type="range" id="ringR" min="1" max="30" value="1" aria-label="اسحب تشوف أي يوم في الدورة"><div class="rr-h" id="rrH">اسحب أو اضغط على الحلقة تشوف أي يوم 👆</div><div id="scrubI" class="scrubI" hidden></div></div>
 <div class="big" id="phName"></div>
 <div class="sub" id="phSub"></div>
 <div class="pers" id="phPers"></div>
@@ -377,12 +430,14 @@ main.enter{animation:appIn .6s var(--ease) both}
 </div>
 
 <div class="card"><h3>🗓️ الأيام الجاية</h3><div class="week" id="week"></div><div class="mut" id="weekTip" style="margin-top:10px"></div></div>
+<div class="card"><h3>🔮 توقع أيامها الجاية</h3><div class="mut" id="fcNote" style="margin-bottom:8px"></div><div class="fcg" id="fcG"></div><div id="fcD"></div></div>
 <div class="card"><h3>💭 وش ممكن تحس اليوم</h3><div id="phExp"></div><div class="meters" id="meters"></div><div class="ev" id="phEv" style="margin-top:10px"></div><div id="moodNow" style="margin-top:8px"></div></div>
 <div class="card"><h3>✅ خطتك اليوم</h3><ul class="plan" id="plan"></ul><div id="likesToday"></div></div>
 <div class="card"><h3>💌 رسالة اليوم</h3><div class="msg" id="msgT"></div><div class="row"><a class="btn" id="msgWa" href="#" target="_blank" rel="noopener">أرسلها واتساب</a><button id="msgCopy">انسخ</button><button id="msgNext">غيّرها</button></div><div class="mut" style="margin-top:8px">على حسب مرحلتها اليوم. عدّلها بأسلوبك قبل لا ترسلها. [خبرة عملية]</div></div>
 <div class="card"><h3>💡 فكرة اليوم</h3><div id="ideaT"></div></div>
 <div class="card"><h3>🎯 مهارة اليوم</h3><div id="skT"></div></div>
 <div class="card"><h3>📖 من الدليل</h3><div id="gdRec"></div></div>
+<div class="card" id="srsCard"><h3>🧠 مراجعة اليوم</h3><div id="srsT"></div></div>
 <div class="card"><h3>❓ سؤال اليوم</h3><div class="msg" id="qT"></div><label class="lbl" for="qA">جوابها (اختياري)</label><textarea id="qA" placeholder="اكتب جوابها عشان تتذكره"></textarea><div class="row" style="margin-top:8px"><button id="qNext">غيّره</button></div><div class="mut" style="margin-top:8px">في أيام نشاطها وهدوئها أسئلة أعمق، وفي أيام تعبها أسئلة خفيفة. [دليل متوسط] الأسئلة الشخصية المتدرجة زادت القرب بين الناس في التجارب (⁦Aron 1997⁩).</div></div>
 <div class="card"><h3>🌿 احتمال الحمل</h3><div id="ferTxt"></div></div>
 <div class="card"><h3>🕌 الحكم الشرعي</h3><div id="shTxt"></div></div>
@@ -391,6 +446,8 @@ main.enter{animation:appIn .6s var(--ease) both}
 <div class="lbl" style="margin-top:0">مزاجها اليوم</div><div class="chips mood" id="todayMood"></div>
 <div class="lbl">وش لاحظت</div><div class="chips" id="todayTags"></div>
 <details class="hdbox"><summary id="hdSumm">تقييم الأيام الصعبة (اختياري)</summary><div id="todayHd"></div></details>
+<details class="hdbox"><summary>🔬 اختبار الإباضة والحرارة (اختياري)</summary><div id="todayLB"></div></details>
+<div class="lbl">⚖️ لحظات اليوم بينكم</div><div class="row" id="pnRow"></div>
 <label class="lbl" for="todayNote">ملاحظة</label><textarea id="todayNote" placeholder="أي شي تبي تتذكره عن اليوم"></textarea>
 <div class="row" style="margin-top:12px"><button class="pri" id="startToday">الدورة بدت اليوم</button><button id="endToday">طهرت اليوم</button></div></div>
 
@@ -402,6 +459,7 @@ main.enter{animation:appIn .6s var(--ease) both}
 <section id="s-cal">
 <div class="phero" data-k="cal"><div class="phi">📅</div><div><h2>التقويم</h2><div class="phs" id="phs-cal"></div></div></div>
 <div class="mnav"><button id="mPrev" aria-label="الشهر السابق">→ السابق</button><b id="mTitle"></b><button id="mNext" aria-label="الشهر الجاي">الجاي ←</button></div>
+<div class="chips lay" id="calLay"><button data-l="ph">🎨 المراحل</button><button data-l="st">🔴 احتمال الدورة</button><button data-l="fe">🌿 احتمال الحمل</button><button data-l="md">😊 مزاجها المتوقع</button></div>
 <div class="cal" id="cal" style="margin-top:10px"></div>
 <div class="card" id="calKey"></div>
 </section>
@@ -441,6 +499,8 @@ main.enter{animation:appIn .6s var(--ease) both}
 <div class="row" style="margin-top:10px"><input type="checkbox" id="icsDisc" checked style="min-height:auto;width:22px;height:22px"><label for="icsDisc">عناوين مخفية (رموز بس: 🔴 💗 🟣 🌿)</label></div>
 <div class="row" style="margin-top:10px"><button class="pri" id="icsGo">أضف ٦ دورات للتقويم</button></div>
 <div class="mut" style="margin-top:8px">إذا ما فتح التقويم من التطبيق، افتح التطبيق من سفاري وجرّب مرة ثانية.</div></div>
+<div class="card" data-seg="best"><h3>🏆 أفضل يوم</h3><div class="mut">اختار وش ناوي، ويرتب لك الأيام الجاية من الأنسب للأقل، على حسب مرحلتها وسجلها.</div><div class="lbl">وش ناوي؟</div><div class="chips" id="bpK"></div><div class="lbl">خلال</div><div class="chips" id="bpR"><button data-r="7">أسبوع</button><button data-r="14">أسبوعين</button><button data-r="30">شهر</button></div><div id="bpOut" style="margin-top:8px"></div></div>
+<div class="card" data-seg="ii"><h3>🎯 خططي: إذا… بسوي…</h3><div class="mut">خطة صغيرة تحددها من الحين، وتطلع لك في «خطتك اليوم» في الأيام اللي تناسبها.</div><ul class="iiL" id="iiL"></ul><label class="lbl" for="iiA">إذا…</label><input id="iiA" placeholder="مثلاً: تضايقت أو عصبت" style="width:100%"><label class="lbl" for="iiB">بسوي…</label><input id="iiB" placeholder="مثلاً: أسمعها للآخر قبل لا أرد" style="width:100%"><div class="lbl">متى تطلع لك؟</div><div class="chips" id="iiW"></div><div style="margin-top:10px"><button class="pri" id="iiAdd">أضف الخطة</button></div><div class="lbl">أفكار جاهزة</div><div id="iiP"></div><div class="mut" style="margin-top:8px">[دليل قوي] خطط «إذا… بسوي…» زادت تحقيق الأهداف بتأثير متوسط إلى كبير في ٩٤ اختبار (Gollwitzer و Sheeran 2006).</div></div>
 </section>
 
 <section id="s-pat">
@@ -452,6 +512,9 @@ main.enter{animation:appIn .6s var(--ease) both}
 <div class="card" data-seg="ana"><h3>✨ نمطها الشخصي</h3><div id="persList"></div></div>
 <div class="card" data-seg="num"><h3>🗺️ خريطة السجل حسب يوم الدورة</h3><div class="scroll"><div class="heat" id="heat"></div></div><div class="mut" style="margin-top:8px">كل ما كان المربع أغمق، تكرر الشي أكثر في هذا اليوم من الدورة. نفس طريقة السجل اليومي اللي يستخدمها الأطباء لتقييم أعراض ما قبل الدورة.</div></div>
 <div class="card" data-seg="num"><h3>📏 أطوال الدورات</h3><div id="cycBars"></div></div>
+<div class="card" data-seg="num"><h3>🌡️ حرارة الصبح</h3><div id="tempC"></div></div>
+<div class="card" data-seg="rel"><h3>💞 مقياس الرضا الشهري</h3><div id="csiBox"></div></div>
+<div class="card" data-seg="rel"><h3>⚖️ اللحظات الحلوة والصعبة</h3><div id="pnSum"></div></div>
 <div class="card" data-seg="log"><h3>🗂️ التواريخ المسجلة</h3><div id="hist"></div>
 <label class="lbl" for="addStart">أضف بداية دورة قديمة</label><div class="row"><input type="date" id="addStart"><button id="addStartBtn">أضف</button></div></div>
 </section>
@@ -490,7 +553,7 @@ main.enter{animation:appIn .6s var(--ease) both}
 <p><b>سؤال اليوم:</b> أزواج غرباء سألوا بعض أسئلة شخصية متدرجة، وحسّوا بقرب أكثر من اللي سألوا أسئلة سطحية. [دليل متوسط] <a href="https://doi.org/10.1177/0146167297234003" target="_blank" rel="noopener">Aron 1997</a></p>
 <p><b>مزاجها:</b> التطبيق ما يفترض شي عن مزاجها. يحسبه من اللي تسجله إنت بس، ويطلع النمط بعد دورتين على الأقل.</p>
 <p><b>الحكم الشرعي:</b> [«اصْنَعُوا كُلَّ شَيْءٍ إِلَّا النِّكَاحَ»] رواه مسلم ٣٠٢. ﴿فَإِذَا تَطَهَّرْنَ فَأْتُوهُنَّ مِنْ حَيْثُ أَمَرَكُمُ اللَّهُ﴾ البقرة ٢٢٢.</p>
-<p class="mut">الجدول تقدير من المتوسطات ومن سجلها. علاماتها وكلامها أصدق من أي حساب.</p>
+<p><b>اليوم المتوقع والاحتمال:</b> التطبيق يعطيك يوم محدد للدورة الجاية، وهو أرجح يوم. ويحسبه بطريقة إحصائية (Bayesian): يبدأ من الطول اللي دخلته، ويتعدل مع كل دورة تسجلها. الدورات الأحدث وزنها أكبر، والدورة الشاذة ما تخرب الحساب. وجنب اليوم المحدد يعطيك احتمال إنها تبدأ فيه بالضبط، والفترة اللي غالباً تبدأ فيها (٨ من ١٠ مرات). [خبرة عملية] طريقة حساب، مو نتيجة دراسة.</p><p><b>احتمال الحمل لكل يوم:</b> في دراسة على ٢٢١ امرأة، احتمال الحمل من علاقة في يوم واحد كان: قبل الإباضة بـ٥ أيام ١٠٪، بـ٤ أيام ١٦٪، بـ٣ أيام ١٤٪، بيومين ٢٧٪، بيوم ٣١٪، ويوم الإباضة ٣٣٪، وبعدها تقريباً صفر. والتطبيق يضرب هالأرقام في احتمال كل يوم إنه يوم الإباضة. [دليل قوي] <a href="https://pubmed.ncbi.nlm.nih.gov/7477165/" target="_blank" rel="noopener">Wilcox 1995</a></p><p><b>اختبار الإباضة والحرارة:</b> إذا طلع اختبار الإباضة إيجابي، الإباضة غالباً خلال ٢٤ إلى ٣٦ ساعة. وإذا ارتفعت حرارتها الصبح ٣ أيام ورا بعض، فغالباً الإباضة صارت. والارتفاع عادة أقل من ٠٫٣ درجة. التطبيق يقارن كل ٣ أيام بأعلى حرارة في الست أيام اللي قبلها. ومن هالتسجيل يتعلم طول المرحلة بعد الإباضة عندها هي، ويعدّل كل الحسابات عليها. [دليل متوسط] <a href="https://medlineplus.gov/ency/article/007062.htm" target="_blank" rel="noopener">MedlinePlus</a>، <a href="https://my.clevelandclinic.org/health/articles/21065-basal-body-temperature" target="_blank" rel="noopener">Cleveland Clinic</a></p><p><b>«نمط حقيقي ولا صدفة؟»:</b> أيام الدورة تنحسب كدائرة، وتتجمع تسجيلاتها ويطلع اختبار إحصائي (Rayleigh) يقول إذا تجمعها في أيام معينة حقيقي أو ممكن صدفة. والفرق بين قبل الدورة وبعد الطهر ينفحص باختبار تبديل (٢٠٠٠ مرة). [خبرة عملية] طرق إحصائية معروفة.</p><p><b>التوقع:</b> يحسب احتمال كل شي من سجلها في نفس أيام الدورات اللي فاتت. وإذا السجل قليل، يرجع للمعدل العام للمرحلة، وكل ما سجلت أكثر صار التوقع عليها هي أكثر.</p><p><b>بطاقات المراجعة:</b> العبارات من ملحق أ في الدليل، وترجع لك بمواعيد تتباعد كل ما حفظتها (خوارزمية SM-2). [دليل قوي] التكرار المتباعد يثبت الحفظ أكثر من التكرار ورا بعض، في مراجعة لـ٣١٧ تجربة (<a href="https://pubmed.ncbi.nlm.nih.gov/16719566/" target="_blank" rel="noopener">Cepeda وزملاؤه 2006</a>).</p><p><b>مقياس الرضا:</b> ٤ أسئلة من مقياس CSI-4، والمجموع من ٠ إلى ٢١. أقل من ١٣٫٥ يعني فيه عدم رضا واضح. [دليل قوي] Funk و Rogge 2007. الترجمة العربية مو مقننة، فخذه كمؤشر لكم.</p><p><b>اللحظات الحلوة والصعبة:</b> الأزواج المستقرين عندهم حوالي ٥ تفاعلات إيجابية مقابل كل تفاعل سلبي، وهالنسبة أصلاً مقاسة وقت نقاشات الخلاف. [دليل متوسط] أبحاث Gottman</p><p class="mut">الجدول تقدير من المتوسطات ومن سجلها. علاماتها وكلامها أصدق من أي حساب.</p>
 </div>
 </section>
 </main>
@@ -510,7 +573,7 @@ main.enter{animation:appIn .6s var(--ease) both}
 <script>
 {
 const K='tq2',KOLD='tq1';
-const DEF={v:3,starts:[],ends:{},L:30,P:7,auto:true,logs:{},notes:{},pin:'',likes:[],mode:'avoid',lastBackup:0,ts:0,hideInst:false,prof:{},occ:[],mood:{},ans:{},hd:{},gpos:null,gfs:17,gread:{},gbm:[],gth:'a'};
+const DEF={v:3,starts:[],ends:{},L:30,P:7,auto:true,logs:{},notes:{},pin:'',likes:[],mode:'avoid',lastBackup:0,ts:0,hideInst:false,prof:{},occ:[],mood:{},ans:{},hd:{},gpos:null,gfs:17,gread:{},gbm:[],gth:'a',lh:{},bbt:{},srs:{},srsN:null,ii:[],csi:{},pn:{},calL:'ph'};
 const clone=o=>JSON.parse(JSON.stringify(o));
 const isD=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s);
 const clampN=(v,a,b,d)=>{v=Math.round(+v);return isFinite(v)&&v?Math.min(b,Math.max(a,v)):d};
@@ -530,6 +593,14 @@ function norm(o){
  {const g={};if(S.gread&&typeof S.gread==='object')for(const k in S.gread){const v=Math.round(+S.gread[k]);if(/^\d+$/.test(k)&&v>0)g[k]=Math.min(100,v)}S.gread=g}
  S.gbm=Array.isArray(S.gbm)?S.gbm.filter(b=>b&&Number.isInteger(b.c)).slice(-40).map(b=>({c:b.c,y:Math.max(0,+b.y||0),h:String(b.h||'').slice(0,90),t:+b.t||0})):[];
  S.gth=S.gth==='s'?'s':'a';
+ for(const k of['lh','bbt','srs','csi','pn'])if(!S[k]||typeof S[k]!=='object'||Array.isArray(S[k]))S[k]={};
+ for(const k in S.lh)if(!isD(k)||(S.lh[k]!==0&&S.lh[k]!==1))delete S.lh[k];
+ for(const k in S.bbt){const v=+S.bbt[k];if(!isD(k)||!(v>=35&&v<=38.5))delete S.bbt[k];else S.bbt[k]=Math.round(v*100)/100}
+ for(const k in S.pn){const a=S.pn[k];if(!isD(k)||!Array.isArray(a)||a.length!==2)delete S.pn[k];else S.pn[k]=a.map(x=>Math.max(0,Math.min(99,Math.round(+x)||0)))}
+ for(const k in S.csi){const o=S.csi[k];if(!/^\d{4}-\d{2}$/.test(k)||!o||typeof o!=='object')delete S.csi[k]}
+ for(const k in S.srs){const c=S.srs[k];if(!c||typeof c!=='object'||!isD(c.due))delete S.srs[k]}
+ S.ii=Array.isArray(S.ii)?S.ii.filter(x=>x&&x.a&&x.b).slice(0,30).map(x=>({id:String(x.id||Math.random()),a:String(x.a).slice(0,120),b:String(x.b).slice(0,160),w:['all','hard','pm','good','lu'].includes(x.w)?x.w:'all'})):[];
+ S.calL=['ph','st','fe','md'].includes(S.calL)?S.calL:'ph';
  S.gpos=S.gpos&&Number.isInteger(S.gpos.c)?{c:S.gpos.c,y:Math.max(0,+S.gpos.y||0)}:null;
  for(const k in S.prof)if(typeof S.prof[k]!=='string'||!S.prof[k].trim())delete S.prof[k];else S.prof[k]=S.prof[k].slice(0,120);
  for(const k in S.mood){const v=+S.mood[k];if(!isD(k)||!(v>=1&&v<=5))delete S.mood[k];else S.mood[k]=Math.round(v)}
@@ -643,7 +714,7 @@ const inRam=d=>ramadans().some(r=>d>=r.a&&d<=r.b);
 const isH=ph=>ph==='p1'||ph==='p2';
 function runs(ds){const out=[];let a=null,b=null;for(const d of ds){if(b&&diff(b,d)===1)b=d;else{if(a)out.push(rg(a,b));a=b=d}}if(a)out.push(rg(a,b));return out.join('، ')}
 const plural=k=>k===1?'يوم':k===2?'يومين':k<=10?ar(k)+' أيام':ar(k)+' يوم';
-function countHTML(I,t){if(I.ph==='late')return'';const s=I.start,O=I.len-13,ev=[];const push=(d,x)=>{const k=diff(t,d);if(k>0)ev.push([k,x])};
+function countHTML(I,t){if(I.ph==='late')return'';const s=I.start,O=I.len-LUT(),ev=[];const push=(d,x)=>{const k=diff(t,d);if(k>0)ev.push([k,x])};
  const pi=personal().init;push(add(s,I.P),'الطهر المتوقع');push(add(s,pi?pi.a-1:O-6),pi?'ذروتها (من سجلها)':'الذروة');push(add(s,I.len-6),'الحساسية');push(nextStart(),'الدورة الجاية');
  return ev.sort((a,b)=>a[0]-b[0]).map(([k,x])=>`<span class="tag">${x} بعد ${plural(k)}</span>`).join('')}
 function findClear(A,n){const t=today(),m=Math.min(C.u,3);let best=null;
@@ -761,7 +832,7 @@ function hdStats(){const per={},blank=()=>({pre:[],post:[],preI:[[],[],[],[]],po
  if(good.length<2)return{n,ok:false,cyc:good.length,all};
  const pre=avg(all.pre),post=avg(all.post),high=good.filter(x=>avg(x.pre)>=7).length;
  const v=(pre-post>=2&&pre>=post*1.3)?'clear':(pre-post>=0.75)?'mild':'same';
- return{n,ok:true,cyc:good.length,pre,post,v,all,high}}
+ return{n,ok:true,cyc:good.length,pre,post,v,all,high,p:permP(all.pre,all.post)}}
 function renderHdSum(){const H=hdStats();let h='';
  if(!H.n){$('hdSum').innerHTML='<div class="mut">من «سجّل اليوم» افتح «تقييم الأيام الصعبة» وقيّم ٤ أشياء تلاحظها: عصبية، ضيق، قلق، تعب. بعد دورتين يقارن أسبوع قبل الدورة بأسبوع بعد الطهر، ويقول لك إذا تعبها مرتبط بالدورة أو لا. نفس فكرة السجل اليومي اللي يستخدمه الأطباء، بس مبسّط وما يشخّص.</div>';return}
  if(!H.ok){$('hdSum').innerHTML=`<div class="mut">عندك ${plural(H.n)} مسجل. التحليل يحتاج ٣ أيام قبل الدورة و٣ أيام بعد الطهر، في دورتين (عندك ${ar(H.cyc)} من ٢).</div>`;return}
@@ -769,19 +840,21 @@ function renderHdSum(){const H=hdStats();let h='';
  h+='<div class="mut"><span class="dot" style="background:var(--pm)"></span>قبل الدورة <span class="dot" style="background:var(--f);margin-inline-start:10px"></span>بعد الطهر</div>';
  h+=`<p style="margin:10px 0 0">${H.v==='clear'?`<b>تعبها يزيد بوضوح قبل الدورة:</b> ${ar(H.pre.toFixed(1))} من ١٢ قبلها، و${ar(H.post.toFixed(1))} بعد الطهر. فهالأيام خفّف عنها، ولا تاخذ شي على نفسك.`:H.v==='mild'?`تعبها يزيد شوي قبل الدورة: ${ar(H.pre.toFixed(1))} من ١٢ قبلها، و${ar(H.post.toFixed(1))} بعد الطهر.`:'<b>ما فيه فرق واضح</b> بين قبل الدورة وبعد الطهر. يعني تعبها غالباً له أسباب ثانية، مو الدورة.'}</p>`;
  if(H.high>=2)h+='<p class="mut" style="margin:8px 0 0">وإذا هالتعب يأثر على يومها كل شهر، تستاهل استشارة طبيبة، والقرار لها. [دليل قوي] حوالي ٥٪ من النساء أعراضهن قبل الدورة شديدة (ACOG).</p>';
- h+=`<div class="mut" style="margin-top:6px">من ${ar(H.cyc)} دورات. الرقم من ١٢ = مجموع الأربعة (كل واحد من ٠ إلى ٣).</div>`;
+ h+=`<div style="margin-top:6px">الفرق بين قبل وبعد: ${confTxt(H.p)}</div><div class="mut" style="margin-top:6px">من ${ar(H.cyc)} دورات. الرقم من ١٢ = مجموع الأربعة (كل واحد من ٠ إلى ٣).</div>`;
  $('hdSum').innerHTML=h}
 const phDays=()=>{const o={};phaseRanges(today(),C.L,C.P).forEach(r=>o[r.p]=(o[r.p]||0)+r.b-r.a+1);return o};
 function fightStats(){const f=[],m=[];for(const k in S.logs){const I=info(pd(k));if(I.pred||I.ph==='late')continue;if(S.logs[k].includes('fight'))f.push({k,ph:I.ph});if(S.logs[k].includes('makeup'))m.push(pd(k))}
  const by={};f.forEach(x=>by[x.ph]=(by[x.ph]||0)+1);let top=null;for(const p in by)if(!top||by[p]>by[top])top=p;
  const gaps=[];f.forEach(x=>{const d=pd(x.k),mk=m.filter(y=>y>=d&&diff(d,y)<=7).sort((a,b)=>a-b)[0];if(mk)gaps.push(diff(d,mk))});
  const pd_=phDays(),exp=top?pd_[top]/C.L:0,sh=top?by[top]/f.length:0;
- return{n:f.length,by,top,gaps,exp,sh,strong:f.length>=3&&sh>=exp*1.5&&sh>=0.4}}
+ const rl=f.length>=3?rayleigh(f.map(x=>info(pd(x.k)).d),f.map(x=>info(pd(x.k)).len)).p:1;
+ return{n:f.length,by,top,gaps,exp,sh,rl,strong:f.length>=3&&sh>=exp*1.5&&sh>=0.4}}
 function renderFtSum(){const F=fightStats();
  if(!F.n){$('ftSum').innerHTML='<div class="mut">من «سجّل اليوم» اختار «خلاف» يوم يصير، و«تصالحنا» يوم تتصالحون. بعد ٣ خلافات يطلع لك في أي أيام من دورتها تكثر، وينبهك قبلها بيومين.</div><div style="margin-top:8px"><button data-g="الفصل ٥">📖 اقرأ فصل الخلاف</button></div>';return}
  let h=ORD.filter(p=>F.by[p]).map(p=>`<div class="hb" style="grid-template-columns:6.5em minmax(0,1fr) 2.5em"><span>${PH[p].n}</span><div class="bar"><i style="width:${F.by[p]/F.n*100}%;background:${PH[p].c}"></i></div><span>${ar(F.by[p])}</span></div>`).join('');
  if(F.n<3)h+=`<p class="mut" style="margin:8px 0 0">مسجل ${F.n===1?'خلاف واحد':'خلافين'}. التحليل يحتاج ٣ على الأقل.</p>`;
  else h+=`<p style="margin:8px 0 0">${F.strong?`<b>أغلب خلافاتكم (${ar(Math.round(F.sh*100))}٪) في «${PH[F.top].n}»</b>، مع إن هالأيام ${ar(Math.round(F.exp*100))}٪ بس من الدورة. التطبيق بينبهك قبلها بيومين.`:'خلافاتكم موزعة على أيام الدورة، وما لها علاقة واضحة بمرحلتها.'}</p>`;
+ if(F.n>=3)h+=`<div style="margin-top:6px">تجمّع الخلافات في أيام معينة: ${confTxt(F.rl)}</div>`;
  if(F.gaps.length)h+=`<p class="mut" style="margin:6px 0 0">تتصالحون بالمتوسط خلال ${F.gaps.length&&avg(F.gaps)<0.5?'نفس اليوم':plural(Math.round(avg(F.gaps)))}.</p>`;
  h+='<div style="margin-top:8px"><button data-g="الفصل ٥">📖 اقرأ فصل الخلاف</button></div>';
  $('ftSum').innerHTML=h}
@@ -907,6 +980,196 @@ function gAddBm(){const b=$('gdBody'),br=b.getBoundingClientRect();let h=gMeta()
  for(const el of b.querySelectorAll('.gdc h2,.gdc h3')){if(el.getBoundingClientRect().top-br.top<=90)h=el.textContent.trim();else break}
  S.gbm.push({c:gCur,y:Math.round(b.scrollTop),h:h.slice(0,90),t:Date.now()});if(S.gbm.length>40)S.gbm.shift();saveRaw();toast('🔖 انحفظت العلامة')}
 
+/* ---------- v7 smart engine ---------- */
+const LUT=()=>(C&&C.lut)||13;
+const erf=x=>{const sg=Math.sign(x);x=Math.abs(x);const t=1/(1+0.3275911*x);return sg*(1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x))};
+const ncdf=z=>0.5*(1+erf(z/Math.SQRT2));
+const med=a=>{const b=a.slice().sort((x,y)=>x-y),n=b.length;return n?(n%2?b[(n-1)/2]:(b[n/2-1]+b[n/2])/2):0};
+const pct=p=>ar(Math.round(p*100))+'٪';
+function bayesLen(iv,L0){const k0=2,s0=2.5;if(!iv.length)return{m:L0,s:s0*Math.sqrt(1+1/k0),n:0};
+ const md=med(iv),mad=med(iv.map(x=>Math.abs(x-md)))||1,N=iv.length;
+ const w=iv.map((x,i)=>{const z=Math.abs(x-md)/(1.4826*mad);return Math.pow(.85,N-1-i)*(z<=2.5?1:2.5/z)});
+ const W=w.reduce((a,b)=>a+b,0),m=(k0*L0+iv.reduce((a,x,i)=>a+w[i]*x,0))/(k0+W);
+ const v=(k0*s0*s0+iv.reduce((a,x,i)=>a+w[i]*(x-m)**2,0))/(k0+W);
+ return{m,s:Math.max(0.8,Math.sqrt(v*(1+1/(k0+W)))),n:N}}
+function startDist(sd){const out=[],K=Math.ceil(3*sd)+1;for(let k=-K;k<=K;k++){const p=ncdf((k+.5)/sd)-ncdf((k-.5)/sd);if(p>0.002)out.push({k,p})}const T=out.reduce((a,b)=>a+b.p,0);out.forEach(o=>o.p/=T);return out}
+function range80(sd){let k=0;while(ncdf((k+.5)/sd)-ncdf((-k-.5)/sd)<0.8&&k<15)k++;return k}
+function pStart(date){const nx=nextStart();let p=0;const a=startDist(C.B.s).find(o=>o.k===diff(nx,date));if(a)p+=a.p;
+ const b=startDist(C.B.s*Math.SQRT2).find(o=>o.k===diff(add(nx,C.L),date));if(b)p+=b.p;return p}
+function lhIn(start,len){let m=0;for(const k in S.lh){if(S.lh[k]!==1)continue;const cd=diff(start,pd(k))+1;if(cd>=1&&cd<=len&&(!m||cd<m))m=cd}return m}
+function bbtArr(start,len){const a=[];for(const k in S.bbt){const cd=diff(start,pd(k))+1;if(cd>=1&&cd<=len+2)a.push([cd,S.bbt[k]])}return a.sort((x,y)=>x[0]-y[0])}
+function bbtShift(a){for(let i=6;i+2<a.length;i++){const cov=Math.max(...a.slice(i-6,i).map(x=>x[1]));if(a[i][1]>cov&&a[i+1][1]>cov&&a[i+2][1]>=cov+0.1)return{d:a[i][0],cov}}return null}
+function bbtIn(start,len){const r=bbtShift(bbtArr(start,len));return r?r.d:0}
+const WIL=[0.10,0.16,0.14,0.27,0.31,0.33];
+function ovDist(start,len,done){const lh=lhIn(start,len),bb=lh?0:bbtIn(start,len);
+ if(lh)return{src:'lh',d:[{o:lh,p:.15},{o:lh+1,p:.6},{o:lh+2,p:.25}]};
+ if(bb)return{src:'bbt',d:[{o:bb-2,p:.2},{o:bb-1,p:.6},{o:bb,p:.2}]};
+ const sd=done?C.lutSd:Math.sqrt(C.lutSd**2+C.B.s**2),c=len-C.lut,out=[],K=Math.ceil(3*sd)+1;
+ for(let k=-K;k<=K;k++){const p=ncdf((k+.5)/sd)-ncdf((k-.5)/sd);if(p>0.003)out.push({o:c+k,p})}return{src:'est',d:out}}
+function ferP(date){const I=info(date);if(I.ph==='late')return null;const done=date<pd(C.st[C.st.length-1]);const D=ovDist(I.start,I.len,done);let p=0;
+ for(const x of D.d){const r=I.d-x.o;if(r>=-5&&r<=0)p+=x.p*WIL[r+5]}return p}
+function ferTodayHTML(t){const p=ferP(t);if(p==null)return'';const I=info(t);let best=null;for(let d=1;d<=I.len;d++){const dt=add(I.start,d-1),q=ferP(dt);if(q!=null&&(!best||q>best.p))best={dt,p:q}}
+ const D=ovDist(I.start,I.len,false);
+ return`<div style="margin-bottom:8px"><b>اليوم بالأرقام: ${pct(p)}</b> <span class="mut">لو صارت علاقة كاملة اليوم بس</span>${best?`<br><span class="mut">أعلى يوم هالدورة: ${fdw(best.dt)} (${pct(best.p)})${D.src==='lh'?'، من اختبار الإباضة':D.src==='bbt'?'، من الحرارة':''}</span>`:''}</div>`}
+function rayleigh(days,lens){const n=days.length;if(n<3)return{p:1};let c=0,sn=0;days.forEach((d,i)=>{const a=2*Math.PI*(d-.5)/lens[i];c+=Math.cos(a);sn+=Math.sin(a)});
+ const R=Math.sqrt(c*c+sn*sn);return{p:Math.min(1,Math.exp(Math.sqrt(1+4*n+4*(n*n-R*R))-(1+2*n))),rb:R/n}}
+function permP(a,b,N=2000){if(a.length<2||b.length<2)return 1;const all=a.concat(b),na=a.length,tot=all.reduce((p,q)=>p+q,0),obs=avg(a)-avg(b);let r=42,c=0;
+ const rnd=()=>{r=r+0x6D2B79F5|0;let t=Math.imul(r^r>>>15,1|r);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};const x=all.slice();
+ for(let n=0;n<N;n++){for(let i=x.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));const tmp=x[i];x[i]=x[j];x[j]=tmp}let sa=0;for(let i=0;i<na;i++)sa+=x[i];if(sa/na-(tot-sa)/(x.length-na)>=obs-1e-9)c++}
+ return(c+1)/(N+1)}
+const confTxt=p=>p==null||p>=1?'':p<0.05?`<span class="cf ok">نمط حقيقي، ثقة ${ar(Math.min(99,Math.floor((1-p)*100)))}٪</span>`:p<0.2?'<span class="cf mid">محتمل، يبي تسجيل أكثر</span>':'<span class="cf no">ممكن صدفة للحين</span>';
+/* forecast */
+const FT=[['good','😊','مزاجها حلو',k=>(S.logs[k]||[]).some(t=>t==='good'||t==='close')||(S.mood[k]||0)>=4],
+ ['sens','🟣','حساسة',k=>(S.logs[k]||[]).includes('sens')||(S.mood[k]>0&&S.mood[k]<=2)],
+ ['tired','😴','تعبانة أو متألمة',k=>(S.logs[k]||[]).some(t=>t==='tired'||t==='pain'||t==='head')],
+ ['init','💗','تبادر',k=>(S.logs[k]||[]).includes('init')]];
+function obsDays(){const set=new Set([...Object.keys(S.logs).filter(k=>S.logs[k]&&S.logs[k].length),...Object.keys(S.mood),...Object.keys(S.hd)]),o=[];
+ for(const k of set){const I=info(pd(k));if(I.pred||I.ph==='late')continue;o.push({k,d:I.d,b:I.len-I.d,ph:I.ph})}return o}
+function fcDay(date,O){O=O||obsDays();const I=info(date);if(I.ph==='late')return null;const back=I.ph==='pm'||I.ph==='lu',key=back?I.len-I.d:I.d;
+ const near=O.filter(x=>Math.abs((back?x.b:x.d)-key)<=1),phO=O.filter(x=>x.ph===I.ph),r={n:O.length,ph:I.ph,t:{}};
+ for(const [id,,,f] of FT){const pA=(O.filter(x=>f(x.k)).length+1)/(O.length+2),pP=(phO.filter(x=>f(x.k)).length+4*pA)/(phO.length+4);r.t[id]=(near.filter(x=>f(x.k)).length+3*pP)/(near.length+3)}
+ const prior=1+PH[I.ph].m[2]*0.8,mP=phO.filter(x=>S.mood[x.k]),mN=near.filter(x=>S.mood[x.k]),pm=(mP.reduce((a,x)=>a+S.mood[x.k],0)+3*prior)/(mP.length+3);
+ r.mood=(mN.reduce((a,x)=>a+S.mood[x.k],0)+3*pm)/(mN.length+3);r.mn=O.filter(x=>S.mood[x.k]).length;return r}
+const moodEm=v=>MO[Math.max(0,Math.min(4,Math.round(v)-1))];
+let fcSel=-1;
+function renderFc(){const t=today(),O=obsDays(),enough=O.length>=10;
+ $('fcNote').textContent=enough?`من ${ar(O.length)} يوم سجلته. اضغط أي يوم للتفاصيل.`:`الحين التوقع من مرحلتها. بعد ١٠ أيام تسجيل (عندك ${ar(O.length)}) يصير على سجلها هي.`;
+ let h='';for(let i=0;i<7;i++){const dt=add(t,i),f=fcDay(dt,O),I=info(dt);if(!f){h+=`<button class="fct" data-i="${i}" style="--c:var(--late)"><small>${WS[dt.getDay()]}</small><b>${ar(dt.getDate())}</b><span class="em">❔</span></button>`;continue}
+  const top=FT.map(x=>[x,f.t[x[0]]]).sort((a,b)=>b[1]-a[1])[0];
+  h+=`<button class="fct ${fcSel===i?'on':''}" data-i="${i}" style="--c:${PH[I.ph].c}"><small>${i===0?'اليوم':WS[dt.getDay()]}</small><b>${ar(dt.getDate())}</b><span class="em">${moodEm(f.mood)}</span><i>${enough?top[0][1]+' '+pct(top[1]):esc(PH[I.ph].s||'')}</i></button>`}
+ $('fcG').innerHTML=h;$('fcD').innerHTML=fcSel>=0?fcDetail(add(t,fcSel),O):''}
+function fcDetail(dt,O){const f=fcDay(dt,O),I=info(dt);if(!f)return'';const ps=pStart(dt),fe=ferP(dt);
+ return`<div class="fcd"><b>${fdw(dt)}</b>، <span style="color:${PH[I.ph].c};font-weight:700">${PH[I.ph].n}</span>${I.pred?' (متوقع)':''}<div class="mut">مزاجها المتوقع: ${moodEm(f.mood)} ${ar(f.mood.toFixed(1))} من ٥</div>`+(f.n<10?'<div class="mut" style="margin-top:6px">احتمال كل شي (حلو، حساسة، تعبانة، تبادر) يطلع بعد ١٠ أيام تسجيل.</div>':
+  FT.map(([id,em,n])=>`<div class="pbar"><span>${em} ${n}</span><div class="bar"><i style="width:${Math.round(f.t[id]*100)}%;background:var(--acc)"></i></div><span>${pct(f.t[id])}</span></div>`).join(''))+
+  `<div class="chips" style="margin-top:6px">${ps>=0.01?`<span class="pchip">🔴 تبدأ الدورة ${pct(ps)}</span>`:''}${fe!=null&&fe>=0.01&&S.mode!=='none'?`<span class="pchip">🌿 حمل ${pct(fe)}</span>`:''}</div></div>`}
+/* ring scrub */
+function scrub(d){const t=today(),I=info(t),len=Math.max(I.len,I.d);d=Math.max(1,Math.min(len,d));const dt=add(I.start,d-1),J=info(dt);
+ document.querySelectorAll('#ring path.sel').forEach(p=>p.classList.remove('sel'));const pth=document.querySelector(`#ring path[data-d="${d}"]`);if(pth)pth.classList.add('sel');
+ $('ringNum').textContent=ar(d);$('ringSub').textContent=d===I.d?`من ${ar(I.len)} يوم`:fdw(dt);
+ const fe=ferP(dt),ps=pStart(dt),f=fcDay(dt);$('ringFer').textContent=fe!=null&&fe>=0.05&&S.mode!=='none'?'حمل '+pct(fe):'';
+ $('ringR').value=d;$('rrH').hidden=true;const si=$('scrubI');si.hidden=false;
+ si.innerHTML=`<b style="color:${PH[J.ph].c}">${PH[J.ph].n}</b> <span class="mut">${fdw(dt)}${d===I.d?'، اليوم':d<I.d?'، فات':'، باقي '+plural(d-I.d)}</span><div class="mut" style="margin-top:4px">${esc(PH[J.ph].exp)}</div>`+
+  `<div class="chips">${f?`<span class="pchip">${moodEm(f.mood)} مزاجها المتوقع</span>`:''}${fe!=null&&S.mode!=='none'?`<span class="pchip">🌿 حمل ${pct(fe)}</span>`:''}${ps>=0.01?`<span class="pchip">🔴 تبدأ ${pct(ps)}</span>`:''}<button class="pchip" id="scrubX">↩ رجوع لليوم</button></div>`;
+ $('scrubX').onclick=()=>{ringAn=true;renderToday()}}
+/* anomalies */
+function anomHTML(I,t){const out=[],last=pd(C.st[C.st.length-1]),c0=add(last,C.L),k=diff(c0,t);
+ if(k>=3&&1-ncdf((k+.5)/C.B.s)<0.05)out.push(`⏰ الدورة متأخرة ${plural(k)} عن المتوقع (${fd(c0)})، وهذا أكثر من المعتاد لها. إذا فيه احتمال حمل، اختبار الحمل يوضح. وإذا تكرر التأخير، تستاهل استشارة.`);
+ if(C.iv.length>=4&&I.d<=10&&!I.pred){const lv=C.iv[C.iv.length-1],pv=C.iv.slice(0,-1),m=avg(pv),sd=Math.sqrt(pv.reduce((a,b)=>a+(b-m)**2,0)/(pv.length-1))||1;
+  if(Math.abs(lv-m)>Math.max(4,2.5*sd))out.push(`📏 الدورة اللي فاتت كانت ${plural(lv)}، ${lv>m?'أطول':'أقصر'} من المعتاد لها (${ar(Math.round(m))} يوم). مرة وحدة عادي، وإذا تكرر يستاهل انتباه.`)}
+ const pe=S.ends[C.st[C.st.length-1]];if(pe){const bl=diff(last,pd(pe))+1;if(bl>8&&I.d<=14)out.push(`🩸 الدم هالمرة طوّل ${plural(bl)}، والطبيعي ٨ أيام بالكثير (FIGO). إذا تكرر، تستاهل استشارة.`)}
+ return out.length?`<div class="card alert">${out.map(x=>`<p style="margin:4px 0">${x}</p>`).join('')}</div>`:''}
+/* LH + BBT input */
+const nNum=v=>parseFloat(String(v).replace(/[٠-٩]/g,x=>'٠١٢٣٤٥٦٧٨٩'.indexOf(x)).replace('٫','.').replace(',','.'));
+function renderLB(el,key){if(!el)return;const lh=S.lh[key];
+ el.innerHTML=`<div class="lbl" style="margin-top:6px">اختبار الإباضة (LH)</div><div class="chips"><button data-lh="" class="${lh==null?'on':''}">ما سويت</button><button data-lh="0" class="${lh===0?'on':''}">سلبي</button><button data-lh="1" class="${lh===1?'on':''}">إيجابي ✓</button></div>`+
+  `<label class="lbl">حرارتها الصبح قبل لا تقوم (°م)</label><div class="row"><input inputmode="decimal" class="bbtIn" placeholder="مثلاً ٣٦٫٤٥" value="${S.bbt[key]!=null?ar(S.bbt[key].toFixed(2)):''}" style="width:9em"><span class="mut bbtOk"></span></div>`;
+ el.onclick=e=>{const b=e.target.closest('[data-lh]');if(!b)return;if(b.dataset.lh==='')delete S.lh[key];else S.lh[key]=+b.dataset.lh;save();renderLB(el,key);all()};
+ const inp=el.querySelector('.bbtIn');inp.onchange=()=>{const v=nNum(inp.value);if(inp.value.trim()===''){delete S.bbt[key];save();all();return}
+  if(v>=35&&v<=38.5){S.bbt[key]=Math.round(v*100)/100;save();el.querySelector('.bbtOk').textContent='✓ انحفظت';all()}else el.querySelector('.bbtOk').textContent='الرقم بين ٣٥ و٣٨٫٥'}}
+/* 5:1 */
+function renderPN(){const k=ks(today()),a=S.pn[k]||[0,0];
+ $('pnRow').innerHTML=`<button class="pnb" data-pn="0">💚 حلوة ${ar(a[0])}</button><button class="pnb" data-pn="1">💔 صعبة ${ar(a[1])}</button><button data-pn="u" aria-label="تراجع">↺</button>`;
+ $('pnRow').onclick=e=>{const b=e.target.closest('[data-pn]');if(!b)return;const c=(S.pn[k]||[0,0]).slice();if(b.dataset.pn==='u'){if(pnLast!=null&&c[pnLast]>0)c[pnLast]--;pnLast=null}else{c[+b.dataset.pn]++;pnLast=+b.dataset.pn}
+  if(c[0]||c[1])S.pn[k]=c;else delete S.pn[k];save();renderPN()}}
+let pnLast=null;
+function renderRel(){renderCsi();const t=today();let P=0,N=0;const wk=[];for(let w=3;w>=0;w--){let p=0,n=0;for(let i=0;i<7;i++){const a=S.pn[ks(add(t,-(w*7+i)))];if(a){p+=a[0];n+=a[1]}}wk.push([p,n]);if(w===0){P=p;N=n}}
+ if(!Object.keys(S.pn).length){$('pnSum').innerHTML='<div class="mut">من «سجّل اليوم» اضغط 💚 على كل لحظة حلوة بينكم، و💔 على كل لحظة صعبة. يطلع لك هني النسبة كل أسبوع.</div>';return}
+ const r=N?P/N:null;
+ $('pnSum').innerHTML=`<p style="margin:0 0 6px">آخر ٧ أيام: 💚 ${ar(P)} مقابل 💔 ${ar(N)}${r!=null?`، يعني <b>${ar(r.toFixed(1))} إلى ١</b>`:P?'، وما فيه ولا لحظة صعبة 👏':''}</p>`+
+  `<p class="mut" style="margin:0">${r==null?'':r>=5?'نسبة ممتازة، فوق ٥ إلى ١.':r>=2?'زين، وتقدر توصلها ٥ إلى ١ بلحظات حلوة صغيرة.':'اللحظات الصعبة كثيرة هالأسبوع. ركز على الحلو الصغير: كلمة، شكر، اهتمام.'}</p>`+
+  `<div class="spark">${wk.map(([p,n])=>`<div style="height:${Math.min(100,(n?p/n:p?5:0)/6*100)}%"><span>${n?ar((p/n).toFixed(1)):p?'∞':'–'}</span></div>`).join('')}</div><div class="spkL"><span>قبل ٣ أسابيع</span><span>قبل أسبوعين</span><span>الأسبوع اللي فات</span><span>هالأسبوع</span></div>`}
+/* CSI-4 */
+const CSQ=[['بشكل عام، شكثر إنت سعيد في علاقتكم؟',['تعيس جداً','تعيس نوعاً ما','تعيس شوي','سعيد','سعيد وايد','سعيد جداً','مثالية']],
+ ['«علاقتي معاها فيها دفا وراحة»',['مو صحيح أبداً','صحيح شوي','نوعاً ما','غالباً','تقريباً كله','صحيح تماماً']],
+ ['شكثر علاقتكم تعطيك وتسعدك؟',['أبداً','شوي','نوعاً ما','غالباً','تقريباً تماماً','تماماً']],
+ ['بشكل عام، شكثر إنت راضي عن علاقتكم؟',['أبداً','شوي','نوعاً ما','غالباً','تقريباً تماماً','تماماً']]];
+let csiWho='me';
+function renderCsi(){const ym=ks(today()).slice(0,7),o=S.csi[ym]||{},cur=o[csiWho]||[];
+ let h=`<div class="mut">٤ أسئلة مرة بالشهر. تقدر تجاوب إنت، وتخليها تجاوب هي إذا حبت.</div><div class="chips" style="margin-top:8px" id="csiWho"><button data-w="me" class="${csiWho==='me'?'on':''}">جوابي</button><button data-w="her" class="${csiWho==='her'?'on':''}">جوابها</button></div>`;
+ h+=CSQ.map(([q,op],i)=>`<div class="csiQ"><b>${ar(i+1)}. ${q.replace('معاها',csiWho==='me'?'معاها':'معاه').replace('إنت سعيد',csiWho==='me'?'إنت سعيد':'إنتي سعيدة').replace('إنت راضي',csiWho==='me'?'إنت راضي':'إنتي راضية').replace('تعطيك وتسعدك',csiWho==='me'?'تعطيك وتسعدك':'تعطيچ وتسعدچ')}</b><div class="chips" style="margin-top:6px">${op.map((x,j)=>`<button data-q="${i}" data-v="${j}" class="${cur[i]===j?'on':''}">${x}</button>`).join('')}</div></div>`).join('');
+ const full=cur.length===4&&cur.every(x=>x!=null);if(full){const sc=cur.reduce((a,b)=>a+b,0);h+=`<p><b>المجموع هالشهر: ${ar(sc)} من ٢١</b> ${sc<13.5?'<span class="cf mid">أقل من ١٣٫٥: فيه شي يستاهل تتكلمون فيه بهدوء</span>':'<span class="cf ok">فوق حد الرضا</span>'}</p>`}
+ const ms=Object.keys(S.csi).sort().slice(-6),vals=ms.map(m=>{const a=(S.csi[m]||{})[csiWho];return a&&a.length===4&&a.every(x=>x!=null)?a.reduce((x,y)=>x+y,0):null});
+ if(vals.filter(v=>v!=null).length>=2)h+=`<div class="spark">${vals.map(v=>`<div style="height:${v==null?0:v/21*100}%"><span>${v==null?'':ar(v)}</span></div>`).join('')}</div><div class="spkL">${ms.map(m=>`<span>${MN[+m.slice(5)-1]}</span>`).join('')}</div>`;
+ h+='<div class="mut" style="margin-top:8px">[دليل قوي] مقياس CSI-4 (Funk و Rogge 2007). الترجمة مو مقننة، فخذه كمؤشر لكم.</div>';
+ $('csiBox').innerHTML=h;
+ $('csiBox').onclick=e=>{const w=e.target.closest('[data-w]');if(w){csiWho=w.dataset.w;renderCsi();return}const b=e.target.closest('[data-q]');if(!b)return;
+  const o2=S.csi[ym]||{},a=(o2[csiWho]||[null,null,null,null]).slice();a[+b.dataset.q]=+b.dataset.v;o2[csiWho]=a;S.csi[ym]=o2;save();renderCsi()}}
+/* temperature chart */
+function renderTemp(){const st=C.st;let s0=null,len=0,arr=[];for(let i=st.length-1;i>=0&&i>=st.length-3;i--){const a=pd(st[i]),l=i<st.length-1?diff(a,pd(st[i+1])):Math.max(C.L,diff(a,today())+1),b=bbtArr(a,l);if(b.length>=5){s0=a;len=l;arr=b;break}}
+ if(!s0){$('tempC').innerHTML='<div class="mut">إذا حبت تقيس حرارتها كل يوم الصبح قبل لا تقوم، سجّلها من «سجّل اليوم». بعد ٥ قراءات يطلع لك هني رسم، ويحدد يوم الإباضة إذا ارتفعت ٣ أيام ورا بعض.</div>'+(C.lutN?`<p>المرحلة بعد الإباضة عندها: <b>${plural(C.lut)}</b> (من ${ar(C.lutN)} دورات).</p>`:'');return}
+ const sh=bbtShift(arr),lo=Math.min(...arr.map(x=>x[1]))-0.1,hi=Math.max(...arr.map(x=>x[1]))+0.1,W=320,H=140,x=d=>W-10-(d-1)/(Math.max(len,arr[arr.length-1][0])-1||1)*(W-20),y=v=>H-14-(v-lo)/(hi-lo)*(H-28);
+ let svg=`<svg class="tchart" viewBox="0 0 ${W} ${H}">`;if(sh)svg+=`<line x1="10" x2="${W-10}" y1="${y(sh.cov)}" y2="${y(sh.cov)}" stroke="var(--pm)" stroke-dasharray="4 4"/><line x1="${x(sh.d-0.5)}" x2="${x(sh.d-0.5)}" y1="6" y2="${H-14}" stroke="var(--ov)" stroke-width="2"/>`;
+ svg+=`<polyline fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linejoin="round" points="${arr.map(a=>x(a[0])+','+y(a[1])).join(' ')}"/>`+arr.map(a=>`<circle cx="${x(a[0])}" cy="${y(a[1])}" r="3.5" fill="var(--card)" stroke="var(--acc)" stroke-width="2"/>`).join('')+'</svg>';
+ $('tempC').innerHTML=svg+`<div class="mut">${sh?`ارتفعت حرارتها من اليوم ${ar(sh.d)}، فالإباضة غالباً كانت حوالي اليوم ${ar(sh.d-1)} (${fd(add(s0,sh.d-2))}). الخط المتقطع: أعلى حرارة في الست أيام اللي قبل الارتفاع.`:'للحين ما فيه ارتفاع واضح ٣ أيام ورا بعض.'}</div>`+(C.lutN?`<p style="margin:6px 0 0">المرحلة بعد الإباضة عندها: <b>${plural(C.lut)}</b> (من ${ar(C.lutN)} دورات)، والتطبيق صار يحسب على هالرقم.</p>`:'')}
+/* calendar layers */
+function renderLay(){document.querySelectorAll('#calLay button').forEach(b=>b.classList.toggle('on',b.dataset.l===S.calL))}
+function calLV(dt,I,k){const L=S.calL,isNx=ks(dt)===ks(nextStart()),star=isNx?'<span class="st">⭐</span>':'';
+ if(L==='st'){const p=pStart(dt);return{h:star+(p>=0.005?`<span class="pv">${pct(p)}</span>`:''),dim:p<0.005&&!isNx,aria:p>=0.005?`، احتمال تبدأ الدورة ${pct(p)}`:''}}
+ if(L==='fe'){const p=ferP(dt);return{h:star+(p!=null&&p>=0.01?`<span class="pv">${pct(p)}</span>`:''),dim:p==null||p<0.01,aria:p!=null&&p>=0.01?`، احتمال الحمل ${pct(p)}`:''}}
+ if(L==='md'){const real=S.mood[k];if(real)return{h:star+`<span class="pv">${MO[real-1]}</span>`,dim:false,aria:''};if(dt<today())return{h:star,dim:true,aria:''};const f=fcDay(dt,calO);return{h:star+(f?`<span class="pv">${moodEm(f.mood)}</span>`:''),dim:false,aria:''}}
+ return{h:star,dim:false,aria:''}}
+let calO=null;
+const LAYK={ph:'⭐ = أرجح يوم تبدأ فيه الدورة الجاية.',st:'الرقم = احتمال تبدأ الدورة في هاليوم. الأيام الباهتة احتمالها شبه صفر.',fe:'الرقم = احتمال الحمل لو صارت علاقة كاملة في هاليوم بس (Wilcox 1995).',md:'الوجه = مزاجها المسجل، أو المتوقع للأيام الجاية من سجلها.'};
+/* best day */
+const BPK={out:['🚗 طلعة',[-1,1,1,0,-.6]],rom:['🌹 عشا رومانسي',[-1,.4,1,1.2,-.5]],trip:['🧳 سفرة',[-1.2,1,.6,0,-.4]],talk:['💬 نقاش مهم',[-.8,.2,1,0,-1.3]],sur:['🎁 مفاجأة',[-.5,.6,1,.3,-.3]]};
+let bpK='out',bpR=14,bpSel=-1;
+function expM(dt,O){const sd=startDist(C.B.s),m=[0,0,0,0,0];let T=0;const far=diff(today(),dt)>3;
+ for(const o of (far?sd:[{k:0,p:1}])){const I=info(add(dt,-o.k));if(I.ph==='late')continue;PH[I.ph].m.forEach((v,i)=>m[i]+=v*o.p);T+=o.p}
+ if(T)m.forEach((v,i)=>m[i]=v/T);const f=fcDay(dt,O);if(f&&f.mn>=8)m[2]=(f.mood-1)/0.8;return m}
+const MLB=[['ألمها قليل','ألمها عالي'],['طاقتها عالية','طاقتها قليلة'],['مزاجها غالباً حلو','مزاجها غالباً تعبان'],['رغبتها عالية','رغبتها قليلة'],['حساسيتها قليلة','حساسيتها عالية']];
+function renderBest(){$('bpK').innerHTML=Object.entries(BPK).map(([k,[n]])=>`<button data-k="${k}" class="${k===bpK?'on':''}">${n}</button>`).join('');
+ document.querySelectorAll('#bpR button').forEach(b=>b.classList.toggle('on',+b.dataset.r===bpR));
+ const t=today(),O=obsDays(),w=BPK[bpK][1],days=[];for(let i=0;i<bpR;i++){const dt=add(t,i),I=info(dt);if(I.ph==='late')continue;const m=expM(dt,O);days.push({dt,I,m,sc:m.reduce((a,v,j)=>a+v*w[j],0)})}
+ if(!days.length){$('bpOut').innerHTML='';return}const mn=Math.min(...days.map(x=>x.sc)),mx=Math.max(...days.map(x=>x.sc));days.forEach(x=>x.pc=mx>mn?Math.round((x.sc-mn)/(mx-mn)*100):100);
+ const top=days.slice().sort((a,b)=>b.sc-a.sc).slice(0,3);
+ const why=x=>{const c=x.m.map((v,j)=>[j,v*w[j]]).filter(a=>w[a[0]]!==0).sort((a,b)=>b[1]-a[1]).slice(0,2);return c.map(([j])=>MLB[j][w[j]>0?(x.m[j]>=2.5?0:1):(x.m[j]<=2?0:1)]).join('، ')};
+ let h=top.map((x,i)=>`<div class="btop"><span class="rk">${ar(i+1)}</span><span><b>${fdw(x.dt)}</b><small>${PH[x.I.ph].n}، ${why(x)}</small></span><span style="margin-inline-start:auto;font-weight:800;color:var(--acc)">${ar(x.pc)}٪</span></div>`).join('');
+ h+=`<div class="bestL">${days.map((x,i)=>`<button data-i="${i}" class="${bpSel===i?'on':''}" style="height:${12+x.pc*.88}%;--c:${PH[x.I.ph].c}" aria-label="${fdw(x.dt)} ${x.pc}٪"></button>`).join('')}</div><div class="rr-h">${bpSel>=0&&days[bpSel]?`${fdw(days[bpSel].dt)}: ${ar(days[bpSel].pc)}٪، ${PH[days[bpSel].I.ph].n}`:'اضغط أي عمود تشوف يومه'}</div>`;
+ h+='<div class="mut" style="margin-top:8px">الترتيب من مرحلتها المتوقعة، ومن سجل مزاجها إذا عندك ٨ تسجيلات أو أكثر. للأيام البعيدة يحسب احتمال إن الدورة تقدم أو تأخر.</div>';
+ $('bpOut').innerHTML=h;bpDays=days}
+let bpDays=[];
+/* if-then plans */
+const IIW={all:'كل الأيام',hard:'أيامها الصعبة',pm:'قبل الدورة',good:'أيام نشاطها',lu:'الأيام الهادية'};let iiW='all';
+const IIP=[['تضايقت أو عصبت','بسمعها للآخر قبل لا أرد','hard'],['قالت لي خبر حلو','بتحمّس وأسأل عن التفاصيل','all'],['حسيت النقاش بيحتر','بقول: خلنا ناخذ استراحة ٢٠ دقيقة ونرجع','all'],['بدت أيامها الصعبة','بشيل عنها شي من نفسي بدون ما تطلب','hard'],['جت أيام نشاطها','بخطط لطلعة أو شي جديد نسويه مع بعض','good']];
+const iiMatch=(w,ph)=>w==='all'||(w==='hard'&&(ph==='p1'||ph==='p2'||ph==='pm'))||(w==='pm'&&ph==='pm')||(w==='good'&&(ph==='f'||ph==='ov'))||(w==='lu'&&ph==='lu');
+function iiHTML(ph){return S.ii.filter(x=>iiMatch(x.w,ph)).map(x=>`<li>🎯 إذا ${esc(x.a)}، ${esc(x.b)}<small>[خطتك]</small></li>`).join('')}
+function renderII(){$('iiL').innerHTML=S.ii.length?S.ii.map(x=>`<li><span>🎯 <b>إذا</b> ${esc(x.a)}، <b>بسوي</b> ${esc(x.b)}<br><small class="mut">${IIW[x.w]}</small></span><button data-del="${esc(x.id)}">حذف</button></li>`).join(''):'<li class="mut">ما عندك خطط للحين.</li>';
+ $('iiW').innerHTML=Object.entries(IIW).map(([k,n])=>`<button data-w="${k}" class="${k===iiW?'on':''}">${n}</button>`).join('');
+ $('iiP').innerHTML=IIP.filter(p=>!S.ii.some(x=>x.a===p[0])).map((p,i)=>`<button class="toc-i" data-p="${IIP.indexOf(p)}" style="margin:6px 0">➕ إذا ${p[0]}، ${p[1]}</button>`).join('')||'<div class="mut">أضفت كل الأفكار الجاهزة 👏</div>'}
+/* SM-2 cards from appendix A */
+const cardId=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return(h>>>0).toString(36)};
+function srsDeck(){if(!GD.d)return[];if(GD.deck)return GD.deck;const i=GD.d.ch.findIndex(c=>c.t.startsWith('ملحق أ:'));if(i<0)return GD.deck=[];
+ const tmp=document.createElement('div');tmp.innerHTML=GD.d.ch[i].h;const out=[];let sec='';
+ tmp.querySelectorAll('h2,table').forEach(el=>{if(el.tagName==='H2'){sec=el.textContent.replace(/^[٠-٩0-9]+\.\s*/,'').trim();return}
+  const hd=[...el.querySelectorAll('thead th')].map(x=>x.textContent.trim()),ci=hd.indexOf('منه')>=0?hd.indexOf('منه'):1;
+  el.querySelectorAll('tbody tr').forEach(tr=>{const td=tr.querySelectorAll('td');if(td.length<2)return;const f=td[0].textContent.trim(),b=(td[ci]||td[1]).textContent.trim();if(!f||!b||b==='نفس الشي')return;out.push({id:cardId(f+'|'+b),s:sec,f,b})})});
+ return GD.deck=out}
+function srsQueue(){const D=srsDeck(),t=ks(today());if(!D.length)return[];const due=D.filter(c=>S.srs[c.id]&&S.srs[c.id].due<=t);
+ const nw=S.srsN&&S.srsN.d===t?S.srsN.n:0,fresh=D.filter(c=>!S.srs[c.id]).slice(0,Math.max(0,3-nw));return due.slice(0,12).concat(fresh)}
+function renderSrsCard(){const el=$('srsT');if(!el)return;if(!GD.d){el.innerHTML='<div class="mut">بطاقات عبارات من الدليل ترجع لك بمواعيد ذكية لين تحفظها.</div>';return}
+ const q=srsQueue(),known=Object.values(S.srs).filter(c=>c.i>=6).length;
+ el.innerHTML=q.length?`<div class="mut">عندك ${ar(q.length)} ${q.length<=10&&q.length>2?'بطاقات':'بطاقة'} اليوم، دقيقة وحدة بس.</div><button class="pri" id="srsGo" style="margin-top:8px">ابدأ المراجعة</button>`:`<div class="mut">خلصت مراجعة اليوم ✓${known?`، وحافظ ${ar(known)} عبارة`:''}. ترجع لك بطاقات جديدة بكرة.</div>`;
+ if($('srsGo'))$('srsGo').onclick=openSrs}
+let srsQ=[],srsI=0;
+function openSrs(){srsQ=srsQueue();srsI=0;if(!srsQ.length)return;srsShow();$('sh').showModal()}
+function srsShow(){const c=srsQ[srsI];if(!c){$('shIn').innerHTML=`<div style="text-align:center;padding:20px 6px"><div style="font-size:54px">🎉</div><h2>خلصت مراجعة اليوم</h2><p class="mut">العبارات اللي عرفتها بترجع لك بعد أيام أكثر، واللي نسيتها بترجع بكرة.</p><button class="pri" id="srsEnd">تمام</button></div>`;$('srsEnd').onclick=()=>{$('sh').close();renderSrsCard()};return}
+ $('shIn').innerHTML=`<div class="row" style="justify-content:space-between"><b>🧠 مراجعة ${ar(srsI+1)} من ${ar(srsQ.length)}</b><button id="srsX" aria-label="سكّر">✕</button></div>
+ <div class="fc3d" id="fc3"><div class="fc-in"><div class="fc-f"><small>${esc(c.s)}</small><b>${esc(c.f)}</b><small>شنو تقول؟ فكّر، وبعدين اضغط</small></div><div class="fc-b"><small>${esc(c.f)}</small><div>${esc(c.b)}</div></div></div></div>
+ <div id="srsA"><button class="pri w" id="srsFlip">شوف العبارة</button></div><div class="mut" style="margin-top:8px">من ملحق أ في الدليل. قولها بأسلوبك، مو حفظ حرفي.</div>`;
+ $('srsX').onclick=()=>{$('sh').close();renderSrsCard()};
+ const flip=()=>{$('fc3').classList.add('flip');$('srsA').innerHTML='<div class="row"><button data-g3="2" style="flex:1">😕 نسيت</button><button data-g3="4" style="flex:1">🙂 بصعوبة</button><button data-g3="5" style="flex:1">😎 سهلة</button></div>';
+  $('srsA').onclick=e=>{const b=e.target.closest('[data-g3]');if(b)srsGrade(c,+b.dataset.g3)}};
+ $('srsFlip').onclick=flip;$('fc3').onclick=flip}
+function srsGrade(c,q){const t=ks(today()),o=S.srs[c.id]||{e:2.5,n:0,i:0,due:t},isNew=!S.srs[c.id];
+ if(q<3){o.n=0;o.i=1}else{o.i=o.n===0?1:o.n===1?6:Math.round(o.i*o.e);o.n++}
+ o.e=Math.max(1.3,o.e+0.1-(5-q)*(0.08+(5-q)*0.02));o.due=ks(add(today(),o.i));S.srs[c.id]=o;
+ if(isNew){S.srsN=S.srsN&&S.srsN.d===t?{d:t,n:S.srsN.n+1}:{d:t,n:1}}save();srsI++;srsShow()}
+/* day dialog numbers */
+function probHTML(dt,I){if(I.ph==='late')return'';const ps=pStart(dt),fe=ferP(dt),f=fcDay(dt);
+ const rows=[];if(ps>=0.005)rows.push(`🔴 احتمال تبدأ الدورة هاليوم: <b>${pct(ps)}</b>`);if(fe!=null&&S.mode!=='none')rows.push(`🌿 احتمال الحمل لو صارت علاقة كاملة هاليوم بس: <b>${pct(fe)}</b>`);
+ if(f)rows.push(`${moodEm(f.mood)} مزاجها المتوقع: ${ar(f.mood.toFixed(1))} من ٥${f.n>=10?'، و'+FT.map(([id,em,n])=>`${n} ${pct(f.t[id])}`).join('، '):''}`);
+ return rows.length?`<div class="prob"><h3>🔮 بالأرقام</h3>${rows.map(r=>`<div style="margin:4px 0">${r}</div>`).join('')}</div>`:''}
+
 let C;
 function stats(){
  const st=S.starts,iv=[];
@@ -921,7 +1184,10 @@ function stats(){
  const er=[];for(let i=1;i<iv.length;i++){const pr=avg(iv.slice(Math.max(0,i-6),i));er.push(Math.abs(iv[i]-Math.round(pr)))}
  const mae=er.length>=2?avg(er.slice(-6)):null;
  const u=sd!=null?Math.max(1,Math.round(sd)):2;
- return{st,iv,L,sd,mean,n,P,pl,spread,mae,u};
+ const B=bayesLen(iv.slice(-12),S.L);if(S.auto&&iv.length)L=Math.min(45,Math.max(20,Math.round(B.m)));
+ const lutA=[];for(let i=0;i+1<st.length;i++){const s0=pd(st[i]),ln=diff(s0,pd(st[i+1]));if(ln<18||ln>60)continue;const h=lhIn(s0,ln);let O=h?h+1:0;if(!O){const b=bbtIn(s0,ln);if(b)O=b-1}if(O){const l=ln-O;if(l>=7&&l<=18)lutA.push(l)}}
+ const lut=Math.round((13*2+lutA.reduce((a,b)=>a+b,0))/(2+lutA.length)),lutSd=lutA.length>=2?Math.max(1,Math.sqrt(lutA.reduce((a,b)=>a+(b-avg(lutA))**2,0)/(lutA.length-1))):1.5;
+ return{st,iv,L,sd,mean,n,P,pl,spread,mae,u,B,lut,lutSd,lutN:lutA.length,lutA};
 }
 function nextStart(){
  const t=today(),last=pd(C.st[C.st.length-1]);
@@ -929,7 +1195,7 @@ function nextStart(){
 }
 function endOf(start){const e=S.ends[ks(start)];return e?diff(start,pd(e))+1:null}
 function phase(d,len,P){
- P=P||C.P;const O=len-13;
+ P=P||C.P;const O=len-LUT();
  if(d>len)return'late';
  if(d<=Math.min(2,P))return'p1';
  if(d<=P)return'p2';
@@ -939,14 +1205,14 @@ function phase(d,len,P){
  return'lu';
 }
 function fert(d,len,P){
- P=P||C.P;const O=len-13;
+ P=P||C.P;const O=len-LUT();
  if(d<=P||d>len)return 0;
  if(d>=O-2&&d<=O)return 3;
  if(d>=O-5&&d<=O+1)return 2;
  if(d>=O-7&&d<=O+2)return 1;
  return 0;
 }
-function avoidRange(len){const O=len-13;let a=O-7,b=O+2;if(len>=26&&len<=32){a=Math.min(a,8);b=Math.max(b,19)}return[a,b]}
+function avoidRange(len){const O=len-LUT();let a=O-7,b=O+2;if(len>=26&&len<=32){a=Math.min(a,8);b=Math.max(b,19)}return[a,b]}
 function info(date){
  const L=C.L,st=C.st,first=pd(st[0]);
  let start,len=L,pred=false;
@@ -967,14 +1233,14 @@ function phaseRanges(start,len,P){
 }
 function personal(){
  const by={};TAGS.forEach(([t])=>by[t]=[]);
- for(const k in S.logs){const I=info(pd(k));if(I.pred||I.ph==='late')continue;S.logs[k].forEach(t=>by[t]&&by[t].push({d:I.d,c:ks(I.start)}))}
+ for(const k in S.logs){const I=info(pd(k));if(I.pred||I.ph==='late')continue;S.logs[k].forEach(t=>by[t]&&by[t].push({d:I.d,c:ks(I.start),len:I.len}))}
  const res={};
  for(const t in by){
   const a=by[t],cyc=new Set(a.map(x=>x.c)).size;
   if(a.length<4||cyc<2)continue;
   let best=null;for(let s=1;s<=C.L;s++){const c=a.filter(x=>x.d>=s&&x.d<s+5).length;if(!best||c>best.c)best={s,c}}
   {const inW=a.filter(x=>x.d>=best.s&&x.d<best.s+5),s2=Math.max(1,Math.min(C.L-4,Math.round(avg(inW.map(x=>x.d)))-2)),c2=a.filter(x=>x.d>=s2&&x.d<s2+5).length;if(c2>=best.c)best={s:s2,c:c2}}
-  res[t]={a:best.s,b:Math.min(best.s+4,C.L),pc:Math.round(best.c/a.length*100),n:a.length,cyc};
+  res[t]={a:best.s,b:Math.min(best.s+4,C.L),pc:Math.round(best.c/a.length*100),n:a.length,cyc,p:rayleigh(a.map(x=>x.d),a.map(x=>x.len)).p};
  }
  return res;
 }
@@ -999,7 +1265,7 @@ function likesHTML(){const L=['sweet','drink','food','flower'].map(k=>S.prof[k])
  return'<div style="margin-top:10px"><b>من قائمتها:</b> '+L.map(x=>`<span class="tag">${esc(x)}</span>`).join('')+'</div>';
 }
 function ferHTML(I){
- const O=I.len-13,ov=add(I.start,O-1);
+ const O=I.len-LUT(),ov=add(I.start,O-1);
  let h=`<span class="${I.fer>=2?'fer3':''}">${FER[I.fer]}</span>`;
  if(S.mode==='avoid'){const[a,b]=avoidRange(I.len),inR=I.d>=a&&I.d<=b;
   h+=`<div style="margin-top:6px">${inR?'<b>اليوم من أيام التجنب.</b> ':''}أيام تجنّب العلاقة الكاملة هالدورة: <b>${rg(add(I.start,a-1),add(I.start,b-1))}</b> (اليوم ${ar(a)} إلى ${ar(b)}).</div><div class="mut">${I.len>=26&&I.len<=32?'حسب طريقة الأيام القياسية مع هامش للإباضة. ومع الاستخدام العادي حوالي ١٣ من ١٠٠ يصير عندهم حمل في السنة (CDC).':'دورتها خارج ٢٦ إلى ٣٢ يوم، فالحساب بالتقويم أضعف.'}</div>`}
@@ -1024,27 +1290,29 @@ function renderToday(){
  let s='';const step=2*Math.PI/len,g=0.012,an=!ringAn;ringAn=true;
  for(let d=1;d<=len;d++){
   const a0=-Math.PI/2+(d-1)*step+g,a1=-Math.PI/2+d*step-g,ph=phase(d,I.len,I.P),isT=d===I.d,am=(a0+a1)/2;
-  s+=`<path class="${an?'seg':''}" style="animation-delay:${d*14}ms" d="${arc(150,150,isT?96:102,isT?146:138,a0,a1)}" fill="${PH[ph].c}" opacity="${d<I.d?0.45:1}" ${isT?'stroke="var(--ink)" stroke-width="2.5"':''}/>`;
+  s+=`<path data-d="${d}" class="${an?'seg':''}" style="animation-delay:${d*14}ms" d="${arc(150,150,isT?96:102,isT?146:138,a0,a1)}" fill="${PH[ph].c}" opacity="${d<I.d?0.45:1}" ${isT?'stroke="var(--ink)" stroke-width="2.5"':''}/>`;
   const fr=fert(d,I.len,I.P);
   if(fr>=2)s+=`<circle cx="${150+90*Math.cos(am)}" cy="${150+90*Math.sin(am)}" r="${fr===3?3.6:2.4}" fill="var(--fer)"/>`;
   if(d===1||d%5===0)s+=`<text x="${150+120*Math.cos(am)}" y="${150+120*Math.sin(am)+4}" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">${ar(d)}</text>`;
  }
  const pk=personal().init;if(pk&&I.ph!=='late')for(let d=pk.a;d<=pk.b&&d<=len;d++){const am=-Math.PI/2+(d-0.5)*step;s+=`<text x="${150+80*Math.cos(am)}" y="${150+80*Math.sin(am)+3.5}" text-anchor="middle" font-size="10" fill="var(--ov)">♥</text>`}
  s+=`<text id="ringNum" x="150" y="140" text-anchor="middle" font-size="54" font-weight="700" fill="var(--ink)">${ar(I.d)}</text>`;
- s+=`<text x="150" y="168" text-anchor="middle" font-size="15" fill="var(--mut)">من ${ar(I.len)} يوم</text>`;
- s+=`<text x="150" y="192" text-anchor="middle" font-size="13" fill="var(--fer)">${I.fer>=2?'خصوبة '+FER[I.fer]:''}</text>`;
+ s+=`<text id="ringSub" x="150" y="168" text-anchor="middle" font-size="15" fill="var(--mut)">من ${ar(I.len)} يوم</text>`;
+ s+=`<text id="ringFer" x="150" y="192" text-anchor="middle" font-size="13" fill="var(--fer)">${I.fer>=2?'خصوبة '+FER[I.fer]:''}</text>`;
  $('ring').innerHTML=s;$('hero').style.setProperty('--phc',P.c);
  if(an&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const el=$('ringNum'),N=I.d,t0=performance.now();const st=t=>{const p=Math.min(1,(t-t0)/800);el.textContent=ar(Math.max(1,Math.round(N*(1-Math.pow(1-p,3)))));if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
  $('phName').textContent=P.n;$('phName').style.color=P.c;
  const nx=nextStart(),u=C.u;
- $('phSub').textContent=I.ph==='late'?`متأخرة ${ar(I.d-I.len)} يوم عن الموعد المتوقع`:`الدورة الجاية ${fdw(nx)}، باقي ${ar(diff(t,nx))} يوم، غالباً بين ${rg(add(nx,-u),add(nx,u))}`;
+ {const sd=startDist(C.B.s),p0=(sd.find(o=>o.k===0)||{p:0}).p,k8=range80(C.B.s);
+  $('phSub').innerHTML=I.ph==='late'?(I.d-I.len-1<=0?'اليوم موعد الدورة المتوقع، وللحين ما بدت':`متأخرة ${plural(I.d-I.len-1)} عن الموعد المتوقع`):`الدورة الجاية <b>${fdw(nx)}</b>، باقي ${ar(diff(t,nx))} يوم<br><small>🎯 احتمال تبدأ في نفس اليوم ${ar(Math.round(p0*100))}٪${k8?`، و٨ من ١٠ مرات تبدأ من ${rg(add(nx,-k8),add(nx,k8))}`:''}</small>`}
  const pr=personal(),pt=[];
  if(pr.init)pt.push(`بادرت أكثر في الأيام ${ar(pr.init.a)}–${ar(pr.init.b)}`);
  if(pr.sens)pt.push(`حساسة أكثر في الأيام ${ar(pr.sens.a)}–${ar(pr.sens.b)}`);
  $('phPers').innerHTML=pt.length?pt.map(x=>`<span class="tag">حسب سجلها: ${x}</span>`).join(''):'';
  $('countd').innerHTML=countHTML(I,t);
- renderMsg(I.ph);renderIdea(I.ph);renderQ(I.ph);renderSkill(I.ph);renderMood($('todayMood'),ks(t));renderHd($('todayHd'),ks(t));
- $('alerts').innerHTML=alertsHTML(I,t);
+ renderMsg(I.ph);renderIdea(I.ph);renderQ(I.ph);renderSkill(I.ph);renderMood($('todayMood'),ks(t));renderHd($('todayHd'),ks(t));renderLB($('todayLB'),ks(t));renderPN();renderFc();renderSrsCard();
+ {const rr=$('ringR');rr.max=Math.max(I.len,I.d);rr.value=I.d;$('scrubI').hidden=true;$('rrH').hidden=false}
+ $('alerts').innerHTML=alertsHTML(I,t)+anomHTML(I,t);
  const M=moodStats(),mp=M.byPh[I.ph];
  $('moodNow').innerHTML=mp&&mp.length>=3?`<b>حسب سجلها:</b> مزاجها في هالمرحلة ${MO[Math.round(avg(mp))-1]} ${ar(avg(mp).toFixed(1))} من ٥.`:'';
  if(M.best)$('phPers').innerHTML+=`<span class="tag">حسب سجلها: مزاجها أحلى في الأيام ${ar(M.best.s)}–${ar(M.best.s+4)}</span>`;
@@ -1056,9 +1324,9 @@ function renderToday(){
  const mp0=moodStats().byPh[I.ph],mv=mp0&&mp0.length>=3?avg(mp0):null;
  $('meters').innerHTML=MT.map((m,i)=>{const own=i===2&&mv!=null,w=own?mv*20:P.m[i]*20;return`<div class="mrow"><span>${m}${own?'<br><small class="mut">من سجلها</small>':''}</span><div class="bar"><i style="width:${w}%;background:${MC[i]}"></i></div></div>`}).join('');
  $('phEv').textContent=iso(P.ev);
- $('plan').innerHTML=planHTML(I.ph,I);
+ $('plan').innerHTML=planHTML(I.ph,I)+iiHTML(I.ph);
  $('likesToday').innerHTML=(I.ph==='p1'||I.ph==='p2'||I.ph==='pm')?likesHTML():'';
- $('ferTxt').innerHTML=ferHTML(I);
+ $('ferTxt').innerHTML=ferTodayHTML(t)+ferHTML(I);
  $('shTxt').textContent=shariaTxt(I,t);
  const k=ks(t);
  renderTags($('todayTags'),k);
@@ -1096,6 +1364,7 @@ function toggleEnd(dateKey){
 
 let vm=today();vm=new Date(vm.getFullYear(),vm.getMonth(),1,12);
 function renderCal(){
+ calO=S.calL==='md'?obsDays():null;
  $('mTitle').textContent=MN[vm.getMonth()]+' '+ar(vm.getFullYear());
  const t=ks(today());
  let h=WS.map(w=>`<div class="wd">${w}</div>`).join('');
@@ -1104,19 +1373,20 @@ function renderCal(){
  const dim=new Date(vm.getFullYear(),vm.getMonth()+1,0).getDate();
  for(let d=1;d<=dim;d++){
   const dt=new Date(vm.getFullYear(),vm.getMonth(),d,12),k=ks(dt),I=info(dt);
-  h+=`<button data-k="${k}" class="${k===t?'t':''}" style="background:${PH[I.ph].c}" aria-label="${fdw(dt)}، ${PH[I.ph].n}">${ar(d)}${I.fer>=2?'<span class="d"></span>':''}${S.logs[k]||S.notes[k]||S.mood[k]||S.starts.includes(k)?'<span class="l"></span>':''}${(om[k]||om['y'+dt.getMonth()+'-'+dt.getDate()])?'<span class="o">'+(om[k]||om['y'+dt.getMonth()+'-'+dt.getDate()])+'</span>':''}</button>`;
+  const LV=calLV(dt,I,k);h+=`<button data-k="${k}" class="${k===t?'t':''}${LV.dim?' dim':''}" style="background:${PH[I.ph].c}" aria-label="${fdw(dt)}، ${PH[I.ph].n}${LV.aria}">${ar(d)}${LV.h}${I.fer>=2?'<span class="d"></span>':''}${S.logs[k]||S.notes[k]||S.mood[k]||S.starts.includes(k)?'<span class="l"></span>':''}${(om[k]||om['y'+dt.getMonth()+'-'+dt.getDate()])?'<span class="o">'+(om[k]||om['y'+dt.getMonth()+'-'+dt.getDate()])+'</span>':''}</button>`;
  }
  $('cal').innerHTML=h;
+ if($('calKey'))setTimeout(()=>{const k=$('calKey');if(k&&!k.querySelector('.layk'))k.insertAdjacentHTML('afterbegin','<div class="layk mut" style="margin-bottom:8px"></div>');const e=k&&k.querySelector('.layk');if(e)e.textContent=LAYK[S.calL]},0);
  $('calKey').innerHTML=ORD.map(p=>`<span class="tag"><span class="dot" style="background:${PH[p].c}"></span>${PH[p].n}</span>`).join('')+`<div class="mut" style="margin-top:6px">النقطة البيضا تحت الرقم: خصوبة عالية. النقطة فوق: فيه تسجيل. اضغط أي يوم للتفاصيل والتسجيل.</div>`;
 }
 function openDay(k){
  const dt=pd(k),I=info(dt),P=PH[I.ph],cs=ks(I.start),isS=S.starts.includes(k),isE=!I.pred&&S.ends[cs]===k;
  $('shIn').innerHTML=`<div class="row" style="justify-content:space-between"><h2 style="margin:0;color:${P.c}">${P.n}</h2><button id="dX" aria-label="سكّر">✕</button></div><div class="mut">${fdw(dt)} ${ar(dt.getFullYear())}، اليوم ${ar(I.d)} من ${ar(I.len)}${I.pred?'، متوقع':''}</div>
- <p>${esc(P.exp)}</p><ul class="plan">${planHTML(I.ph,I)}</ul><p class="mut">احتمال الحمل: ${FER[I.fer]}. ${esc(shariaTxt(I,dt))}</p>
- <h3>سجّل</h3><div class="lbl" style="margin-top:0">مزاجها</div><div class="chips mood" id="dMood"></div><div class="lbl">وش لاحظت</div><div class="chips" id="dTags"></div><details class="hdbox"><summary>تقييم الأيام الصعبة</summary><div id="dHd"></div></details>
+ <p>${esc(P.exp)}</p><ul class="plan">${planHTML(I.ph,I)}</ul><p class="mut">احتمال الحمل: ${FER[I.fer]}. ${esc(shariaTxt(I,dt))}</p>${probHTML(dt,I)}
+ <h3>سجّل</h3><div class="lbl" style="margin-top:0">مزاجها</div><div class="chips mood" id="dMood"></div><div class="lbl">وش لاحظت</div><div class="chips" id="dTags"></div><details class="hdbox"><summary>تقييم الأيام الصعبة</summary><div id="dHd"></div></details><details class="hdbox"><summary>🔬 اختبار الإباضة والحرارة</summary><div id="dLB"></div></details>
  <label class="lbl" for="dNote">ملاحظة</label><textarea id="dNote"></textarea>
  <div class="row" style="margin-top:12px"><button id="dStart" class="${isS?'on':''}">${isS?'بداية دورة (إلغاء)':'الدورة بدت هذا اليوم'}</button>${!I.pred&&I.d<=12&&!isS?`<button id="dEnd" class="${isE?'on':''}">${isE?'طهرت هذا اليوم (إلغاء)':'طهرت هذا اليوم'}</button>`:''}<button id="dClose">سكّر</button></div>`;
- renderTags($('dTags'),k);renderMood($('dMood'),k);renderHd($('dHd'),k);
+ renderTags($('dTags'),k);renderMood($('dMood'),k);renderHd($('dHd'),k);renderLB($('dLB'),k);
  $('dNote').value=S.notes[k]||'';
  $('dNote').oninput=e=>setNote(k,e.target.value);
  $('dStart').onclick=()=>{$('sh').close();toggleStart(k)};
@@ -1132,7 +1402,7 @@ function renderNext(){
  let h='<thead><tr><th>البداية</th><th>آخر دم</th><th>ذروة الرغبة</th><th>الحساسية</th></tr></thead><tbody>';
  const cur=pd(C.st[C.st.length-1]),list=[[cur,0]];for(let k=0;k<12;k++)list.push([add(nx,k*L),k+1]);
  for(const[s,k]of list){
-  const O=L-13,uu=k?Math.min(u+Math.floor((k-1)/3),5):0;
+  const O=L-LUT(),uu=k?Math.min(u+Math.floor((k-1)/3),5):0;
   h+=`<tr><td><b>${fdw(s)}</b><br><span class="mut">${ar(s.getFullYear())}${uu?'، ±'+ar(uu):''}</span></td><td>${fd(add(s,P-1))}</td><td>${rg(add(s,O-6),add(s,O))}</td><td>${rg(add(s,L-6),add(s,L-1))}</td></tr>`;
  }
  $('nextT').innerHTML=h+'</tbody>';
@@ -1149,7 +1419,7 @@ function renderPat(){
  if(C.mae!=null)note+=` دقة التوقع: التطبيق يخطي بالمتوسط ${ar(C.mae.toFixed(1))} يوم.`;
  $('statNote').textContent=note;
  const pr=personal(),pk=Object.keys(pr).filter(t=>t!=='makeup');
- $('persList').innerHTML=pk.length?pk.map(t=>`<div class="hb" style="grid-template-columns:6em minmax(0,1fr) auto"><b>${TN[t]}</b><div class="bar"><i style="width:${pr[t].pc}%;background:var(--acc)"></i></div><span>الأيام ${ar(pr[t].a)}–${ar(pr[t].b)}، ${ar(pr[t].pc)}٪</span></div>`).join('')+'<div class="mut" style="margin-top:6px">النسبة: كم من مرات التسجيل صارت في هالأيام. يحتاج ٤ تسجيلات على الأقل في دورتين.</div>':'<div class="mut">يطلع هني بعد ما تسجل ٤ مرات على الأقل لنفس الشي على مدى دورتين. مثلاً: «بادرت» في أي أيام تتكرر عندها.</div>';
+ $('persList').innerHTML=pk.length?pk.map(t=>`<div class="hb" style="grid-template-columns:6em minmax(0,1fr) auto"><b>${TN[t]}</b><div class="bar"><i style="width:${pr[t].pc}%;background:var(--acc)"></i></div><span>الأيام ${ar(pr[t].a)}–${ar(pr[t].b)}، ${ar(pr[t].pc)}٪${confTxt(pr[t].p)}</span></div>`).join('')+'<div class="mut" style="margin-top:6px">النسبة: كم من مرات التسجيل صارت في هالأيام. يحتاج ٤ تسجيلات على الأقل في دورتين.</div>':'<div class="mut">يطلع هني بعد ما تسجل ٤ مرات على الأقل لنفس الشي على مدى دورتين. مثلاً: «بادرت» في أي أيام تتكرر عندها.</div>';
  const cnt={},cyc=new Set();TAGS.forEach(([t])=>cnt[t]={});
  for(const k in S.logs){const I=info(pd(k));if(I.pred||I.ph==='late')continue;cyc.add(ks(I.start));S.logs[k].forEach(t=>{if(cnt[t])cnt[t][I.d]=(cnt[t][I.d]||0)+1})}
  const L=C.L,nc=Math.max(1,cyc.size);
@@ -1181,11 +1451,11 @@ function all(){
  $('instB').hidden=SA||S.hideInst;
  renderSet();
  if(empty)return;
- C=stats();renderToday();renderCal();renderNext();renderPat();renderRam();if(plDone)renderPlan(true);renderOcc();renderMoodSum();renderProf();renderAns();renderReport();renderHdSum();renderFtSum();renderHeroes();
+ C=stats();renderToday();renderCal();renderNext();renderPat();renderRam();if(plDone)renderPlan(true);renderOcc();renderMoodSum();renderProf();renderAns();renderReport();renderHdSum();renderFtSum();renderHeroes();renderBest();renderII();renderRel();renderTemp();renderLay();
 }
 
 function ics(){
- const nx=nextStart(),L=C.L,O=L-13,disc=$('icsDisc').checked,stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+ const nx=nextStart(),L=C.L,O=L-LUT(),disc=$('icsDisc').checked,stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
  const D=d=>ks(d).replace(/-/g,'');
  const T=disc?{s:'🔴',p:'💗',m:'🟣',f:'🌿'}:{s:'بداية الدورة المتوقعة',p:'بداية ذروة الرغبة',m:'بداية أيام الحساسية',f:'بداية أيام الخصوبة'};
  const ev=(d,ttl,trig,id)=>['BEGIN:VEVENT','UID:'+id+'-'+D(d)+'@taqweemi','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+D(d),'DTEND;VALUE=DATE:'+D(add(d,1)),'SUMMARY:'+ttl,'TRANSP:TRANSPARENT','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+ttl,'TRIGGER:'+trig,'END:VALARM','END:VEVENT'].join('\r\n');
@@ -1218,13 +1488,13 @@ function renderHeroes(){const t=today(),I=info(t),nx=nextStart(),dn=diff(t,nx);
  $('phs-more').textContent=(saveOK?'بياناتك محفوظة في جوالك ✓':'تأكد من الحفظ')+'، والدليل والإعدادات هني'}
 async function renderGdRec(){const el=$('gdRec');if(!el)return;const d=await gLoad();
  if(!d){el.innerHTML='<div class="mut">دليلكم المشترك داخل التطبيق.</div><button class="grec-t" data-g="">📖 افتح الدليل</button>';return}
- const r=gRecs()[0];if(!r){el.innerHTML='<button class="grec-t" data-g="">📖 افتح الدليل</button>';return}
+ renderSrsCard();const r=gRecs()[0];if(!r){el.innerHTML='<button class="grec-t" data-g="">📖 افتح الدليل</button>';return}
  el.innerHTML=`<div class="mut">${esc(r.why)}</div><button class="grec-t" data-g="${esc(gPrefix(r.i))}"><b>${esc(d.ch[r.i].t)}</b><br><small class="mut">اقرأ ←</small></button>`}
 const TABS=['today','cal','her','plan','pat','more'];let curTab='today';
 const rvIO=('IntersectionObserver' in window)?new IntersectionObserver(es=>{let i=0;for(const e of es)if(e.isIntersecting){const el=e.target;el.style.transitionDelay=Math.min(i++,6)*60+'ms';el.classList.add('vis');rvIO.unobserve(el)}},{rootMargin:'0px 0px -5% 0px'}):null;
 function reveal(sec){if(!rvIO||!sec||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  sec.querySelectorAll('.card,.phero,.hero,.segs,.mnav,.cal,section>h2,.scroll').forEach(el=>{el.classList.add('rv');el.classList.remove('vis');rvIO.observe(el)})}
-const SEGS={her:[['occ','🎉 مناسبات'],['prof','💗 ملفها'],['mood','😊 مزاجها'],['ans','💬 أجوبتها']],plan:[['chk','🧳 شيّك على أيام'],['next','📅 الدورات الجاية']],pat:[['rep','📋 التقرير'],['ana','🧠 تحليلات'],['num','📊 الأرقام'],['log','🗂️ التواريخ']],more:[['set','⚙️ الإعدادات'],['data','🔐 بياناتك'],['sci','🔬 العلم']]};
+const SEGS={her:[['occ','🎉 مناسبات'],['prof','💗 ملفها'],['mood','😊 مزاجها'],['ans','💬 أجوبتها']],plan:[['chk','🧳 شيّك'],['best','🏆 أفضل يوم'],['ii','🎯 خططي'],['next','📅 الجاية']],pat:[['rep','📋 التقرير'],['ana','🧠 تحليلات'],['rel','💞 العلاقة'],['num','📊 الأرقام'],['log','🗂️ التواريخ']],more:[['set','⚙️ الإعدادات'],['data','🔐 بياناتك'],['sci','🔬 العلم']]};
 function segInd(sec){const bar=sec&&sec.querySelector('.segs');if(!bar)return;const b=bar.querySelector('button.on'),ind=bar.querySelector('.ind');if(b&&ind){ind.style.left=b.offsetLeft+'px';ind.style.width=b.offsetWidth+'px'}}
 function setSeg(id,k,anim){const sec=$('s-'+id);sec.querySelectorAll('.segs button').forEach(b=>{const on=b.dataset.g2===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
  sec.querySelectorAll('[data-seg]').forEach(el=>el.classList.toggle('sh',el.dataset.seg!==k));segInd(sec);
@@ -1239,6 +1509,18 @@ function goTab(k){if(!TABS.includes(k))return;if(k===curTab){scrollTo({top:0,beh
  document.querySelectorAll('section').forEach(sec=>{const on=sec.id==='s-'+k;sec.classList.toggle('on',on);sec.classList.remove('pg-l','pg-r');if(on){void sec.offsetWidth;sec.classList.add(dir);reveal(sec);requestAnimationFrame(()=>segInd(sec))}});
  scrollTo(0,0)}
 $('nav').onclick=e=>{const b=e.target.closest('button');if(b)goTab(b.dataset.s)};
+$('ring').addEventListener('click',e=>{const p=e.target.closest('path[data-d]');if(p)scrub(+p.dataset.d)});
+$('ringR').addEventListener('input',e=>scrub(+e.target.value));
+$('fcG').onclick=e=>{const b=e.target.closest('.fct');if(!b)return;const i=+b.dataset.i;fcSel=fcSel===i?-1:i;renderFc()};
+$('calLay').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;S.calL=b.dataset.l;saveRaw();renderLay();renderCal();slideCal('sl-l')};
+$('bpK').onclick=e=>{const b=e.target.closest('[data-k]');if(b){bpK=b.dataset.k;bpSel=-1;renderBest()}};
+$('bpR').onclick=e=>{const b=e.target.closest('[data-r]');if(b){bpR=+b.dataset.r;bpSel=-1;renderBest()}};
+$('bpOut').onclick=e=>{const b=e.target.closest('.bestL button');if(b){bpSel=+b.dataset.i;renderBest()}};
+$('iiW').onclick=e=>{const b=e.target.closest('[data-w]');if(b){iiW=b.dataset.w;renderII()}};
+$('iiAdd').onclick=()=>{const a=$('iiA').value.trim(),b=$('iiB').value.trim();if(!a||!b){toast('اكتب «إذا» و«بسوي»');return}S.ii.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),a:a.replace(/^إذا\s*/,''),b,w:iiW});$('iiA').value='';$('iiB').value='';save();renderII();toast('انضافت الخطة 🎯')};
+$('iiP').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=IIP[+b.dataset.p];S.ii.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),a:p[0],b:p[1],w:p[2]});save();renderII();toast('انضافت الخطة 🎯')};
+$('iiL').onclick=e=>{const b=e.target.closest('[data-del]');if(!b)return;S.ii=S.ii.filter(x=>x.id!==b.dataset.del);save();renderII()};
+
 function slideCal(dir){const c=$('cal');c.classList.remove('sl-l','sl-r');void c.offsetWidth;c.classList.add(dir)}
 {let x0=null,y0=0;$('cal').addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
  $('cal').addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){if(dx>0)$('mNext').click();else $('mPrev').click()}},{passive:true})}
