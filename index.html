@@ -1101,7 +1101,7 @@ function maybeOnb(){if(S.starts.length)return;try{if(localStorage.getItem('tq-on
   if(S.starts.length&&C){try{renderToday()}catch(e){}}const sec=document.querySelector('section.on');if(sec){sec.classList.remove('on');void sec.offsetWidth;sec.classList.add('on')}
   setTimeout(()=>{sp.remove();maybeOnb()},600)};
  const tm=setTimeout(done,rm?350:1600);sp.onclick=()=>{clearTimeout(tm);done()}})();
-if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker'in navigator&&location.protocol==='https:'){const sw=navigator.serviceWorker;let had=!!sw.controller,rl=false;sw.addEventListener('controllerchange',()=>{if(!had){had=true;return}if(rl)return;rl=true;try{saveRaw()}catch(e){}setTimeout(()=>location.reload(),1500)});sw.register('sw.js',{updateViaCache:'none'}).then(reg=>{const up=()=>reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')up()});setTimeout(up,3000)}).catch(()=>{})}
 }
 </script>
 </body>
