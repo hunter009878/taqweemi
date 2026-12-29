@@ -86,13 +86,20 @@ th{font-size:13px;color:var(--mut);font-weight:600}
 nav{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
 nav button{background:none;border:0;border-radius:0;font-size:13.5px;padding:8px 2px;min-height:58px;color:var(--mut)}
 nav button.on{color:var(--acc);background:none;font-weight:700;box-shadow:inset 0 3px 0 var(--acc)}
-.empty nav button[data-s=cal],.empty nav button[data-s=pat],.empty nav button[data-s=next],.empty nav button[data-s=plan]{visibility:hidden}
+.empty nav button[data-s=cal],.empty nav button[data-s=pat],.empty nav button[data-s=next],.empty nav button[data-s=plan],.empty nav button[data-s=her]{visibility:hidden}
 .cd{justify-content:center;margin-top:8px}.cd .tag{margin:0}
 .msg{font-size:18px;line-height:1.5;padding:14px;background:var(--soft);border-radius:14px;margin-bottom:10px}
 a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:12px;text-decoration:none;font-size:15px;font-weight:700;background:#1f9d55;color:#fff}
 .pr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
 .pr:last-child{border-bottom:0}.pr .tag{margin:0;color:#fff}
 .ok{color:var(--fer);font-weight:700}
+.mood button{font-size:24px;min-width:50px;padding:4px 8px}
+.oc{padding:10px 0;border-bottom:1px solid var(--line)}.oc:last-child{border-bottom:0}
+.oc .tag{color:#fff;margin:4px 0 4px 6px}
+.oc button{min-height:34px;padding:2px 10px;font-size:13px;float:inline-end}
+.cal button .o{position:absolute;top:1px;left:3px;font-size:11px;line-height:1}
+.pf{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:8px;align-items:center;margin:6px 0}.pf input{width:100%}
+.qa{padding:8px 0;border-bottom:1px solid var(--line)}.qa:last-child{border-bottom:0}.qa b{display:block}
 dialog{border:0;border-radius:20px;padding:0;width:min(560px,94vw);max-height:88vh;overflow:auto;overscroll-behavior:contain;background:var(--card);color:var(--ink)}
 dialog::backdrop{background:#0008}
 dialog .in{padding:18px}
@@ -127,6 +134,7 @@ dialog .in{padding:18px}
 
 <div id="todayMain">
 <div class="banner" id="bkBanner" hidden><span id="bkBannerTxt"></span><button id="bkBannerBtn">خذ نسخة</button></div>
+<div id="occSoon"></div>
 <svg id="ring" viewBox="0 0 300 300" role="img" aria-label="حلقة الدورة الحالية"></svg>
 <div class="big" id="phName"></div>
 <div class="sub" id="phSub"></div>
@@ -134,14 +142,17 @@ dialog .in{padding:18px}
 <div class="chips cd" id="countd"></div>
 
 <div class="card"><h3>الأيام الجاية</h3><div class="week" id="week"></div><div class="mut" id="weekTip" style="margin-top:10px"></div></div>
-<div class="card"><h3>وش ممكن تحس اليوم</h3><div id="phExp"></div><div class="meters" id="meters"></div><div class="ev" id="phEv" style="margin-top:10px"></div></div>
+<div class="card"><h3>وش ممكن تحس اليوم</h3><div id="phExp"></div><div class="meters" id="meters"></div><div class="ev" id="phEv" style="margin-top:10px"></div><div id="moodNow" style="margin-top:8px"></div></div>
 <div class="card"><h3>خطتك اليوم</h3><ul class="plan" id="plan"></ul><div id="likesToday"></div></div>
 <div class="card"><h3>رسالة اليوم</h3><div class="msg" id="msgT"></div><div class="row"><a class="btn" id="msgWa" href="#" target="_blank" rel="noopener">أرسلها واتساب</a><button id="msgCopy">انسخ</button><button id="msgNext">غيّرها</button></div><div class="mut" style="margin-top:8px">على حسب مرحلتها اليوم. عدّلها بأسلوبك قبل لا ترسلها. [خبرة عملية]</div></div>
+<div class="card"><h3>فكرة اليوم</h3><div id="ideaT"></div></div>
+<div class="card"><h3>سؤال اليوم</h3><div class="msg" id="qT"></div><label class="lbl" for="qA">جوابها (اختياري)</label><textarea id="qA" placeholder="اكتب جوابها عشان تتذكره"></textarea><div class="row" style="margin-top:8px"><button id="qNext">غيّره</button></div><div class="mut" style="margin-top:8px">في أيام نشاطها وهدوئها أسئلة أعمق، وفي أيام تعبها أسئلة خفيفة. [دليل متوسط] الأسئلة الشخصية المتدرجة زادت القرب بين الناس في التجارب (⁦Aron 1997⁩).</div></div>
 <div class="card"><h3>احتمال الحمل</h3><div id="ferTxt"></div></div>
 <div class="card"><h3>الحكم الشرعي</h3><div id="shTxt"></div></div>
 
 <div class="card"><h3>سجّل اليوم</h3><div class="mut" style="margin-bottom:8px">اللي تلاحظه بنفسك. بعد دورتين أو ثلاث، التطبيق يطلع نمطها هي ويعدّل التوقعات.</div>
-<div class="chips" id="todayTags"></div>
+<div class="lbl" style="margin-top:0">مزاجها اليوم</div><div class="chips mood" id="todayMood"></div>
+<div class="lbl">وش لاحظت</div><div class="chips" id="todayTags"></div>
 <label class="lbl" for="todayNote">ملاحظة</label><textarea id="todayNote" placeholder="أي شي تبي تتذكره عن اليوم"></textarea>
 <div class="row" style="margin-top:12px"><button class="pri" id="startToday">الدورة بدت اليوم</button><button id="endToday">طهرت اليوم</button></div></div>
 
@@ -157,6 +168,24 @@ dialog .in{padding:18px}
 <div class="card" id="calKey"></div>
 </section>
 
+<section id="s-her">
+<h2>عنها</h2>
+<div class="card"><h3>مناسباتكم</h3><div class="mut">كل مناسبة يطلع لك كم باقي عليها، ووين بتكون في دورتها ذاك اليوم، وشلون تخطط له.</div>
+<div id="occList" style="margin-top:8px"></div>
+<h3 style="margin-top:14px">أضف مناسبة</h3>
+<div class="chips" id="ocType"><button data-k="bd" class="on">عيد ميلادها</button><button data-k="ml">ذكرى الملچة</button><button data-k="wd">العرس</button><button data-k="x">غيرها</button></div>
+<input id="ocName" placeholder="اسم المناسبة" style="width:100%;margin-top:8px" hidden>
+<label class="lbl" for="ocDate">التاريخ</label><input type="date" id="ocDate" style="width:100%">
+<div class="row" style="margin-top:8px"><input type="checkbox" id="ocY" checked style="min-height:auto;width:22px;height:22px"><label for="ocY">تتكرر كل سنة</label></div>
+<div class="row" style="margin-top:10px"><button class="pri" id="ocAdd">أضف</button><button id="ocIcs">أضف المناسبات لتقويم الجوال</button></div>
+<div class="mut" style="margin-top:6px">التقويم ينبهك قبل كل مناسبة بأسبوع، ويوم المناسبة الساعة ٩ الصبح.</div></div>
+<div class="card"><h3>مزاجها حسب دورتها</h3><div id="moodSum"></div></div>
+<div class="card"><h3>ملفها</h3><div class="mut">اللي تعرفه عنها. يطلع لك في فكرة اليوم والرسائل، على حسب مرحلتها.</div><div id="profF" style="margin-top:8px"></div></div>
+<div class="card"><h3>أشياء ثانية تحبها</h3><div class="mut">أي شي ثاني تحبه. يطلع لك في أيام الألم والحساسية، وفي الرسائل.</div>
+<div class="row" style="margin-top:8px"><input id="likeIn" placeholder="مثلاً: شوكولاتة داكنة" style="flex:1"><button id="likeAdd">أضف</button></div><div id="likes" style="margin-top:10px"></div></div>
+<div class="card"><h3>اللي عرفته عنها</h3><div class="mut">أجوبتها على «سؤال اليوم».</div><div id="ansList" style="margin-top:6px"></div></div>
+</section>
+
 <section id="s-plan">
 <h2>خطط</h2>
 <div class="card"><h3>شيّك على أيام سفرة أو مناسبة</h3><div class="mut">اختار من يوم إلى يوم، ويطلع لك وش متوقع فيها.</div>
@@ -166,6 +195,14 @@ dialog .in{padding:18px}
 <div style="margin-top:12px"><button class="pri w" id="plGo">شوف</button></div>
 <div id="plOut" style="margin-top:12px"></div></div>
 <div class="card" id="ramCard" hidden><h3>رمضان</h3><div id="ramOut"></div></div>
+<h2>الدورات الجاية</h2>
+<div class="mut" id="nextNote"></div>
+<div class="scroll"><table class="stack" id="nextT"></table></div>
+<div class="card"><h3>أضفها لتقويم الجوال</h3>
+<div class="mut">التطبيق ما يقدر يرسل تنبيهات لحاله، فتقويم الآيفون يسويها عنه: تنبيه الساعة ٩ الليل قبل كل بداية، و٨ الصبح أول يوم الحساسية والذروة.</div>
+<div class="row" style="margin-top:10px"><input type="checkbox" id="icsDisc" checked style="min-height:auto;width:22px;height:22px"><label for="icsDisc">عناوين مخفية (رموز بس: 🔴 💗 🟣 🌿)</label></div>
+<div class="row" style="margin-top:10px"><button class="pri" id="icsGo">أضف ٦ دورات للتقويم</button></div>
+<div class="mut" style="margin-top:8px">إذا ما فتح التقويم من التطبيق، افتح التطبيق من سفاري وجرّب مرة ثانية.</div></div>
 </section>
 
 <section id="s-pat">
@@ -178,16 +215,6 @@ dialog .in{padding:18px}
 <label class="lbl" for="addStart">أضف بداية دورة قديمة</label><div class="row"><input type="date" id="addStart"><button id="addStartBtn">أضف</button></div></div>
 </section>
 
-<section id="s-next">
-<h2>الدورات الجاية</h2>
-<div class="mut" id="nextNote"></div>
-<div class="scroll"><table class="stack" id="nextT"></table></div>
-<div class="card"><h3>أضفها لتقويم الجوال</h3>
-<div class="mut">التطبيق ما يقدر يرسل تنبيهات لحاله، فتقويم الآيفون يسويها عنه: تنبيه الساعة ٩ الليل قبل كل بداية، و٨ الصبح أول يوم الحساسية والذروة.</div>
-<div class="row" style="margin-top:10px"><input type="checkbox" id="icsDisc" checked style="min-height:auto;width:22px;height:22px"><label for="icsDisc">عناوين مخفية (رموز بس: 🔴 💗 🟣 🌿)</label></div>
-<div class="row" style="margin-top:10px"><button class="pri" id="icsGo">أضف ٦ دورات للتقويم</button></div>
-<div class="mut" style="margin-top:8px">إذا ما فتح التقويم من التطبيق، افتح التطبيق من سفاري وجرّب مرة ثانية.</div></div>
-</section>
 
 <section id="s-more">
 <h2>الإعدادات</h2>
@@ -199,8 +226,6 @@ dialog .in{padding:18px}
 <div class="row" style="margin-top:8px"><label for="inP">مدة الدم</label><input id="inP" type="number" min="2" max="10" style="width:6em"><span class="mut">أيام</span></div>
 <div class="row" style="margin-top:8px"><input type="checkbox" id="inAuto" style="min-height:auto;width:22px;height:22px"><label for="inAuto">احسبها تلقائياً من التواريخ اللي أسجلها</label></div>
 </div>
-<div class="card"><h3>اللي تحبه</h3><div class="mut">أكلها، حلاها، مشروبها، ورداتها. تطلع لك في أيام الألم والحساسية.</div>
-<div class="row" style="margin-top:8px"><input id="likeIn" placeholder="مثلاً: شوكولاتة داكنة" style="flex:1"><button id="likeAdd">أضف</button></div><div id="likes" style="margin-top:10px"></div></div>
 <div class="card"><h3>قفل برمز</h3><div class="row"><input id="pinSet" type="password" inputmode="numeric" placeholder="رمز جديد" autocomplete="off" style="width:9em"><button id="pinSave">حفظ</button><button id="pinClear">إلغاء القفل</button></div><div class="mut" id="pinState" style="margin-top:6px"></div></div>
 <div class="card"><h3>رابطك الخاص</h3><div class="mut">التطبيق يحفظ بياناتك في الجوال مرتين، ويحطها بعد داخل رابط خاص فيك. إذا انمسح التطبيق أو بدّلت جوالك، افتح هالرابط وكل شي يرجع. احفظه في الملاحظات، و<b>لا ترسله لأحد</b> لأن فيه بياناتها.</div><div class="row" style="margin-top:10px"><button class="pri" id="lnkCopy">انسخ رابطك الخاص</button></div><div class="mut" id="lnkState" style="margin-top:8px"></div></div>
 <div class="card"><h3>نسخة احتياطية</h3><div class="mut" id="bkState"></div>
@@ -220,6 +245,8 @@ dialog .in{padding:18px}
 <p><b>الانتظام:</b> الطبيعي طول من ٢٤ إلى ٣٨ يوم، والفرق بين أقصر وأطول دورة ٧ إلى ٩ أيام بالكثير، والدم ٨ أيام بالكثير. [دليل قوي] <a href="https://www.merckmanuals.com/professional/multimedia/table/normal-menstrual-parameters" target="_blank" rel="noopener">FIGO عبر Merck</a></p>
 <p><b>الحديد:</b> المرأة من ١٩ إلى ٥٠ سنة تحتاج ١٨ ملغ حديد باليوم، والرجل ٨. والدورة الغزيرة من أسباب نقصه، والأكل اللي فيه فيتامين C يزيد امتصاصه. [دليل قوي] <a href="https://medlineplus.gov/ency/article/002422.htm" target="_blank" rel="noopener">MedlinePlus</a></p>
 <p><b>رمضان والعمرة:</b> الحائض ما تصلي ولا تصوم [«أَلَيْسَ إِذَا حَاضَتْ لَمْ تُصَلِّ وَلَمْ تَصُمْ»] البخاري ٣٠٤، وتقضي الصوم بس [«فَنُؤْمَرُ بِقَضَاءِ الصَّوْمِ وَلَا نُؤْمَرُ بِقَضَاءِ الصَّلَاةِ»] مسلم ٣٣٥، وتسوي كل المناسك إلا الطواف [«غَيْرَ أَنْ لَا تَطُوفِي بِالْبَيْتِ حَتَّى تَطْهُرِي»] البخاري ٣٠٥. وتواريخ رمضان من تقويم أم القرى، وممكن تفرق يوم حسب رؤية الهلال.</p>
+<p><b>سؤال اليوم:</b> أزواج غرباء سألوا بعض أسئلة شخصية متدرجة، وحسّوا بقرب أكثر من اللي سألوا أسئلة سطحية. [دليل متوسط] <a href="https://doi.org/10.1177/0146167297234003" target="_blank" rel="noopener">Aron 1997</a></p>
+<p><b>مزاجها:</b> التطبيق ما يفترض شي عن مزاجها. يحسبه من اللي تسجله إنت بس، ويطلع النمط بعد دورتين على الأقل.</p>
 <p><b>الحكم الشرعي:</b> [«اصْنَعُوا كُلَّ شَيْءٍ إِلَّا النِّكَاحَ»] رواه مسلم ٣٠٢. ﴿فَإِذَا تَطَهَّرْنَ فَأْتُوهُنَّ مِنْ حَيْثُ أَمَرَكُمُ اللَّهُ﴾ البقرة ٢٢٢.</p>
 <p class="mut">الجدول تقدير من المتوسطات ومن سجلها. علاماتها وكلامها أصدق من أي حساب.</p>
 </div>
@@ -229,9 +256,9 @@ dialog .in{padding:18px}
 <nav id="nav">
 <button data-s="today" class="on">اليوم</button>
 <button data-s="cal">التقويم</button>
+<button data-s="her">عنها</button>
 <button data-s="plan">خطط</button>
 <button data-s="pat">نمطها</button>
-<button data-s="next">الجاية</button>
 <button data-s="more">المزيد</button>
 </nav>
 
@@ -240,7 +267,7 @@ dialog .in{padding:18px}
 <script>
 {
 const K='tq2',KOLD='tq1';
-const DEF={v:3,starts:[],ends:{},L:30,P:7,auto:true,logs:{},notes:{},pin:'',likes:[],mode:'avoid',lastBackup:0,ts:0,hideInst:false};
+const DEF={v:3,starts:[],ends:{},L:30,P:7,auto:true,logs:{},notes:{},pin:'',likes:[],mode:'avoid',lastBackup:0,ts:0,hideInst:false,prof:{},occ:[],mood:{},ans:{}};
 const clone=o=>JSON.parse(JSON.stringify(o));
 const isD=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s);
 const clampN=(v,a,b,d)=>{v=Math.round(+v);return isFinite(v)&&v?Math.min(b,Math.max(a,v)):d};
@@ -254,6 +281,11 @@ function norm(o){
  if(!Array.isArray(S.likes))S.likes=[];S.likes=S.likes.filter(x=>typeof x==='string').slice(0,40);
  S.L=clampN(S.L,20,45,30);S.P=clampN(S.P,2,10,7);S.auto=S.auto!==false;
  if(!['avoid','conceive','none'].includes(S.mode))S.mode='avoid';
+ for(const k of['prof','mood','ans'])if(!S[k]||typeof S[k]!=='object'||Array.isArray(S[k]))S[k]={};
+ for(const k in S.prof)if(typeof S.prof[k]!=='string'||!S.prof[k].trim())delete S.prof[k];else S.prof[k]=S.prof[k].slice(0,120);
+ for(const k in S.mood){const v=+S.mood[k];if(!isD(k)||!(v>=1&&v<=5))delete S.mood[k];else S.mood[k]=Math.round(v)}
+ for(const k in S.ans)if(typeof S.ans[k]!=='string'||!S.ans[k].trim())delete S.ans[k];else S.ans[k]=S.ans[k].slice(0,400);
+ S.occ=(Array.isArray(S.occ)?S.occ:[]).filter(o=>o&&isD(o.d)&&['bd','ml','wd','x'].includes(o.k)).map(o=>({id:String(o.id||Math.random().toString(36).slice(2,8)),k:o.k,d:o.d,y:!!o.y,n:typeof o.n==='string'?o.n.slice(0,40):''})).slice(0,40);
  S.pin=typeof S.pin==='string'?S.pin:'';S.lastBackup=+S.lastBackup||0;S.ts=+S.ts||0;S.hideInst=!!S.hideInst;S.v=3;
  return S;
 }
@@ -349,7 +381,7 @@ lu:['وش رايج نسوي سهرة رايقة الليلة؟','الحمد لل
 pm:['إذا تعبانة اليوم لا تشيلين هم، أنا موجود 🤍','مقدّرج وايد، وأدري إن هالأيام متعبة','تبين شي أجيبه لج وأنا راجع؟'],
 late:['شلونج اليوم؟ 🤍','خبريني إذا تبين شي']};
 let mOff=0;const doy=()=>Math.floor(today()/864e5);
-function msgList(ph){const a=(MSG[ph]||MSG.lu).slice();if((ph==='p1'||ph==='p2'||ph==='pm')&&S.likes.length)a.push('تبين أجيب لج '+S.likes[(doy()+mOff)%S.likes.length]+'؟ 🤍');return a}
+function msgList(ph){const a=(MSG[ph]||MSG.lu).slice();const L=S.likes.concat(['sweet','drink','food'].map(k=>S.prof[k]).filter(Boolean));if((ph==='p1'||ph==='p2'||ph==='pm')&&L.length)a.push('تبين أجيب لج '+L[(doy()+mOff)%L.length]+'؟ 🤍');if((ph==='f'||ph==='ov')&&S.prof.place)a.push('وش رايج نروح '+S.prof.place+' هالأسبوع؟ 😍');return a}
 function renderMsg(ph){const a=msgList(ph),m=a[((doy()+mOff)%a.length+a.length)%a.length];$('msgT').textContent=m;$('msgWa').href='https://wa.me/?text='+encodeURIComponent(m)}
 const HF=(()=>{try{const f=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{year:'numeric',month:'numeric',day:'numeric'});return/islamic/.test(f.resolvedOptions().calendar)?f:null}catch(e){return null}})();
 const hij=d=>{const p={};HF.formatToParts(d).forEach(x=>p[x.type]=x.value);return{y:parseInt(p.year||p.relatedYear),m:+p.month,d:+p.day}};
@@ -397,6 +429,72 @@ function renderRam(){
  h+='<p class="mut">الحائض ما تصلي ولا تصوم [«أَلَيْسَ إِذَا حَاضَتْ لَمْ تُصَلِّ وَلَمْ تَصُمْ»] (البخاري ٣٠٤)، وتقضي الصوم بس [«فَنُؤْمَرُ بِقَضَاءِ الصَّوْمِ وَلَا نُؤْمَرُ بِقَضَاءِ الصَّلَاةِ»] (مسلم ٣٣٥). التواريخ من تقويم أم القرى، وممكن تفرق يوم حسب رؤية الهلال.</p>';
  $('ramOut').innerHTML=h;$('ramCard').hidden=false;
 }
+
+const MO=['😣','😕','😐','🙂','😍'];
+function renderMood(el,key){const v=S.mood[key]||0;
+ el.innerHTML=MO.map((e,i)=>`<button data-v="${i+1}" class="${v===i+1?'on':''}" aria-pressed="${v===i+1}" aria-label="مزاج ${ar(i+1)} من ٥">${e}</button>`).join('');
+ el.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const n=+b.dataset.v;if(S.mood[key]===n)delete S.mood[key];else S.mood[key]=n;save();renderMood(el,key)}}
+function moodStats(){const byPh={},byD={},cyc=new Set();let n=0;
+ for(const k in S.mood){const I=info(pd(k));if(I.pred||I.ph==='late')continue;n++;cyc.add(ks(I.start));(byPh[I.ph]=byPh[I.ph]||[]).push(S.mood[k]);(byD[I.d]=byD[I.d]||[]).push(S.mood[k])}
+ let best=null,worst=null;
+ if(n>=8&&cyc.size>=2)for(let s=1;s<=C.L-4;s++){const v=[];for(let d=s;d<s+5;d++)if(byD[d])v.push(...byD[d]);if(v.length>=3){const a=avg(v);if(!best||a>best.a)best={s,a};if(!worst||a<worst.a)worst={s,a}}}
+ if(best&&worst&&best.a-worst.a<0.5){best=null;worst=null}
+ return{n,cyc:cyc.size,byPh,best,worst}}
+const PF=[['food','أكلها المفضل'],['sweet','حلاها'],['drink','مشروبها'],['perfume','عطرها'],['flower','وردها'],['color','لونها'],['place','مكانها المفضل'],['wish','شي تتمناه'],['happy','شي يفرّحها'],['upset','شي يزعلها'],['ring','مقاس خاتمها'],['size','مقاس ملابسها'],['shoe','مقاس جوتيها']];
+const pv=(k,f)=>S.prof[k]?S.prof[k]:f;
+const IDEA={
+ p1:[()=>'قعدة دافية في البيت: فلم وبطانية وشي حار تشربه',()=>'كمادة حارة، و'+pv('sweet','حلاها المفضل'),'[دليل متوسط] الحرارة خففت ألم الدورة في التجارب (Jo 2018)'],
+ p2:[()=>'مشوار خفيف بالسيارة أو قهوة هادية',()=>pv('drink','مشروبها المفضل')+' توصله لها','[خبرة عملية]'],
+ f:[()=>'جربوا مكان جديد مع بعض، أو نشاط فيه حركة',()=>pv('flower','ورد')+' بدون مناسبة','[دليل متوسط] الأنشطة الجديدة المشتركة تقرّب الزوجين (Aron 2000)'],
+ ov:[()=>'عشا رومانسي'+(S.prof.place?' في '+S.prof.place:' في مكان حلو'),()=>pv('perfume','عطرها')+' أو '+pv('flower','ورد'),'[دليل متوسط] رغبتها ونشاطها أعلى عند كثير من النساء في هالأيام'],
+ lu:[()=>'سهرة رايقة: عشا في البيت أو '+pv('place','مكانها المفضل'),()=>S.prof.wish?'خطوة صغيرة نحو: '+S.prof.wish:'شي صغير يذكّرها فيك','[خبرة عملية]'],
+ pm:[()=>'خلّ اليوم خفيف، وجيب لها '+pv('food','أكلها المفضل')+' للبيت',()=>pv('sweet','حلاها')+' أو '+pv('drink','مشروبها'),'[دليل متوسط] الأكل يزيد حوالي ١٧٠ سعرة باليوم بعد الإباضة، والرغبة في الحلا تزيد (Tucker 2024)'],
+ late:[()=>'يوم هادي وقريب منها',()=>'وجودك وكلمة حلوة','[خبرة عملية]']};
+function renderIdea(ph){const x=IDEA[ph]||IDEA.lu,empty=!Object.keys(S.prof).length;
+ $('ideaT').innerHTML=`<p style="margin:0 0 6px"><b>طلعة:</b> ${esc(x[0]())}</p><p style="margin:0 0 6px"><b>هدية صغيرة:</b> ${esc(x[1]())}</p><div class="mut">${esc(iso(x[2]))}${empty?'<br>عبّ «ملفها» من تبويب «عنها» عشان تصير الأفكار على ذوقها.':''}</div>`}
+const QS={
+ d:['وش أحلى ذكرى عندج من طفولتج؟','لو تقدرين تسافرين أي مكان بكرة، وين تروحين؟ وليش؟','وش الشي اللي تتمنين نسويه مع بعض أول سنة؟','منو أكثر شخص أثّر فيج؟ وشلون؟','وش الشي اللي يخليج تحسين إنج محبوبة؟','وش حلم عندج ما قلتيه لأحد؟','وش أكثر شي تفتخرين فيه بنفسج؟','شلون تتخيلين بيتنا؟','وش الشي اللي تحبينه فيني ويمكن ما قلتيه؟','لو يرجع فيج الزمن سنة، وش تغيرين؟','وش يوم مثالي عندج من الصبح لين الليل؟','وش أكثر شي تخافين منه في الحياة؟'],
+ l:['وش تشتهين الحين؟','وش أكثر شي يريحج إذا تعبانة؟','وش نوع الأفلام اللي تحبينها؟','وش أغنية عاجبتج هالأيام؟','لو بجيب لج شي حلو بكرة، وش تختارين؟','وش أحلى شي صار لج هالأسبوع؟','قهوة ولا شاي؟ وشلون تحبينه؟','وش أكلة تذكرج بالبيت؟']};
+let qOff=0;
+function qNow(ph){const c=(ph==='p1'||ph==='p2'||ph==='pm'||ph==='late')?'l':'d',a=QS[c],i=((doy()+qOff)%a.length+a.length)%a.length;return{id:c+i,t:a[i]}}
+function renderQ(ph){const q=qNow(ph);$('qT').textContent=q.t;$('qT').dataset.id=q.id;if(document.activeElement!==$('qA'))$('qA').value=S.ans[q.id]||''}
+const qText=id=>{const a=QS[id[0]];return a?a[+id.slice(1)]:''};
+const OK={bd:['🎂','عيد ميلادها'],ml:['💍','ذكرى الملچة'],wd:['💒','العرس'],x:['⭐','']};
+const OADV={p1:'أول أيام دورتها: خلّ الاحتفال هادي ودافي، والمفاجأة شي يريحها.',p2:'أيام دورتها: احتفال خفيف وقريب.',f:'أيام نشاطها: وقت ممتاز لطلعة أو مفاجأة كبيرة.',ov:'ذروة نشاطها ورغبتها: أحلى وقت لعشا رومانسي.',lu:'أيام هدوئها: سهرة رايقة تناسبها.',pm:'أيام حساسيتها: دلّعها بشي تحبه، وخلّ البرنامج خفيف.',late:''};
+const oName=o=>o.k==='x'?(o.n||'مناسبة'):OK[o.k][1];
+function nextOcc(o){const d=pd(o.d),t=today();if(!o.y)return d;let n=new Date(t.getFullYear(),d.getMonth(),d.getDate(),12);if(n<t)n=new Date(t.getFullYear()+1,d.getMonth(),d.getDate(),12);return n}
+function occRow(o,full){const t=today(),n=nextOcc(o),k=diff(t,n),I=info(n),past=k<0;
+ let h=`<div class="oc">${full?`<button data-del="${esc(o.id)}">حذف</button>`:''}<b>${OK[o.k][0]} ${esc(oName(o))}</b>`;
+ if(o.k==='bd'&&o.y){const age=n.getFullYear()-pd(o.d).getFullYear();if(age>0&&age<100)h+=` <span class="mut">(تكمل ${ar(age)})</span>`}
+ h+=`<div class="mut">${fdw(n)} ${ar(n.getFullYear())} · ${past?'مرّت':k===0?'اليوم 🎉':'بعد '+plural(k)}</div>`;
+ if(!past){h+=`<span class="tag" style="background:${PH[I.ph].c}">${PH[I.ph].n}</span> ${OADV[I.ph]}`;
+  if(o.k==='wd'){const hd=[];for(let i=0;i<7;i++){const d=add(n,i);if(isH(info(d).ph))hd.push(d)}
+   h+=`<div style="margin-top:4px">${hd.length?`أول أسبوع بعده فيه ${plural(hd.length)} دورة متوقعة: ${runs(hd)}.`:'<span class="ok">أول أسبوع بعده ما فيه دورة متوقعة.</span>'} تقدر تشيّك على تواريخ ثانية من «خطط».</div>`}
+  if(k>120)h+='<div class="mut">توقع بعيد، ويتدقق مع كل دورة تسجلها.</div>'}
+ return h+'</div>'}
+const occSorted=()=>S.occ.slice().sort((a,b)=>{const x=diff(today(),nextOcc(a)),y=diff(today(),nextOcc(b));return(x<0?1e5-x:x)-(y<0?1e5-y:y)});
+function renderOcc(){
+ $('occList').innerHTML=S.occ.length?occSorted().map(o=>occRow(o,true)).join(''):'<div class="mut">ما فيه مناسبات للحين. أضف عيد ميلادها وذكرى الملچة تحت.</div>';
+ const soon=occSorted().filter(o=>{const k=diff(today(),nextOcc(o));return k>=0&&k<=14});
+ $('occSoon').innerHTML=soon.length?`<div class="card">${soon.map(o=>occRow(o,false)).join('')}</div>`:'';
+}
+function renderMoodSum(){const M=moodStats();let h='';
+ if(!M.n){$('moodSum').innerHTML='<div class="mut">سجّل مزاجها كل يوم من تبويب «اليوم» (من 😣 إلى 😍). بعد دورتين يطلع لك نمطها هي: أي أيام مزاجها أحلى، وأي أيام تحتاج فيها هدوء.</div>';return}
+ h+=ORD.filter(p=>M.byPh[p]&&M.byPh[p].length>=2).map(p=>{const a=avg(M.byPh[p]);return`<div class="hb" style="grid-template-columns:6.5em minmax(0,1fr) 4.5em"><span>${PH[p].n}</span><div class="bar"><i style="width:${a/5*100}%;background:${PH[p].c}"></i></div><span>${MO[Math.round(a)-1]} ${ar(a.toFixed(1))}</span></div>`}).join('');
+ if(M.best)h+=`<p style="margin:8px 0 0">مزاجها أحلى في الأيام <b>${ar(M.best.s)}–${ar(M.best.s+4)}</b> من الدورة${M.worst?`، وأتعب في الأيام <b>${ar(M.worst.s)}–${ar(M.worst.s+4)}</b>`:''}.</p>`;
+ h+=`<div class="mut" style="margin-top:6px">من ${ar(M.n)} يوم مسجل في ${ar(M.cyc)} ${M.cyc===1?'دورة':'دورات'}.${M.cyc<2?' النمط يطلع بعد دورتين.':''}</div>`;
+ $('moodSum').innerHTML=h}
+let pfBuilt=false;
+function renderProf(){if(!pfBuilt){$('profF').innerHTML=PF.map(([k,n])=>`<div class="pf"><label for="pf_${k}">${n}</label><input id="pf_${k}" data-k="${k}" maxlength="120"></div>`).join('');pfBuilt=true;
+  $('profF').oninput=e=>{const k=e.target.dataset.k;if(!k)return;const v=e.target.value;if(v.trim())S.prof[k]=v;else delete S.prof[k];clearTimeout(pft);pft=setTimeout(save,500)}}
+ for(const[k]of PF){const el=$('pf_'+k);if(document.activeElement!==el)el.value=S.prof[k]||''}}
+let pft;
+function renderAns(){const ks_=Object.keys(S.ans);$('ansList').innerHTML=ks_.length?ks_.map(id=>`<div class="qa"><b>${esc(qText(id))}</b>${esc(S.ans[id])}</div>`).join(''):'<div class="mut">للحين ما فيه. اسألها «سؤال اليوم» واكتب جوابها.</div>'}
+function icsOcc(){const stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',D=d=>ks(d).replace(/-/g,'');
+ const out=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//taqweemi//ar','CALSCALE:GREGORIAN'];
+ for(const o of S.occ){const d=pd(o.d),ttl=OK[o.k][0]+' '+oName(o);
+  out.push(['BEGIN:VEVENT','UID:occ-'+o.id+'@taqweemi','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+D(d),'DTEND;VALUE=DATE:'+D(add(d,1)),'SUMMARY:'+ttl,'TRANSP:TRANSPARENT'].concat(o.y?['RRULE:FREQ=YEARLY']:[]).concat(['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+ttl+' بعد أسبوع','TRIGGER:-P7D','END:VALARM','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+ttl+' اليوم','TRIGGER:PT9H','END:VALARM','END:VEVENT']).join('\r\n'))}
+ out.push('END:VCALENDAR');return out.join('\r\n')}
 
 let C;
 function stats(){
@@ -483,9 +581,9 @@ function planHTML(ph,I){
  }
  return items.map(([a,b])=>`<li>${esc(a)}<small>${esc(iso(b))}</small></li>`).join('');
 }
-function likesHTML(){
- if(!S.likes.length)return'<div class="mut" style="margin-top:8px">أضف اللي تحبه من «المزيد»، ويطلع لك هني في أيام الألم والحساسية.</div>';
- return'<div style="margin-top:10px"><b>من قائمتها:</b> '+S.likes.map(x=>`<span class="tag">${esc(x)}</span>`).join('')+'</div>';
+function likesHTML(){const L=['sweet','drink','food','flower'].map(k=>S.prof[k]).filter(Boolean).concat(S.likes);
+ if(!L.length)return'<div class="mut" style="margin-top:8px">عبّ «ملفها» من تبويب «عنها»، ويطلع لك هني اللي تحبه في أيام الألم والحساسية.</div>';
+ return'<div style="margin-top:10px"><b>من قائمتها:</b> '+L.map(x=>`<span class="tag">${esc(x)}</span>`).join('')+'</div>';
 }
 function ferHTML(I){
  const O=I.len-13,ov=add(I.start,O-1);
@@ -530,7 +628,10 @@ function renderToday(){
  if(pr.sens)pt.push(`حساسة أكثر في الأيام ${ar(pr.sens.a)}–${ar(pr.sens.b)}`);
  $('phPers').innerHTML=pt.length?pt.map(x=>`<span class="tag">حسب سجلها: ${x}</span>`).join(''):'';
  $('countd').innerHTML=countHTML(I,t);
- renderMsg(I.ph);
+ renderMsg(I.ph);renderIdea(I.ph);renderQ(I.ph);renderMood($('todayMood'),ks(t));
+ const M=moodStats(),mp=M.byPh[I.ph];
+ $('moodNow').innerHTML=mp&&mp.length>=3?`<b>حسب سجلها:</b> مزاجها في هالمرحلة ${MO[Math.round(avg(mp))-1]} ${ar(avg(mp).toFixed(1))} من ٥.`:'';
+ if(M.best)$('phPers').innerHTML+=`<span class="tag">حسب سجلها: مزاجها أحلى في الأيام ${ar(M.best.s)}–${ar(M.best.s+4)}</span>`;
  let w='',best=null;
  for(let i=0;i<7;i++){const dt=add(t,i),J=info(dt);w+=`<div class="${i===0?'t':''}" style="background:${PH[J.ph].c}">${WS[dt.getDay()]}<b>${ar(dt.getDate())}</b>${PH[J.ph].s}</div>`;if(!best&&i>0&&(J.ph==='f'||J.ph==='ov'))best=dt}
  $('week').innerHTML=w;
@@ -581,11 +682,12 @@ function renderCal(){
  $('mTitle').textContent=MN[vm.getMonth()]+' '+ar(vm.getFullYear());
  const t=ks(today());
  let h=WS.map(w=>`<div class="wd">${w}</div>`).join('');
+ const om={};for(const o of S.occ){const d=pd(o.d);om[o.y?'y'+d.getMonth()+'-'+d.getDate():ks(d)]=OK[o.k][0]}
  for(let i=0;i<vm.getDay();i++)h+='<div></div>';
  const dim=new Date(vm.getFullYear(),vm.getMonth()+1,0).getDate();
  for(let d=1;d<=dim;d++){
   const dt=new Date(vm.getFullYear(),vm.getMonth(),d,12),k=ks(dt),I=info(dt);
-  h+=`<button data-k="${k}" class="${k===t?'t':''}" style="background:${PH[I.ph].c}" aria-label="${fdw(dt)}، ${PH[I.ph].n}">${ar(d)}${I.fer>=2?'<span class="d"></span>':''}${S.logs[k]||S.notes[k]||S.starts.includes(k)?'<span class="l"></span>':''}</button>`;
+  h+=`<button data-k="${k}" class="${k===t?'t':''}" style="background:${PH[I.ph].c}" aria-label="${fdw(dt)}، ${PH[I.ph].n}">${ar(d)}${I.fer>=2?'<span class="d"></span>':''}${S.logs[k]||S.notes[k]||S.mood[k]||S.starts.includes(k)?'<span class="l"></span>':''}${(om[k]||om['y'+dt.getMonth()+'-'+dt.getDate()])?'<span class="o">'+(om[k]||om['y'+dt.getMonth()+'-'+dt.getDate()])+'</span>':''}</button>`;
  }
  $('cal').innerHTML=h;
  $('calKey').innerHTML=ORD.map(p=>`<span class="tag"><span class="dot" style="background:${PH[p].c}"></span>${PH[p].n}</span>`).join('')+`<div class="mut" style="margin-top:6px">النقطة البيضا تحت الرقم: خصوبة عالية. النقطة فوق: فيه تسجيل. اضغط أي يوم للتفاصيل والتسجيل.</div>`;
@@ -594,10 +696,10 @@ function openDay(k){
  const dt=pd(k),I=info(dt),P=PH[I.ph],cs=ks(I.start),isS=S.starts.includes(k),isE=!I.pred&&S.ends[cs]===k;
  $('shIn').innerHTML=`<div class="row" style="justify-content:space-between"><h2 style="margin:0;color:${P.c}">${P.n}</h2><button id="dX" aria-label="سكّر">✕</button></div><div class="mut">${fdw(dt)} ${ar(dt.getFullYear())} · اليوم ${ar(I.d)} من ${ar(I.len)}${I.pred?' · متوقع':''}</div>
  <p>${esc(P.exp)}</p><ul class="plan">${planHTML(I.ph,I)}</ul><p class="mut">احتمال الحمل: ${FER[I.fer]}. ${esc(shariaTxt(I,dt))}</p>
- <h3>سجّل</h3><div class="chips" id="dTags"></div>
+ <h3>سجّل</h3><div class="lbl" style="margin-top:0">مزاجها</div><div class="chips mood" id="dMood"></div><div class="lbl">وش لاحظت</div><div class="chips" id="dTags"></div>
  <label class="lbl" for="dNote">ملاحظة</label><textarea id="dNote"></textarea>
  <div class="row" style="margin-top:12px"><button id="dStart" class="${isS?'on':''}">${isS?'بداية دورة (إلغاء)':'الدورة بدت هذا اليوم'}</button>${!I.pred&&I.d<=12&&!isS?`<button id="dEnd" class="${isE?'on':''}">${isE?'طهرت هذا اليوم (إلغاء)':'طهرت هذا اليوم'}</button>`:''}<button id="dClose">سكّر</button></div>`;
- renderTags($('dTags'),k);
+ renderTags($('dTags'),k);renderMood($('dMood'),k);
  $('dNote').value=S.notes[k]||'';
  $('dNote').oninput=e=>setNote(k,e.target.value);
  $('dStart').onclick=()=>{$('sh').close();toggleStart(k)};
@@ -662,7 +764,7 @@ function all(){
  $('instB').hidden=SA||S.hideInst;
  renderSet();
  if(empty)return;
- C=stats();renderToday();renderCal();renderNext();renderPat();renderRam();if(plDone)renderPlan(true);
+ C=stats();renderToday();renderCal();renderNext();renderPat();renderRam();if(plDone)renderPlan(true);renderOcc();renderMoodSum();renderProf();renderAns();
 }
 
 function ics(){
@@ -692,6 +794,14 @@ $('instX').onclick=()=>{S.hideInst=true;saveRaw();$('instB').hidden=true};
 $('msgNext').onclick=()=>{mOff++;renderMsg(info(today()).ph)};
 $('msgCopy').onclick=()=>{const m=$('msgT').textContent;try{navigator.clipboard.writeText(m).then(()=>toast('انسخت'),()=>toast('حدد النص وانسخه'))}catch(e){toast('حدد النص وانسخه')}};
 $('plGo').onclick=()=>renderPlan(false);
+let ocK='bd';
+$('ocType').onclick=e=>{const b=e.target.closest('button');if(!b)return;ocK=b.dataset.k;document.querySelectorAll('#ocType button').forEach(x=>x.classList.toggle('on',x===b));$('ocName').hidden=ocK!=='x';$('ocY').checked=ocK!=='wd'};
+$('ocAdd').onclick=()=>{const d=$('ocDate').value;if(!isD(d)){toast('اختر التاريخ');return}const n=$('ocName').value.trim();if(ocK==='x'&&!n){toast('اكتب اسم المناسبة');return}
+ S.occ.push({id:Math.random().toString(36).slice(2,8),k:ocK,d,y:$('ocY').checked,n:ocK==='x'?n.slice(0,40):''});$('ocDate').value='';$('ocName').value='';save();all();toast('انضافت')};
+$('occList').onclick=e=>{const b=e.target.closest('button[data-del]');if(!b)return;if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='متأكد؟';setTimeout(()=>{if(b.isConnected){b.dataset.arm='';b.textContent='حذف'}},3000);return}S.occ=S.occ.filter(o=>o.id!==b.dataset.del);save();all()};
+$('ocIcs').onclick=()=>{if(!S.occ.length){toast('أضف مناسبة أول');return}giveFile(icsOcc(),'taqweemi-occasions.ics','text/calendar',true)};
+$('qNext').onclick=()=>{qOff++;$('qA').value='';renderQ(info(today()).ph)};
+let qt;$('qA').oninput=e=>{const id=$('qT').dataset.id,v=e.target.value;if(v.trim())S.ans[id]=v.slice(0,400);else delete S.ans[id];clearTimeout(qt);qt=setTimeout(()=>{save();renderAns()},500)};
 $('lnkCopy').onclick=async()=>{clearTimeout(ht);await writeHash();const u=location.href;try{await navigator.clipboard.writeText(u);toast('انسخ. احفظه في الملاحظات');S.lastBackup=Date.now();save();all()}catch(e){$('bk').value=u;toast('حدد الرابط من خانة النص وانسخه')}};
 $('startToday').onclick=()=>toggleStart(ks(today()));
 $('endToday').onclick=()=>toggleEnd(ks(today()));
