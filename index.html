@@ -141,12 +141,6 @@ button:disabled{opacity:.45}
 @keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:none;opacity:1}}
 @keyframes draw{from{stroke-dasharray:0 302}to{stroke-dasharray:302 302}}
 @keyframes float{50%{transform:translateY(-9px)}}
-section.on>*:not(#todayMain),section.on #todayMain>*{animation:up .5s cubic-bezier(.2,.7,.2,1) both}
-section.on>*:nth-child(2),section.on #todayMain>*:nth-child(2){animation-delay:.05s}
-section.on>*:nth-child(3),section.on #todayMain>*:nth-child(3){animation-delay:.1s}
-section.on>*:nth-child(4),section.on #todayMain>*:nth-child(4){animation-delay:.15s}
-section.on>*:nth-child(5),section.on #todayMain>*:nth-child(5){animation-delay:.2s}
-section.on>*:nth-child(n+6),section.on #todayMain>*:nth-child(n+6){animation-delay:.25s}
 #ring .seg{transform-origin:150px 150px;animation:seg .55s cubic-bezier(.2,.7,.2,1) both}
 #phName{animation:pop .5s .2s both}
 nav{background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5)}
@@ -217,6 +211,133 @@ nav button.on svg{transform:translateY(-2px) scale(1.12)}
 .toc-p{display:block;width:100%;text-align:start;background:none;border:0;font-weight:700;color:#a37a2c;margin:18px 0 2px;padding:4px;min-height:auto}
 .gd-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin:28px 0 0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* ---------- v6 luxe ---------- */
+:root{--grad:linear-gradient(135deg,#ff4f8b,#a855f7);--ease:cubic-bezier(.2,.8,.2,1)}
+body::before{content:"";position:fixed;left:-20vw;right:-20vw;top:-20vh;height:75vh;z-index:-1;pointer-events:none;background:radial-gradient(40% 50% at 80% 30%,rgba(255,79,139,.17),transparent 70%),radial-gradient(35% 45% at 15% 20%,rgba(139,92,246,.15),transparent 70%),radial-gradient(30% 40% at 50% 75%,rgba(242,166,90,.10),transparent 70%);animation:aur 24s ease-in-out infinite alternate}
+@keyframes aur{to{transform:translate3d(-5vw,4vh,0) scale(1.1)}}
+h2{font-weight:800;letter-spacing:-.01em}
+.card{border:1px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(140deg,rgba(255,79,139,.32),rgba(239,220,214,.8) 42%,rgba(139,92,246,.26)) border-box}
+@media(prefers-color-scheme:dark){.card{background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(140deg,rgba(255,79,139,.4),rgba(255,255,255,.06) 42%,rgba(139,92,246,.34)) border-box}}
+.card.alert{background:#fff3cd;border-color:#f1d58a}
+@media(prefers-color-scheme:dark){.card.alert{background:#3a2e10;border-color:#5a4718}}
+.card h3{display:flex;align-items:center;gap:6px}
+input:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px rgba(255,79,139,.16)}
+input[type=checkbox]{accent-color:var(--acc)}
+input,textarea{border-radius:14px}
+button{border-radius:14px}
+.chips button{border-radius:999px}
+.phero{position:relative;overflow:hidden;border-radius:28px;padding:20px 18px 18px;margin:14px 0 4px;color:#fff;display:flex;gap:14px;align-items:center;box-shadow:0 14px 34px rgba(120,30,80,.2)}
+.phero::before{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.13);inset-inline-start:-70px;top:-110px}
+.phero::after{content:"";position:absolute;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.09);inset-inline-end:-40px;bottom:-70px}
+.phero>*{position:relative;z-index:1}
+.phero h2{margin:0;font-size:25px;color:#fff}
+.phs{font-size:14px;opacity:.93;margin-top:4px;line-height:1.55}
+.phi{flex:0 0 auto;width:56px;height:56px;border-radius:19px;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:29px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.phero[data-k=cal]{background:linear-gradient(135deg,#ff7a95,#ff4f8b 45%,#c026d3)}
+.phero[data-k=her]{background:linear-gradient(135deg,#fb7185,#e11d74 50%,#9d174d)}
+.phero[data-k=plan]{background:linear-gradient(135deg,#2dd4bf,#0e7490 55%,#4338ca)}
+.phero[data-k=pat]{background:linear-gradient(135deg,#a78bfa,#6d28d9 50%,#db2777)}
+.phero[data-k=more]{background:linear-gradient(135deg,#64748b,#334155 50%,#7c3aed)}
+.phbar{height:6px;border-radius:9px;background:rgba(255,255,255,.25);margin-top:8px;overflow:hidden;max-width:220px}
+.phbar i{display:block;height:100%;background:#fff;border-radius:9px;transition:width .8s var(--ease)}
+.segs{position:sticky;top:max(8px,env(safe-area-inset-top,0px));z-index:4;display:flex;gap:2px;padding:5px;margin:12px 0 4px;border-radius:18px;background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border:1px solid var(--line);box-shadow:var(--shadow);overflow-x:auto;scrollbar-width:none}
+.segs::-webkit-scrollbar{display:none}
+@media(prefers-color-scheme:dark){.segs{background:rgba(33,22,27,.82)}}
+.segs button{flex:1 0 auto;position:relative;z-index:1;background:none;border:0;min-height:42px;padding:6px 10px;border-radius:13px;font-size:14px;color:var(--mut);white-space:nowrap;transition:color .25s}
+.segs button.on{color:#fff;font-weight:700;background:none;box-shadow:none}
+.segs .ind{position:absolute;z-index:0;top:5px;bottom:5px;left:5px;width:0;border-radius:13px;background:var(--grad);box-shadow:0 6px 16px rgba(255,79,139,.32);transition:left .38s var(--ease),width .38s var(--ease)}
+[data-seg].sh{display:none!important}
+@keyframes pgl{from{opacity:0;transform:translateX(-34px)}to{opacity:1;transform:none}}
+@keyframes pgr{from{opacity:0;transform:translateX(34px)}to{opacity:1;transform:none}}
+section.pg-l{animation:pgl .42s var(--ease) both}
+section.pg-r{animation:pgr .42s var(--ease) both}
+.rv{opacity:0;transform:translateY(18px) scale(.985)}
+.rv.vis{opacity:1;transform:none;transition:opacity .55s ease,transform .6s var(--ease)}
+.cal{gap:6px}
+.cal button{min-height:52px;border-radius:15px;font-size:16px;border:0;box-shadow:inset 0 -3px 0 rgba(0,0,0,.1),0 3px 8px rgba(0,0,0,.07)}
+.cal button:active{transform:scale(.9)}
+.cal button.t{box-shadow:0 0 0 2.5px var(--bg),0 0 0 5px var(--ink);animation:glow 2.6s ease-in-out infinite;z-index:1}
+@keyframes glow{50%{box-shadow:0 0 0 2.5px var(--bg),0 0 0 5px var(--acc),0 0 18px 4px rgba(255,79,139,.45)}}
+.cal.sl-l{animation:pgl .38s var(--ease) both}.cal.sl-r{animation:pgr .38s var(--ease) both}
+.mnav{background:var(--card);border-radius:20px;padding:6px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.mnav b{font-size:19px;font-weight:800}
+.mnav button{border-radius:14px;min-width:84px}
+#calKey .tag{border-radius:999px}
+.week{gap:5px}
+.week div{border-radius:14px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.1)}
+.stat>div{background:var(--soft);border-radius:18px;padding:12px 4px}
+.stat .big{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+dialog[open]{animation:dlgIn .38s var(--ease)}
+@keyframes dlgIn{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
+dialog::backdrop{background:rgba(20,8,14,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+#splash .spk{position:absolute;bottom:-40px;opacity:0;color:#ffd1e1;animation:rise linear infinite;pointer-events:none}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:.85}100%{transform:translateY(-110vh) scale(1.15);opacity:0}}
+#splash.out{transform:scale(1.08);transition:opacity .55s,visibility .55s,transform .6s var(--ease)}
+main.enter{animation:appIn .6s var(--ease) both}
+@keyframes appIn{from{opacity:.3;transform:scale(.965)}to{opacity:1;transform:none}}
+/* guide v2 */
+.gd-top{gap:4px;position:relative;z-index:4}
+.gd-top .gch{font-size:16px;padding:4px 10px;min-width:42px}
+.gd-pb{height:3px;background:var(--line)}
+.gd-pb i{display:block;height:100%;width:0;background:var(--grad);transition:width .15s}
+.gfab{position:absolute;bottom:calc(20px + env(safe-area-inset-bottom,0px));inset-inline-start:18px;width:48px;height:48px;border-radius:50%;padding:0;font-size:20px;background:var(--grad);color:#fff;border:0;box-shadow:0 8px 20px rgba(255,79,139,.35)}
+.gsheet{position:absolute;inset:0;z-index:3;background:rgba(20,8,14,.45);display:flex;align-items:flex-end}
+.gsheet[hidden]{display:none}
+.gs-in{width:100%;max-height:75vh;overflow:auto;background:var(--card);border-radius:24px 24px 0 0;padding:10px 16px calc(20px + env(safe-area-inset-bottom,0px));animation:shUp .35s var(--ease)}
+.gs-in::before{content:"";display:block;width:42px;height:5px;border-radius:9px;background:var(--line);margin:2px auto 12px}
+@keyframes shUp{from{transform:translateY(100%)}to{transform:none}}
+.gs-in h3{margin:4px 0 10px}
+.gs-l{display:block;width:100%;text-align:start;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 4px;min-height:auto;line-height:1.5}
+.gs-row{display:flex;gap:8px;align-items:center;margin:8px 0}
+.gs-row button{flex:1}
+.gcover{display:flex;align-items:center;gap:14px;justify-content:space-between;border-radius:26px;padding:22px 20px;margin:2px 0 14px;color:#fff;background:linear-gradient(140deg,#3b0d2a,#8a1d5c 50%,#ff4f8b);box-shadow:0 16px 36px rgba(120,30,80,.28);position:relative;overflow:hidden}
+.gcover::before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.08);inset-inline-end:-90px;top:-120px}
+.gcover>*{position:relative}
+.gc-k{display:inline-block;font-size:12px;font-weight:700;background:rgba(255,255,255,.18);border-radius:99px;padding:2px 10px;margin-bottom:6px}
+.gcover h1{color:#fff;-webkit-text-fill-color:#fff;font-size:1.4em;margin:0 0 2px}
+.gc-s{opacity:.9;font-size:.92em}
+.gc-m{opacity:.8;font-size:.82em;margin-top:8px}
+.gring{width:76px;height:76px;flex:0 0 auto}
+.gq{width:100%;border-radius:16px;min-height:48px;margin:0 0 6px}
+.gsec{font-weight:800;font-size:1.02em;margin:20px 2px 8px;display:flex;justify-content:space-between;align-items:baseline}
+.gsec small{font-weight:400;color:var(--mut);font-size:.8em}
+.gpart{font-weight:800;color:#a37a2c;margin:22px 2px 6px;font-size:.98em}
+@media(prefers-color-scheme:dark){.gpart{color:#e0b964}}
+.gcard{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:18px;margin:8px 0;padding:13px 14px;min-height:auto;line-height:1.5;box-shadow:var(--shadow);font-size:.95em}
+.gnum{flex:0 0 auto;width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:var(--grad);color:#fff;font-weight:800;font-size:1.05em}
+.gbody{flex:1;min-width:0;display:block}
+.gbody b{display:block;font-size:1.02em}
+.gsum{display:block;color:var(--mut);font-size:.86em;margin-top:3px;line-height:1.55}
+.gmeta{display:block;color:var(--mut);font-size:.78em;margin-top:5px}
+.gok{color:var(--fer);font-weight:700}
+.gbar{display:block;height:4px;border-radius:9px;background:var(--line);margin-top:6px;overflow:hidden}
+.gbar i{display:block;height:100%;background:var(--grad)}
+.grec{display:block;width:100%;text-align:start;border:0;border-radius:18px;margin:8px 0;padding:14px 16px;min-height:auto;line-height:1.5;background:linear-gradient(135deg,rgba(255,79,139,.12),rgba(168,85,247,.12));box-shadow:none}
+.grec .gr-w{display:block;font-size:.8em;color:var(--acc);font-weight:700;margin-bottom:2px}
+.grec b{display:block}
+.grec .gr-go{display:block;font-size:.8em;color:var(--mut);margin-top:4px}
+.gcont{display:flex;align-items:center;gap:12px;width:100%;text-align:start;border:0;border-radius:18px;padding:14px 16px;min-height:auto;background:var(--grad);color:#fff;box-shadow:0 10px 24px rgba(255,79,139,.3);line-height:1.5}
+.gcont b{display:block}.gcont small{opacity:.85}
+.gbm{display:flex;gap:6px;align-items:stretch;margin:6px 0}
+.gbm button:first-child{flex:1;text-align:start;min-height:auto;line-height:1.5;padding:10px 12px}
+.gbm small{display:block;color:var(--mut)}
+.gres{display:block;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:16px;margin:8px 0;padding:12px 14px;min-height:auto;line-height:1.6}
+.gres b{display:block;font-size:.92em;margin-bottom:2px}
+.gres span{color:var(--mut);font-size:.88em}
+.ghead{text-align:center;margin:6px 0 4px}
+.gh-k{font-size:.78em;color:#a37a2c;font-weight:700}
+.gh-n{display:inline-block;margin:8px 0 4px;font-size:.85em;font-weight:800;color:#fff;background:var(--grad);border-radius:99px;padding:3px 14px}
+.gh-m{font-size:.78em;color:var(--mut)}
+.gdc .ghead+h1{text-align:center}
+.gdc h1+blockquote{background:linear-gradient(135deg,rgba(255,79,139,.1),rgba(168,85,247,.1));border:0;border-radius:18px;padding:1em 1.1em;font-size:1.02em}
+.gnext{margin-top:30px;padding-top:14px;border-top:1px dashed var(--line)}
+.gdone{text-align:center;margin:26px 0 0;padding:16px;border-radius:18px;background:rgba(46,158,91,.1);color:var(--fer);font-weight:700}
+#gd.th-s #gdBody,#gd.th-s .gd-top{background:#f5ecd9;color:#3a2e20}
+#gd.th-s .gdc blockquote,#gd.th-s .gdc .case{background:#efe3c8}
+@media(prefers-color-scheme:dark){#gd.th-s #gdBody,#gd.th-s .gd-top{background:#2b241a;color:#eadcc0}#gd.th-s .gdc blockquote,#gd.th-s .gdc .case{background:#3a3022}}
+.grec-t{display:block;width:100%;text-align:start;min-height:auto;line-height:1.5;padding:12px 14px;border:0;border-radius:16px;background:linear-gradient(135deg,rgba(255,79,139,.12),rgba(168,85,247,.12));margin-top:6px}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}body::before{animation:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -255,17 +376,18 @@ nav button.on svg{transform:translateY(-2px) scale(1.12)}
 <div class="chips cd" id="countd"></div>
 </div>
 
-<div class="card"><h3>الأيام الجاية</h3><div class="week" id="week"></div><div class="mut" id="weekTip" style="margin-top:10px"></div></div>
-<div class="card"><h3>وش ممكن تحس اليوم</h3><div id="phExp"></div><div class="meters" id="meters"></div><div class="ev" id="phEv" style="margin-top:10px"></div><div id="moodNow" style="margin-top:8px"></div></div>
-<div class="card"><h3>خطتك اليوم</h3><ul class="plan" id="plan"></ul><div id="likesToday"></div></div>
-<div class="card"><h3>رسالة اليوم</h3><div class="msg" id="msgT"></div><div class="row"><a class="btn" id="msgWa" href="#" target="_blank" rel="noopener">أرسلها واتساب</a><button id="msgCopy">انسخ</button><button id="msgNext">غيّرها</button></div><div class="mut" style="margin-top:8px">على حسب مرحلتها اليوم. عدّلها بأسلوبك قبل لا ترسلها. [خبرة عملية]</div></div>
-<div class="card"><h3>فكرة اليوم</h3><div id="ideaT"></div></div>
-<div class="card"><h3>مهارة اليوم</h3><div id="skT"></div></div>
-<div class="card"><h3>سؤال اليوم</h3><div class="msg" id="qT"></div><label class="lbl" for="qA">جوابها (اختياري)</label><textarea id="qA" placeholder="اكتب جوابها عشان تتذكره"></textarea><div class="row" style="margin-top:8px"><button id="qNext">غيّره</button></div><div class="mut" style="margin-top:8px">في أيام نشاطها وهدوئها أسئلة أعمق، وفي أيام تعبها أسئلة خفيفة. [دليل متوسط] الأسئلة الشخصية المتدرجة زادت القرب بين الناس في التجارب (⁦Aron 1997⁩).</div></div>
-<div class="card"><h3>احتمال الحمل</h3><div id="ferTxt"></div></div>
-<div class="card"><h3>الحكم الشرعي</h3><div id="shTxt"></div></div>
+<div class="card"><h3>🗓️ الأيام الجاية</h3><div class="week" id="week"></div><div class="mut" id="weekTip" style="margin-top:10px"></div></div>
+<div class="card"><h3>💭 وش ممكن تحس اليوم</h3><div id="phExp"></div><div class="meters" id="meters"></div><div class="ev" id="phEv" style="margin-top:10px"></div><div id="moodNow" style="margin-top:8px"></div></div>
+<div class="card"><h3>✅ خطتك اليوم</h3><ul class="plan" id="plan"></ul><div id="likesToday"></div></div>
+<div class="card"><h3>💌 رسالة اليوم</h3><div class="msg" id="msgT"></div><div class="row"><a class="btn" id="msgWa" href="#" target="_blank" rel="noopener">أرسلها واتساب</a><button id="msgCopy">انسخ</button><button id="msgNext">غيّرها</button></div><div class="mut" style="margin-top:8px">على حسب مرحلتها اليوم. عدّلها بأسلوبك قبل لا ترسلها. [خبرة عملية]</div></div>
+<div class="card"><h3>💡 فكرة اليوم</h3><div id="ideaT"></div></div>
+<div class="card"><h3>🎯 مهارة اليوم</h3><div id="skT"></div></div>
+<div class="card"><h3>📖 من الدليل</h3><div id="gdRec"></div></div>
+<div class="card"><h3>❓ سؤال اليوم</h3><div class="msg" id="qT"></div><label class="lbl" for="qA">جوابها (اختياري)</label><textarea id="qA" placeholder="اكتب جوابها عشان تتذكره"></textarea><div class="row" style="margin-top:8px"><button id="qNext">غيّره</button></div><div class="mut" style="margin-top:8px">في أيام نشاطها وهدوئها أسئلة أعمق، وفي أيام تعبها أسئلة خفيفة. [دليل متوسط] الأسئلة الشخصية المتدرجة زادت القرب بين الناس في التجارب (⁦Aron 1997⁩).</div></div>
+<div class="card"><h3>🌿 احتمال الحمل</h3><div id="ferTxt"></div></div>
+<div class="card"><h3>🕌 الحكم الشرعي</h3><div id="shTxt"></div></div>
 
-<div class="card"><h3>سجّل اليوم</h3><div class="mut" style="margin-bottom:8px">اللي تلاحظه بنفسك. بعد دورتين أو ثلاث، التطبيق يطلع نمطها هي ويعدّل التوقعات.</div>
+<div class="card"><h3>✍️ سجّل اليوم</h3><div class="mut" style="margin-bottom:8px">اللي تلاحظه بنفسك. بعد دورتين أو ثلاث، التطبيق يطلع نمطها هي ويعدّل التوقعات.</div>
 <div class="lbl" style="margin-top:0">مزاجها اليوم</div><div class="chips mood" id="todayMood"></div>
 <div class="lbl">وش لاحظت</div><div class="chips" id="todayTags"></div>
 <details class="hdbox"><summary id="hdSumm">تقييم الأيام الصعبة (اختياري)</summary><div id="todayHd"></div></details>
@@ -278,15 +400,15 @@ nav button.on svg{transform:translateY(-2px) scale(1.12)}
 </section>
 
 <section id="s-cal">
-<h2>التقويم</h2>
-<div class="mnav"><button id="mPrev" aria-label="الشهر السابق">السابق</button><b id="mTitle"></b><button id="mNext" aria-label="الشهر الجاي">الجاي</button></div>
+<div class="phero" data-k="cal"><div class="phi">📅</div><div><h2>التقويم</h2><div class="phs" id="phs-cal"></div></div></div>
+<div class="mnav"><button id="mPrev" aria-label="الشهر السابق">→ السابق</button><b id="mTitle"></b><button id="mNext" aria-label="الشهر الجاي">الجاي ←</button></div>
 <div class="cal" id="cal" style="margin-top:10px"></div>
 <div class="card" id="calKey"></div>
 </section>
 
 <section id="s-her">
-<h2>عنها</h2>
-<div class="card"><h3>مناسباتكم</h3><div class="mut">كل مناسبة يطلع لك كم باقي عليها، ووين بتكون في دورتها ذاك اليوم، وشلون تخطط له.</div>
+<div class="phero" data-k="her"><div class="phi">💗</div><div style="flex:1"><h2>عنها</h2><div class="phs" id="phs-her"></div><div class="phbar"><i id="phbar-her"></i></div></div></div>
+<div class="card" data-seg="occ"><h3>🎉 مناسباتكم</h3><div class="mut">كل مناسبة يطلع لك كم باقي عليها، ووين بتكون في دورتها ذاك اليوم، وشلون تخطط له.</div>
 <div id="occList" style="margin-top:8px"></div>
 <h3 style="margin-top:14px">أضف مناسبة</h3>
 <div class="chips" id="ocType"><button data-k="bd" class="on">عيد ميلادها</button><button data-k="ml">ذكرى الملچة</button><button data-k="wd">العرس</button><button data-k="x">غيرها</button></div>
@@ -295,26 +417,26 @@ nav button.on svg{transform:translateY(-2px) scale(1.12)}
 <div class="row" style="margin-top:8px"><input type="checkbox" id="ocY" checked style="min-height:auto;width:22px;height:22px"><label for="ocY">تتكرر كل سنة</label></div>
 <div class="row" style="margin-top:10px"><button class="pri" id="ocAdd">أضف</button><button id="ocIcs">أضف المناسبات لتقويم الجوال</button></div>
 <div class="mut" style="margin-top:6px">التقويم ينبهك قبل كل مناسبة بأسبوع، ويوم المناسبة الساعة ٩ الصبح.</div></div>
-<div class="card"><h3>مزاجها حسب دورتها</h3><div id="moodSum"></div></div>
-<div class="card"><h3>ملفها</h3><div class="mut">اللي تعرفه عنها. يطلع لك في فكرة اليوم والرسائل، على حسب مرحلتها.</div><div id="profF" style="margin-top:8px"></div></div>
-<div class="card"><h3>أشياء ثانية تحبها</h3><div class="mut">أي شي ثاني تحبه. يطلع لك في أيام الألم والحساسية، وفي الرسائل.</div>
+<div class="card" data-seg="mood"><h3>😊 مزاجها حسب دورتها</h3><div id="moodSum"></div></div>
+<div class="card" data-seg="prof"><h3>💗 ملفها</h3><div class="mut">اللي تعرفه عنها. يطلع لك في فكرة اليوم والرسائل، على حسب مرحلتها.</div><div id="profF" style="margin-top:8px"></div></div>
+<div class="card" data-seg="prof"><h3>🌸 أشياء ثانية تحبها</h3><div class="mut">أي شي ثاني تحبه. يطلع لك في أيام الألم والحساسية، وفي الرسائل.</div>
 <div class="row" style="margin-top:8px"><input id="likeIn" placeholder="مثلاً: شوكولاتة داكنة" style="flex:1"><button id="likeAdd">أضف</button></div><div id="likes" style="margin-top:10px"></div></div>
-<div class="card"><h3>اللي عرفته عنها</h3><div class="mut">أجوبتها على «سؤال اليوم».</div><div id="ansList" style="margin-top:6px"></div></div>
+<div class="card" data-seg="ans"><h3>💬 اللي عرفته عنها</h3><div class="mut">أجوبتها على «سؤال اليوم».</div><div id="ansList" style="margin-top:6px"></div></div>
 </section>
 
 <section id="s-plan">
-<h2>خطط</h2>
-<div class="card"><h3>شيّك على أيام سفرة أو مناسبة</h3><div class="mut">اختار من يوم إلى يوم، ويطلع لك وش متوقع فيها.</div>
+<div class="phero" data-k="plan"><div class="phi">🧭</div><div><h2>خطط</h2><div class="phs" id="phs-plan"></div></div></div>
+<div class="card" data-seg="chk"><h3>🧳 شيّك على أيام سفرة أو مناسبة</h3><div class="mut">اختار من يوم إلى يوم، ويطلع لك وش متوقع فيها.</div>
 <div class="row" style="margin-top:10px"><label for="plA" style="width:2.5em">من</label><input type="date" id="plA" style="flex:1"></div>
 <div class="row" style="margin-top:8px"><label for="plB" style="width:2.5em">إلى</label><input type="date" id="plB" style="flex:1"></div>
 <div class="row" style="margin-top:10px"><input type="checkbox" id="plU" style="min-height:auto;width:22px;height:22px"><label for="plU">عمرة</label></div>
 <div style="margin-top:12px"><button class="pri w" id="plGo">شوف</button></div>
 <div id="plOut" style="margin-top:12px"></div></div>
-<div class="card" id="ramCard" hidden><h3>رمضان</h3><div id="ramOut"></div></div>
-<h2>الدورات الجاية</h2>
-<div class="mut" id="nextNote"></div>
-<div class="scroll"><table class="stack" id="nextT"></table></div>
-<div class="card"><h3>أضفها لتقويم الجوال</h3>
+<div class="card" id="ramCard" data-seg="chk" hidden><h3>🌙 رمضان</h3><div id="ramOut"></div></div>
+<h2 data-seg="next">📅 الدورات الجاية</h2>
+<div class="mut" id="nextNote" data-seg="next"></div>
+<div class="scroll" data-seg="next"><table class="stack" id="nextT"></table></div>
+<div class="card" data-seg="next"><h3>📲 أضفها لتقويم الجوال</h3>
 <div class="mut">التطبيق ما يقدر يرسل تنبيهات لحاله، فتقويم الآيفون يسويها عنه: تنبيه الساعة ٩ الليل قبل كل بداية، و٨ الصبح أول يوم الحساسية والذروة.</div>
 <div class="row" style="margin-top:10px"><input type="checkbox" id="icsDisc" checked style="min-height:auto;width:22px;height:22px"><label for="icsDisc">عناوين مخفية (رموز بس: 🔴 💗 🟣 🌿)</label></div>
 <div class="row" style="margin-top:10px"><button class="pri" id="icsGo">أضف ٦ دورات للتقويم</button></div>
@@ -322,40 +444,40 @@ nav button.on svg{transform:translateY(-2px) scale(1.12)}
 </section>
 
 <section id="s-pat">
-<h2>نمطها</h2>
-<div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">تقرير الدورة</h3><span class="row"><button id="rpPrev">السابقة</button><button id="rpNext">اللي بعدها</button></span></div><div id="rpOut" style="margin-top:8px"></div></div>
-<div class="card"><h3>الأيام الصعبة</h3><div id="hdSum"></div></div>
-<div class="card"><h3>الخلافات</h3><div id="ftSum"></div></div>
-<div class="card"><div class="stat" id="stats"></div><div class="mut" id="statNote" style="margin-top:10px"></div></div>
-<div class="card"><h3>نمطها الشخصي</h3><div id="persList"></div></div>
-<div class="card"><h3>خريطة السجل حسب يوم الدورة</h3><div class="scroll"><div class="heat" id="heat"></div></div><div class="mut" style="margin-top:8px">كل ما كان المربع أغمق، تكرر الشي أكثر في هذا اليوم من الدورة. نفس طريقة السجل اليومي اللي يستخدمها الأطباء لتقييم أعراض ما قبل الدورة.</div></div>
-<div class="card"><h3>أطوال الدورات</h3><div id="cycBars"></div></div>
-<div class="card"><h3>التواريخ المسجلة</h3><div id="hist"></div>
+<div class="phero" data-k="pat"><div class="phi">📊</div><div><h2>نمطها</h2><div class="phs" id="phs-pat"></div></div></div>
+<div class="card" data-seg="rep"><div class="row" style="justify-content:space-between"><h3 style="margin:0">📋 تقرير الدورة</h3><span class="row"><button id="rpPrev">السابقة</button><button id="rpNext">اللي بعدها</button></span></div><div id="rpOut" style="margin-top:8px"></div></div>
+<div class="card" data-seg="ana"><h3>🌡️ الأيام الصعبة</h3><div id="hdSum"></div></div>
+<div class="card" data-seg="ana"><h3>⚡ الخلافات</h3><div id="ftSum"></div></div>
+<div class="card" data-seg="num"><h3>📐 أرقامها</h3><div class="stat" id="stats"></div><div class="mut" id="statNote" style="margin-top:10px"></div></div>
+<div class="card" data-seg="ana"><h3>✨ نمطها الشخصي</h3><div id="persList"></div></div>
+<div class="card" data-seg="num"><h3>🗺️ خريطة السجل حسب يوم الدورة</h3><div class="scroll"><div class="heat" id="heat"></div></div><div class="mut" style="margin-top:8px">كل ما كان المربع أغمق، تكرر الشي أكثر في هذا اليوم من الدورة. نفس طريقة السجل اليومي اللي يستخدمها الأطباء لتقييم أعراض ما قبل الدورة.</div></div>
+<div class="card" data-seg="num"><h3>📏 أطوال الدورات</h3><div id="cycBars"></div></div>
+<div class="card" data-seg="log"><h3>🗂️ التواريخ المسجلة</h3><div id="hist"></div>
 <label class="lbl" for="addStart">أضف بداية دورة قديمة</label><div class="row"><input type="date" id="addStart"><button id="addStartBtn">أضف</button></div></div>
 </section>
 
 
 <section id="s-more">
-<h2>الإعدادات</h2>
-<div class="card"><h3>📖 دليل الملچة المشترك</h3><div class="mut">دليلكم كامل داخل التطبيق: ٣٠ فصل وملحق، مع البحث، ويكمل من وين وقفت، حتى بدون نت.</div><div style="margin-top:10px"><button class="pri" data-g="">افتح الدليل</button></div></div>
-<div class="card"><h3>الهدف</h3><div class="chips" id="modeBox">
+<div class="phero" data-k="more"><div class="phi">⚙️</div><div><h2>المزيد</h2><div class="phs" id="phs-more"></div></div></div>
+<div class="card" data-seg="set"><h3>📖 دليل الملچة المشترك</h3><div class="mut">دليلكم كامل داخل التطبيق: ٣٠ فصل وملحق، مع البحث، ويكمل من وين وقفت، حتى بدون نت.</div><div style="margin-top:10px"><button class="pri" data-g="">افتح الدليل</button></div></div>
+<div class="card" data-seg="set"><h3>🎯 الهدف</h3><div class="chips" id="modeBox">
 <button data-m="avoid">تأجيل الحمل</button><button data-m="conceive">نبي حمل</button><button data-m="none">بدون</button></div>
 <div class="mut" id="modeNote" style="margin-top:8px"></div></div>
-<div class="card">
+<div class="card" data-seg="set"><h3>🔢 أرقام الدورة</h3>
 <div class="row"><label for="inL">طول الدورة</label><input id="inL" type="number" min="20" max="45" style="width:6em"><span class="mut">يوم</span></div>
 <div class="row" style="margin-top:8px"><label for="inP">مدة الدم</label><input id="inP" type="number" min="2" max="10" style="width:6em"><span class="mut">أيام</span></div>
 <div class="row" style="margin-top:8px"><input type="checkbox" id="inAuto" style="min-height:auto;width:22px;height:22px"><label for="inAuto">احسبها تلقائياً من التواريخ اللي أسجلها</label></div>
 </div>
-<div class="card"><h3>قفل برمز</h3><div class="row"><input id="pinSet" type="password" inputmode="numeric" placeholder="رمز جديد" autocomplete="off" style="width:9em"><button id="pinSave">حفظ</button><button id="pinClear">إلغاء القفل</button></div><div class="mut" id="pinState" style="margin-top:6px"></div></div>
-<div class="card"><h3>رابطك الخاص</h3><div class="mut">التطبيق يحفظ بياناتك في الجوال مرتين، ويحطها بعد داخل رابط خاص فيك. إذا انمسح التطبيق أو بدّلت جوالك، افتح هالرابط وكل شي يرجع. احفظه في الملاحظات، و<b>لا ترسله لأحد</b> لأن فيه بياناتها.</div><div class="row" style="margin-top:10px"><button class="pri" id="lnkCopy">انسخ رابطك الخاص</button></div><div class="mut" id="lnkState" style="margin-top:8px"></div></div>
-<div class="card"><h3>نسخة احتياطية</h3><div class="mut" id="bkState"></div>
+<div class="card" data-seg="set"><h3>🔒 قفل برمز</h3><div class="row"><input id="pinSet" type="password" inputmode="numeric" placeholder="رمز جديد" autocomplete="off" style="width:9em"><button id="pinSave">حفظ</button><button id="pinClear">إلغاء القفل</button></div><div class="mut" id="pinState" style="margin-top:6px"></div></div>
+<div class="card" data-seg="data"><h3>🔗 رابطك الخاص</h3><div class="mut">التطبيق يحفظ بياناتك في الجوال مرتين، ويحطها بعد داخل رابط خاص فيك. إذا انمسح التطبيق أو بدّلت جوالك، افتح هالرابط وكل شي يرجع. احفظه في الملاحظات، و<b>لا ترسله لأحد</b> لأن فيه بياناتها.</div><div class="row" style="margin-top:10px"><button class="pri" id="lnkCopy">انسخ رابطك الخاص</button></div><div class="mut" id="lnkState" style="margin-top:8px"></div></div>
+<div class="card" data-seg="data"><h3>💾 نسخة احتياطية</h3><div class="mut" id="bkState"></div>
 <div class="row" style="margin-top:10px"><button class="pri" id="bkFile">احفظ ملف</button><button id="bkCopy">انسخ نص</button></div>
 <label class="lbl" for="bkFileIn">استرجع من ملف</label><input type="file" id="bkFileIn" accept=".json,.txt,application/json,text/plain">
 <label class="lbl" for="bk">أو الصق النص</label><textarea id="bk" class="code"></textarea><div class="row"><button id="bkIn">استرجع من النص</button></div></div>
-<div class="card"><h3>شلون تثبته على الآيفون</h3><div class="mut">افتح الرابط في سفاري، واضغط زر المشاركة، وبعدين «إضافة إلى الشاشة الرئيسية». وافتحه دايماً من الأيقونة: الأيقونة لها حفظ خاص فيها، غير سفاري وغير الواتساب. البيانات في جوالك بس، وما تنرسل لأي مكان.</div></div>
+<div class="card" data-seg="data"><h3>📱 شلون تثبته على الآيفون</h3><div class="mut">افتح الرابط في سفاري، واضغط زر المشاركة، وبعدين «إضافة إلى الشاشة الرئيسية». وافتحه دايماً من الأيقونة: الأيقونة لها حفظ خاص فيها، غير سفاري وغير الواتساب. البيانات في جوالك بس، وما تنرسل لأي مكان.</div></div>
 
-<h2>العلم ورا الحساب</h2>
-<div class="card sci">
+<h2 data-seg="sci">🔬 العلم ورا الحساب</h2>
+<div class="card sci" data-seg="sci">
 <p><b>الإباضة:</b> المرحلة بعد الإباضة متوسطها ١٢٫٤ يوم في أكثر من ٦١٢ ألف دورة، والرقم الكلاسيكي ١٤. فالتطبيق يحسب الإباضة من آخر الدورة: الطول − ١٣. وبالدراسة نفسها ١٣٪ بس من الدورات كانت ٢٨ يوم. [دليل قوي] <a href="https://pubmed.ncbi.nlm.nih.gov/31482137/" target="_blank" rel="noopener">Bull 2019</a></p>
 <p><b>أيام الخصوبة:</b> الحمل صار بس من علاقة في ٦ أيام تنتهي بيوم الإباضة. [دليل قوي] <a href="https://pubmed.ncbi.nlm.nih.gov/7477165/" target="_blank" rel="noopener">Wilcox 1995</a>. وحتى المنتظمة أيامها الخصبة تتحرك. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC27529" target="_blank" rel="noopener">Wilcox 2000</a></p>
 <p><b>طريقة الأيام القياسية:</b> للدورات من ٢٦ إلى ٣٢ يوم، تجنب العلاقة الكاملة من اليوم ٨ إلى ١٩. ومع الاستخدام العادي، حوالي ١٣ من كل ١٠٠ يصير عندهم حمل في السنة الأولى. [دليل قوي] <a href="https://www.cdc.gov/contraception/hcp/usspr/standard-days-method.html" target="_blank" rel="noopener">CDC</a></p>
@@ -372,7 +494,7 @@ nav button.on svg{transform:translateY(-2px) scale(1.12)}
 </div>
 </section>
 </main>
-<div id="gd" hidden><div class="gd-top"><button id="gdBack" aria-label="رجوع">→</button><b id="gdTitle">الدليل</b><button id="gdFm" aria-label="تصغير الخط">أ−</button><button id="gdFp" aria-label="تكبير الخط">أ+</button><button id="gdX" aria-label="سكّر">✕</button></div><div id="gdBody"></div></div>
+<div id="gd" hidden><div class="gd-top"><button id="gdBack" aria-label="رجوع">→</button><b id="gdTitle">الدليل</b><button id="gdSec" class="gch" aria-label="أقسام الفصل">☰</button><button id="gdAa" class="gch" aria-label="الخط والقراءة">Aa</button><button id="gdBm" class="gch" aria-label="أضف علامة">🔖</button><button id="gdX" aria-label="سكّر">✕</button></div><div class="gd-pb" id="gdPbw"><i id="gdPb"></i></div><div id="gdBody"></div><button id="gdTop" class="gfab" aria-label="فوق" hidden>↑</button><div id="gdSheet" class="gsheet" hidden><div class="gs-in" id="gdSheetIn"></div></div></div>
 
 <nav id="nav">
 <button data-s="today" class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>اليوم</button>
@@ -388,7 +510,7 @@ nav button.on svg{transform:translateY(-2px) scale(1.12)}
 <script>
 {
 const K='tq2',KOLD='tq1';
-const DEF={v:3,starts:[],ends:{},L:30,P:7,auto:true,logs:{},notes:{},pin:'',likes:[],mode:'avoid',lastBackup:0,ts:0,hideInst:false,prof:{},occ:[],mood:{},ans:{},hd:{},gpos:null,gfs:17};
+const DEF={v:3,starts:[],ends:{},L:30,P:7,auto:true,logs:{},notes:{},pin:'',likes:[],mode:'avoid',lastBackup:0,ts:0,hideInst:false,prof:{},occ:[],mood:{},ans:{},hd:{},gpos:null,gfs:17,gread:{},gbm:[],gth:'a'};
 const clone=o=>JSON.parse(JSON.stringify(o));
 const isD=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s);
 const clampN=(v,a,b,d)=>{v=Math.round(+v);return isFinite(v)&&v?Math.min(b,Math.max(a,v)):d};
@@ -405,6 +527,9 @@ function norm(o){
  for(const k of['prof','mood','ans','hd'])if(!S[k]||typeof S[k]!=='object'||Array.isArray(S[k]))S[k]={};
  for(const k in S.hd){const a=S.hd[k];if(!isD(k)||!Array.isArray(a)||a.length!==4)delete S.hd[k];else S.hd[k]=a.map(x=>Math.max(0,Math.min(3,Math.round(+x)||0)))}
  delete S.gk;S.gfs=Math.max(14,Math.min(24,+S.gfs||17));
+ {const g={};if(S.gread&&typeof S.gread==='object')for(const k in S.gread){const v=Math.round(+S.gread[k]);if(/^\d+$/.test(k)&&v>0)g[k]=Math.min(100,v)}S.gread=g}
+ S.gbm=Array.isArray(S.gbm)?S.gbm.filter(b=>b&&Number.isInteger(b.c)).slice(-40).map(b=>({c:b.c,y:Math.max(0,+b.y||0),h:String(b.h||'').slice(0,90),t:+b.t||0})):[];
+ S.gth=S.gth==='s'?'s':'a';
  S.gpos=S.gpos&&Number.isInteger(S.gpos.c)?{c:S.gpos.c,y:Math.max(0,+S.gpos.y||0)}:null;
  for(const k in S.prof)if(typeof S.prof[k]!=='string'||!S.prof[k].trim())delete S.prof[k];else S.prof[k]=S.prof[k].slice(0,120);
  for(const k in S.mood){const v=+S.mood[k];if(!isD(k)||!(v>=1&&v<=5))delete S.mood[k];else S.mood[k]=Math.round(v)}
@@ -711,22 +836,76 @@ function gNoNet(){gView='lock';$('gdTitle').textContent='دليل الملچة �
  $('gdBody').innerHTML='<div class="gdc"><div class="card"><h2 style="margin-top:0">يحتاج نت أول مرة بس</h2><p>أول ما تفتحه وإنت متصل بالنت، ينحفظ في جوالك ويشتغل بعدها حتى بدون نت.</p><button class="pri w" id="gdRetry">جرّب مرة ثانية</button></div></div>';
  $('gdRetry').onclick=()=>openGuide('')}
 const gNorm=t=>t.replace(/[\u064B-\u0652\u0640]/g,'').replace(/[إأآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
-function gListHTML(q){const d=GD.d;q=(q||'').trim();
- if(q.length<2)return d.ch.map((c,i)=>c.p?`<button class="toc-p" data-c="${i}">${esc(c.t)}</button>`:`<button class="toc-i" data-c="${i}">${esc(c.t)}</button>`).join('');
- if(!GD.txt)GD.txt=d.ch.map(c=>gNorm(c.h.replace(/<[^>]+>/g,' ').replace(/&amp;/g,'&').replace(/&[a-z#0-9]+;/g,' ').replace(/\s+/g,' ')));
- const nq=gNorm(q);let out='',tot=0;
- d.ch.forEach((c,i)=>{const t=GD.txt[i];let p=t.indexOf(nq),k=0;while(p>=0&&k<2&&tot<40){out+=`<button class="toc-i" data-c="${i}" data-q="${esc(q)}">${esc(c.t)}<span class="mut">…${esc(t.slice(Math.max(0,p-45),p+nq.length+55))}…</span></button>`;k++;tot++;p=t.indexOf(nq,p+nq.length)}});
- return out||'<p class="mut">ما لقيت شي. جرّب كلمة ثانية.</p>'}
-function gToc(){const d=GD.d;gView='toc';$('gdTitle').textContent='دليل الملچة المشترك';
- let h='<div class="gdc"><input id="gdQ" type="search" placeholder="🔍 دوّر في الدليل" style="width:100%">';
- if(S.gpos&&d.ch[S.gpos.c])h+=`<button class="pri w" id="gdCont" style="margin-top:10px">كمّل من وين وقفت: ${esc(d.ch[S.gpos.c].t)}</button>`;
- h+=`<div id="gdList" style="margin-top:6px">${gListHTML('')}</div></div>`;$('gdBody').innerHTML=h;$('gdBody').scrollTop=0;
- $('gdQ').oninput=e=>{$('gdList').innerHTML=gListHTML(e.target.value)};if($('gdCont'))$('gdCont').onclick=()=>gChap(S.gpos.c,S.gpos.y)}
+function gMeta(){const d=GD.d;if(d.meta)return d.meta;let part='';const tmp=document.createElement('div');
+ d.meta=d.ch.map(c=>{if(c.p){part=c.t;return{p:1,part}}tmp.innerHTML=c.h;
+  const bq=[...tmp.querySelectorAll('blockquote')].find(b=>/الفكرة/.test(b.textContent.slice(0,40)));
+  let sum=bq?bq.textContent.replace(/\s+/g,' ').trim().replace(/^الفكرة في سطرين:\s*/,''):'';
+  if(!sum){const p=tmp.querySelector('h1~p');sum=p?p.textContent.replace(/\s+/g,' ').trim():''}
+  const words=tmp.textContent.split(/\s+/).length,h2=[...tmp.querySelectorAll('h2[id]')].map(h=>({id:h.id,t:h.textContent.trim()}));
+  const m=c.t.match(/^(الفصل|ملحق)\s+([^:]+):\s*(.*)$/);
+  return{part,kind:m?m[1]:'',num:m?m[2]:'',name:m?m[3]:c.t,sum:sum.length>150?sum.slice(0,146)+'…':sum,min:Math.max(1,Math.round(words/180)),h2}});
+ tmp.innerHTML='';return d.meta}
+function gIdx(){if(GD.ix)return GD.ix;const D=/[\u064B-\u0652\u0640]/;
+ GD.ix=GD.d.ch.map(c=>{const r=c.h.replace(/<[^>]+>/g,' ').replace(/&amp;/g,'&').replace(/&nbsp;/g,' ').replace(/&[a-z#0-9]+;/g,' ').replace(/\s+/g,' ');let n='';const m=[];
+  for(let k=0;k<r.length;k++){const ch=r[k];if(D.test(ch))continue;n+=(ch==='إ'||ch==='أ'||ch==='آ')?'ا':ch==='ى'?'ي':ch==='ة'?'ه':ch;m.push(k)}return{r,n,m}});return GD.ix}
+const gPrefix=i=>GD.d.ch[i].t.split(':')[0];
+function gRecs(){const d=GD.d,out=[],seen=new Set(),idx=p=>d.ch.findIndex(c=>c.t.startsWith(p+':'));
+ const push=(p,why,force)=>{const i=idx(p);if(i<0||seen.has(i))return;if(!force&&(S.gread[i]||0)>=90)return;seen.add(i);out.push({i,why})};
+ const t=today();
+ if(S.starts.length&&C){
+  const fr=Object.keys(S.logs).filter(k=>S.logs[k].includes('fight')&&diff(pd(k),t)>=0&&diff(pd(k),t)<=14);
+  if(fr.length){push('الفصل ٥','سجلت خلاف قريب، وهذا الفصل عن الإصلاح بعده',true);push('ملحق د','مواقف سريعة وشلون تتصرف فيها')}
+  const wd=S.occ.find(o=>o.k==='wd');if(wd){const k=diff(t,nextOcc(wd));if(k>=0&&k<=150)push('الفصل ١١',k===0?'عرسكم اليوم! ألف مبروك':`عرسكم بعد ${plural(k)}`)}
+  try{const nx=ramadans().find(r=>r.b>=t);if(nx){const k=diff(t,nx.a);if(k<=30)push('الفصل ١٣',k<=0?'إحنا في رمضان، وفي الفصل قسم عن رمضان':`رمضان بعد ${plural(k)}، وفي الفصل قسم عنه`)}}catch(e){}
+  const ph=info(t).ph;
+  if(ph==='p1'||ph==='p2'||ph==='pm')push('الفصل ٣','أيامها هذي ثقيلة، وهالفصل يفهّمك بدون خرافات');
+  else if(ph==='f'||ph==='ov')push('الفصل ١٨','أيام نشاطها، وأحلى وقت تجددون فيه');
+  else if(ph==='lu')push('الفصل ٦','أيام هادية، تناسب جلسة من جلسات قبل الزواج');
+ }
+ if(!Object.keys(S.gread).length)push('الفصل ١','ابدأ من الأساس');
+ push('ملحق ج','خطة الملچة أسبوع بأسبوع');push('ملحق أ','عبارات جاهزة تنفعك كل يوم');push('الفصل ٢','الصداقة بينكم أساس كل شي');
+ return out.slice(0,3)}
+function gPct(){const m=gMeta(),ch=m.map((x,i)=>i).filter(i=>!m[i].p),done=ch.filter(i=>(S.gread[i]||0)>=90).length;return{done,tot:ch.length,pct:Math.round(done/ch.length*100)}}
+const gRing=p=>{const r=26,c=2*Math.PI*r;return`<svg class="gring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="${r}" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="6"/><circle cx="32" cy="32" r="${r}" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(c*p/100).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" font-size="${p?14:13}" font-weight="700" fill="#fff">${p?ar(p)+'٪':'ابدأ'}</text></svg>`};
+function gCard(i){const x=gMeta()[i],pr=S.gread[i]||0;
+ return`<button class="gcard" data-c="${i}"><span class="gnum">${x.num?esc(x.num):'✦'}</span><span class="gbody"><b>${esc(x.name)}</b>${x.sum?`<span class="gsum">${esc(x.sum)}</span>`:''}<span class="gmeta">⏱ ${ar(x.min)} د${pr>=90?'&nbsp;&nbsp;<span class="gok">✓ قريته</span>':pr>0?'&nbsp;&nbsp;وصلت '+ar(pr)+'٪':''}</span>${pr>0&&pr<90?`<span class="gbar"><i style="width:${pr}%"></i></span>`:''}</span></button>`}
+function gHome(){const d=GD.d,m=gMeta();let h='';
+ if(S.gpos&&d.ch[S.gpos.c]&&!m[S.gpos.c].p){let c0=S.gpos.c,y0=S.gpos.y,lbl='كمّل من وين وقفت';
+  if((S.gread[c0]||0)>=92){let j=-1;for(let k=c0+1;k<d.ch.length;k++)if(!m[k].p&&(S.gread[k]||0)<92){j=k;break}if(j>=0){c0=j;y0=0;lbl='خلصت اللي قبله، كمّل بهذا'}else c0=-1}
+  if(c0>=0){const x=m[c0],pr=S.gread[c0]||0;h+=`<button class="gcont" data-c="${c0}" data-y="${Math.round(y0)}"><span style="font-size:24px">📍</span><span><small>${lbl}</small><b>${esc(x.name)}</b>${pr?`<small>وصلت ${ar(pr)}٪</small>`:''}</span></button>`}}
+ const R=gRecs();if(R.length)h+='<div class="gsec">✨ مقترح لك الحين<small>حسب أيامها وسجلك</small></div>'+R.map(r=>`<button class="grec" data-c="${r.i}"><span class="gr-w">${esc(r.why)}</span><b>${esc(d.ch[r.i].t)}</b><span class="gr-go">اقرأ ←</span></button>`).join('');
+ if(S.gbm.length)h+='<div class="gsec">🔖 علاماتك</div>'+S.gbm.slice().reverse().map(b=>{const j=S.gbm.indexOf(b);return d.ch[b.c]?`<div class="gbm"><button data-c="${b.c}" data-y="${Math.round(b.y)}"><b>${esc(b.h)}</b><small>${esc(d.ch[b.c].t)}</small></button><button data-bmx="${j}" aria-label="شيل العلامة">✕</button></div>`:''}).join('');
+ h+='<div class="gsec">📚 الفهرس<small>'+ar(m.filter(x=>!x.p).length)+' فصل وملحق</small></div>';
+ d.ch.forEach((c,i)=>{h+=m[i].p?`<div class="gpart">${esc(c.t)}</div>`:gCard(i)});
+ return h}
+function gSearch(q){const d=GD.d,X=gIdx(),nq=gNorm(q.trim());let out='',tot=0;
+ X.forEach((x,i)=>{let p=x.n.indexOf(nq),k=0;while(p>=0&&k<3&&tot<50){const a=x.m[p],b=x.m[p+nq.length-1]+1,raw=x.r.slice(a,b);
+  out+=`<button class="gres" data-c="${i}" data-q="${esc(raw)}"><b>${esc(d.ch[i].t)}</b><span>…${esc(x.r.slice(Math.max(0,a-50),a))}<mark>${esc(raw)}</mark>${esc(x.r.slice(b,b+60))}…</span></button>`;k++;tot++;p=x.n.indexOf(nq,p+nq.length)}});
+ return out?`<div class="gsec">نتائج البحث<small>${tot>=50?'أكثر من ٥٠':ar(tot)} نتيجة</small></div>`+out:'<p class="mut">ما لقيت شي. جرّب كلمة ثانية.</p>'}
+function gTopMode(chap){document.querySelectorAll('#gd .gch').forEach(b=>b.hidden=!chap);$('gdPbw').hidden=!chap;$('gdTop').hidden=true;$('gd').classList.toggle('th-s',S.gth==='s')}
+function gToc(){const P=gPct();gView='toc';$('gdTitle').textContent='دليل الملچة والزواج';gTopMode(false);gSheetX();
+ $('gdBody').innerHTML=`<div class="gdc"><div class="gcover"><div><span class="gc-k">النسخة المشتركة</span><h1>دليل الملچة والزواج</h1><div class="gc-s">سكن ومودة ورحمة</div><div class="gc-m">${P.done?'قريت '+ar(P.done)+' من '+ar(P.tot):ar(P.tot)+' فصل وملحق، مبني على الأبحاث والشرع'}</div></div>${gRing(P.pct)}</div><input id="gdQ" type="search" class="gq" placeholder="🔍 دوّر في الدليل" enterkeyhint="search"><div id="gdList">${gHome()}</div></div>`;
+ $('gdBody').scrollTop=0;
+ $('gdQ').oninput=e=>{const q=e.target.value.trim();$('gdList').innerHTML=q.length>=2?gSearch(q):gHome()}}
 function gMark(q){const root=document.querySelector('#gdBody .gdc'),w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
  while(n=w.nextNode()){const i=n.nodeValue.indexOf(q);if(i>=0){const r=n.splitText(i);r.splitText(q.length);const m=document.createElement('mark');r.parentNode.replaceChild(m,r);m.appendChild(r);m.scrollIntoView({block:'center'});return}}}
-function gChap(i,y,q){const d=GD.d,c=d.ch[i];if(!c)return gToc();gView='chap';gCur=i;$('gdTitle').textContent=c.t;
- $('gdBody').innerHTML=`<div class="gdc" style="--gfs:${S.gfs}px">${c.h}<div class="gd-nav">${i<d.ch.length-1?`<button class="pri" data-c="${i+1}">التالي: ${esc(d.ch[i+1].t)}</button>`:'<span></span>'}${i>0?`<button data-c="${i-1}">السابق</button>`:''}</div></div>`;
- $('gdBody').scrollTop=y||0;if(q)gMark(q);S.gpos={c:i,y:y||0};saveRaw()}
+let gDoneT=-1;
+function gChap(i,y,q){const d=GD.d,c=d.ch[i];if(!c)return gToc();const m=gMeta(),x=m[i];gView='chap';gCur=i;gDoneT=(S.gread[i]||0)>=92?i:-1;
+ $('gdTitle').textContent=x.p?c.t:x.kind?(x.kind+' '+x.num):x.name;gTopMode(!x.p);gSheetX();
+ let nx=-1;for(let j=i+1;j<d.ch.length;j++)if(!m[j].p){nx=j;break}
+ const head=x.p?'':`<div class="ghead"><div class="gh-k">${esc(x.part||'المقدمة')}</div>${x.kind?`<div class="gh-n">${esc(x.kind)} ${esc(x.num)}</div>`:''}<div class="gh-m">⏱ ${ar(x.min)} دقايق قراءة${x.h2.length?'، '+ar(x.h2.length)+' أقسام':''}</div></div>`;
+ $('gdBody').innerHTML=`<div class="gdc" style="--gfs:${S.gfs}px">${head}${c.h}<div id="gdDone"></div>${nx>=0?`<div class="gnext"><div class="mut">اللي بعده</div>${gCard(nx)}</div>`:''}<div class="gd-nav">${i>0?`<button data-c="${i-1}">→ اللي قبله</button>`:'<span></span>'}<button data-home="1">📚 الفهرس</button></div></div>`;
+ $('gdBody').scrollTop=y||0;if(q)gMark(q);S.gpos={c:i,y:y||0};saveRaw();gProg()}
+function gProg(){if(gView!=='chap')return;const b=$('gdBody'),max=b.scrollHeight-b.clientHeight,p=max>0?Math.min(100,Math.round(b.scrollTop/max*100)):100;
+ $('gdPb').style.width=p+'%';$('gdTop').hidden=b.scrollTop<700;
+ if(!GD.d.meta[gCur].p&&p>(S.gread[gCur]||0)){S.gread[gCur]=p>=92?100:p;if(p>=92&&gDoneT!==gCur){gDoneT=gCur;$('gdDone').innerHTML='<div class="gdone">✓ خلصت هالفصل. كفو!</div>';toast('✓ خلصت الفصل')}}}
+function gSheet(h){$('gdSheetIn').innerHTML=h;$('gdSheet').hidden=false}
+function gSheetX(){$('gdSheet').hidden=true}
+function gAa(){gSheet(`<h3>الخط والقراءة</h3><div class="gs-row"><button data-fs="-1">أ−  أصغر</button><b style="min-width:3em;text-align:center">${ar(S.gfs)}</b><button data-fs="1">أ+  أكبر</button></div><div class="gs-row"><button data-th="a" class="${S.gth==='a'?'on':''}">☀️ عادي</button><button data-th="s" class="${S.gth==='s'?'on':''}">📜 ورقي</button></div><div class="mut">«ورقي» ألوانه دافية ومريحة للعين في الليل.</div>`)}
+function gSecs(){const x=gMeta()[gCur];gSheet(`<h3>أقسام الفصل</h3>${x.h2.length?x.h2.map(h=>`<button class="gs-l" data-h="${esc(h.id)}">${esc(h.t)}</button>`).join(''):'<p class="mut">هالفصل ما فيه أقسام.</p>'}`)}
+function gAddBm(){const b=$('gdBody'),br=b.getBoundingClientRect();let h=gMeta()[gCur].name;
+ for(const el of b.querySelectorAll('.gdc h2,.gdc h3')){if(el.getBoundingClientRect().top-br.top<=90)h=el.textContent.trim();else break}
+ S.gbm.push({c:gCur,y:Math.round(b.scrollTop),h:h.slice(0,90),t:Date.now()});if(S.gbm.length>40)S.gbm.shift();saveRaw();toast('🔖 انحفظت العلامة')}
 
 let C;
 function stats(){
@@ -1002,7 +1181,7 @@ function all(){
  $('instB').hidden=SA||S.hideInst;
  renderSet();
  if(empty)return;
- C=stats();renderToday();renderCal();renderNext();renderPat();renderRam();if(plDone)renderPlan(true);renderOcc();renderMoodSum();renderProf();renderAns();renderReport();renderHdSum();renderFtSum();
+ C=stats();renderToday();renderCal();renderNext();renderPat();renderRam();if(plDone)renderPlan(true);renderOcc();renderMoodSum();renderProf();renderAns();renderReport();renderHdSum();renderFtSum();renderHeroes();
 }
 
 function ics(){
@@ -1026,7 +1205,44 @@ function importText(txt){
  try{const o=JSON.parse(txt);if(!o||!Array.isArray(o.starts)||!o.starts.length)throw 0;const lb=S.lastBackup;S=norm(o);S.lastBackup=Math.max(S.lastBackup,lb);save();all();toast('تم الاسترجاع')}catch(e){toast('الملف أو النص مو صحيح')}
 }
 
-$('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;all();document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='s-'+b.dataset.s));scrollTo(0,0)};
+
+function renderHeroes(){const t=today(),I=info(t),nx=nextStart(),dn=diff(t,nx);
+ $('phs-cal').textContent=`اليوم من «${PH[I.ph].n}»، والدورة الجاية ${fdw(nx)}`;
+ const filled=PF.filter(([k])=>S.prof[k]).length,pc=Math.round(filled/PF.length*100);
+ let up='';const os=S.occ.map(o=>({o,d:nextOcc(o)})).filter(x=>diff(t,x.d)>=0).sort((a,b)=>a.d-b.d)[0];
+ if(os){const k=diff(t,os.d);up=`${OK[os.o.k][0]} ${oName(os.o)} ${k===0?'اليوم!':'بعد '+plural(k)}`}
+ $('phs-her').textContent=(S.prof.nick?S.prof.nick+' 💗، ':'')+(up||'أضف مناسباتكم وملفها')+`، ملفها مكتمل ${ar(pc)}٪`;$('phbar-her').style.width=pc+'%';
+ let pl=`الدورة الجاية ${fdw(nx)}، باقي ${plural(dn)}`;try{const r=ramadans().find(r=>r.b>=t);if(r){const k=diff(t,r.a);pl+=k<=0?'، وإحنا في رمضان 🌙':k<=60?`، ورمضان بعد ${plural(k)} 🌙`:''}}catch(e){}
+ $('phs-plan').textContent=pl;
+ $('phs-pat').textContent=`${ar(C.st.length)} ${C.st.length<=10&&C.st.length>2?'بدايات':'بداية'} مسجلة، `+(C.mae!=null?`والتوقع يخطي بالمتوسط ${ar(C.mae.toFixed(1))} يوم`:'وكل ما سجلت أكثر، يعرفها أكثر');
+ $('phs-more').textContent=(saveOK?'بياناتك محفوظة في جوالك ✓':'تأكد من الحفظ')+'، والدليل والإعدادات هني'}
+async function renderGdRec(){const el=$('gdRec');if(!el)return;const d=await gLoad();
+ if(!d){el.innerHTML='<div class="mut">دليلكم المشترك داخل التطبيق.</div><button class="grec-t" data-g="">📖 افتح الدليل</button>';return}
+ const r=gRecs()[0];if(!r){el.innerHTML='<button class="grec-t" data-g="">📖 افتح الدليل</button>';return}
+ el.innerHTML=`<div class="mut">${esc(r.why)}</div><button class="grec-t" data-g="${esc(gPrefix(r.i))}"><b>${esc(d.ch[r.i].t)}</b><br><small class="mut">اقرأ ←</small></button>`}
+const TABS=['today','cal','her','plan','pat','more'];let curTab='today';
+const rvIO=('IntersectionObserver' in window)?new IntersectionObserver(es=>{let i=0;for(const e of es)if(e.isIntersecting){const el=e.target;el.style.transitionDelay=Math.min(i++,6)*60+'ms';el.classList.add('vis');rvIO.unobserve(el)}},{rootMargin:'0px 0px -5% 0px'}):null;
+function reveal(sec){if(!rvIO||!sec||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ sec.querySelectorAll('.card,.phero,.hero,.segs,.mnav,.cal,section>h2,.scroll').forEach(el=>{el.classList.add('rv');el.classList.remove('vis');rvIO.observe(el)})}
+const SEGS={her:[['occ','🎉 مناسبات'],['prof','💗 ملفها'],['mood','😊 مزاجها'],['ans','💬 أجوبتها']],plan:[['chk','🧳 شيّك على أيام'],['next','📅 الدورات الجاية']],pat:[['rep','📋 التقرير'],['ana','🧠 تحليلات'],['num','📊 الأرقام'],['log','🗂️ التواريخ']],more:[['set','⚙️ الإعدادات'],['data','🔐 بياناتك'],['sci','🔬 العلم']]};
+function segInd(sec){const bar=sec&&sec.querySelector('.segs');if(!bar)return;const b=bar.querySelector('button.on'),ind=bar.querySelector('.ind');if(b&&ind){ind.style.left=b.offsetLeft+'px';ind.style.width=b.offsetWidth+'px'}}
+function setSeg(id,k,anim){const sec=$('s-'+id);sec.querySelectorAll('.segs button').forEach(b=>{const on=b.dataset.g2===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+ sec.querySelectorAll('[data-seg]').forEach(el=>el.classList.toggle('sh',el.dataset.seg!==k));segInd(sec);
+ if(anim){reveal(sec);const bar=sec.querySelector('.segs');if(bar&&bar.getBoundingClientRect().top<=12)scrollTo({top:Math.max(0,scrollY+sec.querySelector('.phero').getBoundingClientRect().bottom),behavior:'smooth'})}}
+for(const id in SEGS){const sec=$('s-'+id),bar=document.createElement('div');bar.className='segs';bar.setAttribute('role','tablist');
+ bar.innerHTML='<i class="ind"></i>'+SEGS[id].map(([k,n])=>`<button role="tab" data-g2="${k}">${n}</button>`).join('');
+ sec.querySelector('.phero').after(bar);bar.onclick=e=>{const b=e.target.closest('button');if(b)setSeg(id,b.dataset.g2,true)};setSeg(id,SEGS[id][0][0])}
+addEventListener('resize',()=>segInd(document.querySelector('section.on')));
+function goTab(k){if(!TABS.includes(k))return;if(k===curTab){scrollTo({top:0,behavior:'smooth'});return}
+ const dir=TABS.indexOf(k)>TABS.indexOf(curTab)?'pg-l':'pg-r';curTab=k;all();
+ document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.s===k));
+ document.querySelectorAll('section').forEach(sec=>{const on=sec.id==='s-'+k;sec.classList.toggle('on',on);sec.classList.remove('pg-l','pg-r');if(on){void sec.offsetWidth;sec.classList.add(dir);reveal(sec);requestAnimationFrame(()=>segInd(sec))}});
+ scrollTo(0,0)}
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b)goTab(b.dataset.s)};
+function slideCal(dir){const c=$('cal');c.classList.remove('sl-l','sl-r');void c.offsetWidth;c.classList.add(dir)}
+{let x0=null,y0=0;$('cal').addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+ $('cal').addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){if(dx>0)$('mNext').click();else $('mPrev').click()}},{passive:true})}
+
 $('setGo').onclick=()=>{const v=$('setDate').value;if(!isD(v)){toast('اختر التاريخ');return}if(pd(v)>today()){toast('التاريخ في المستقبل');return}S.starts=[v];S.L=clampN($('setL').value,20,45,30);S.P=clampN($('setP').value,2,10,7);save();all();toast(SA?'تم، وانحفظ':'تم. الحين أضفه للشاشة الرئيسية عشان يتذكر')};
 $('instX').onclick=()=>{S.hideInst=true;saveRaw();$('instB').hidden=true};
 $('msgNext').onclick=()=>{mOff++;renderMsg(info(today()).ph)};
@@ -1044,8 +1260,8 @@ $('lnkCopy').onclick=async()=>{clearTimeout(ht);await writeHash();const u=locati
 $('startToday').onclick=()=>toggleStart(ks(today()));
 $('endToday').onclick=()=>toggleEnd(ks(today()));
 $('todayNote').oninput=e=>setNote(ks(today()),e.target.value);
-$('mPrev').onclick=()=>{vm=new Date(vm.getFullYear(),vm.getMonth()-1,1,12);renderCal()};
-$('mNext').onclick=()=>{vm=new Date(vm.getFullYear(),vm.getMonth()+1,1,12);renderCal()};
+$('mPrev').onclick=()=>{vm=new Date(vm.getFullYear(),vm.getMonth()-1,1,12);renderCal();slideCal('sl-r')};
+$('mNext').onclick=()=>{vm=new Date(vm.getFullYear(),vm.getMonth()+1,1,12);renderCal();slideCal('sl-l')};
 $('cal').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.k)openDay(b.dataset.k)};
 $('sh').addEventListener('close',()=>{save();all()});
 $('hist').onclick=e=>{const b=e.target.closest('button[data-del]');if(!b)return;if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='متأكد؟';setTimeout(()=>{if(b.isConnected){b.dataset.arm='';b.textContent='حذف'}},3000);return}toggleStart(b.dataset.del)};
@@ -1079,14 +1295,20 @@ $('skT').onclick=e=>{if(e.target.closest('[data-skn]')){skOff++;renderSkill(info
 document.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b&&!b.closest('#gd'))openGuide(b.dataset.g)});
 $('gdOpen').onclick=()=>openGuide('');
 $('gdX').onclick=gClose;
-$('gdBack').onclick=()=>{if(gView==='chap')gToc();else gClose()};
-$('gdFm').onclick=()=>{S.gfs=Math.max(14,S.gfs-1);const g=document.querySelector('#gdBody .gdc');if(g)g.style.setProperty('--gfs',S.gfs+'px');saveRaw()};
-$('gdFp').onclick=()=>{S.gfs=Math.min(24,S.gfs+1);const g=document.querySelector('#gdBody .gdc');if(g)g.style.setProperty('--gfs',S.gfs+'px');saveRaw()};
-$('gdBody').onclick=e=>{const b=e.target.closest('button[data-c]');if(b){gChap(+b.dataset.c,0,b.dataset.q);return}
+$('gdBack').onclick=()=>{if(!$('gdSheet').hidden)gSheetX();else if(gView==='chap')gToc();else gClose()};
+$('gdSec').onclick=gSecs;$('gdAa').onclick=gAa;$('gdBm').onclick=gAddBm;
+$('gdTop').onclick=()=>$('gdBody').scrollTo({top:0,behavior:'smooth'});
+$('gdSheet').onclick=e=>{if(e.target===$('gdSheet')){gSheetX();return}
+ const f=e.target.closest('[data-fs]');if(f){S.gfs=Math.max(14,Math.min(24,S.gfs+(+f.dataset.fs)));const g=document.querySelector('#gdBody .gdc');if(g)g.style.setProperty('--gfs',S.gfs+'px');saveRaw();gAa();return}
+ const t=e.target.closest('[data-th]');if(t){S.gth=t.dataset.th;$('gd').classList.toggle('th-s',S.gth==='s');saveRaw();gAa();return}
+ const hh=e.target.closest('[data-h]');if(hh){gSheetX();const el=document.getElementById(hh.dataset.h);if(el)el.scrollIntoView({block:'start',behavior:'smooth'})}};
+$('gdBody').onclick=e=>{const x=e.target.closest('[data-bmx]');if(x){S.gbm.splice(+x.dataset.bmx,1);saveRaw();$('gdList').innerHTML=gHome();return}
+ if(e.target.closest('[data-home]')){gToc();return}
+ const b=e.target.closest('button[data-c]');if(b){gChap(+b.dataset.c,+(b.dataset.y||0),b.dataset.q);return}
  const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
  if(h.startsWith('#')){e.preventDefault();const id=decodeURIComponent(h.slice(1)),d=GD.d,i=d.ch.findIndex(c=>c.h.includes('id="'+id+'"'));if(i>=0){gChap(i);const el=document.getElementById(id);if(el)el.scrollIntoView()}}
  else{e.preventDefault();window.open(h,'_blank','noopener')}};
-$('gdBody').addEventListener('scroll',()=>{if(gView!=='chap')return;clearTimeout(gst);gst=setTimeout(()=>{S.gpos={c:gCur,y:Math.round($('gdBody').scrollTop)};saveRaw()},700)},{passive:true});
+$('gdBody').addEventListener('scroll',()=>{if(gView!=='chap')return;gProg();clearTimeout(gst);gst=setTimeout(()=>{S.gpos={c:gCur,y:Math.round($('gdBody').scrollTop)};saveRaw()},700)},{passive:true});
 function maybeOnb(){if(S.starts.length)return;try{if(localStorage.getItem('tq-onb')==='1')return}catch(e){}
  const o=$('onb'),sl=[...o.querySelectorAll('.sl')],dots=[...$('onbD').children];o.hidden=false;let idx=0;
  const set=i=>{idx=i;dots.forEach((d,j)=>d.classList.toggle('on',j===i));$('onbN').textContent=i===sl.length-1?'يلا نبدأ':'التالي'};
@@ -1095,10 +1317,10 @@ function maybeOnb(){if(S.starts.length)return;try{if(localStorage.getItem('tq-on
  $('onbN').onclick=()=>{if(idx<sl.length-1){sl[idx+1].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});set(idx+1)}else fin()};
  $('onbSkip').onclick=fin}
 (function(){const sp=$('splash');if(!sp)return;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
- $('spHi').textContent=greet();
+ $('spHi').textContent=greet();if(!rm)for(let i=0;i<14;i++){const h=document.createElement('span');h.className='spk';h.textContent=i%3?'♥':'✦';h.style.left=(4+Math.random()*92)+'%';h.style.fontSize=(10+Math.random()*16)+'px';h.style.animationDuration=(3.2+Math.random()*3)+'s';h.style.animationDelay=(Math.random()*1.6)+'s';sp.appendChild(h)}
  try{if(S.starts.length&&C){const I=info(today());$('spSub').textContent='اليوم: '+PH[I.ph].n+(S.prof.nick?'، '+S.prof.nick+' 💗':'')}else $('spSub').textContent='هلا فيك 👋'}catch(e){}
  let gone=false;const done=()=>{if(gone)return;gone=true;sp.classList.add('out');ringAn=false;
-  if(S.starts.length&&C){try{renderToday()}catch(e){}}const sec=document.querySelector('section.on');if(sec){sec.classList.remove('on');void sec.offsetWidth;sec.classList.add('on')}
+  if(S.starts.length&&C){try{renderToday()}catch(e){}}const mn=document.querySelector('main');mn.classList.add('enter');setTimeout(()=>mn.classList.remove('enter'),700);reveal(document.querySelector('section.on'));setTimeout(()=>renderGdRec(),900);
   setTimeout(()=>{sp.remove();maybeOnb()},600)};
  const tm=setTimeout(done,rm?350:1600);sp.onclick=()=>{clearTimeout(tm);done()}})();
 if('serviceWorker'in navigator&&location.protocol==='https:'){const sw=navigator.serviceWorker;let had=!!sw.controller,rl=false;sw.addEventListener('controllerchange',()=>{if(!had){had=true;return}if(rl)return;rl=true;try{saveRaw()}catch(e){}setTimeout(()=>location.reload(),1500)});sw.register('sw.js',{updateViaCache:'none'}).then(reg=>{const up=()=>reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')up()});setTimeout(up,3000)}).catch(()=>{})}

@@ -1,4 +1,4 @@
-const CACHE='tq-v5-3';
+const CACHE='tq-v6-1';
 const FILES=['./','./index.html','./guide.dat'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(u=>new Request(u,{cache:'reload'})))).catch(()=>{}).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{const ready=caches.keys().then(ks=>{const old=ks.filter(k=>k!==CACHE);return Promise.all(old.map(k=>caches.delete(k))).then(()=>self.clients.claim()).then(()=>old.length)});e.waitUntil(ready);ready.then(n=>{if(!n)return;setTimeout(()=>self.clients.matchAll({type:'window'}).then(cs=>cs.forEach(c=>{if(c.navigate)c.navigate(c.url).catch(()=>{})})),300)})});
