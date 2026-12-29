@@ -388,7 +388,7 @@ nav button.on svg{transform:translateY(-2px) scale(1.12)}
 <script>
 {
 const K='tq2',KOLD='tq1';
-const DEF={v:3,starts:[],ends:{},L:30,P:7,auto:true,logs:{},notes:{},pin:'',likes:[],mode:'avoid',lastBackup:0,ts:0,hideInst:false,prof:{},occ:[],mood:{},ans:{},hd:{},gk:'',gpos:null,gfs:17};
+const DEF={v:3,starts:[],ends:{},L:30,P:7,auto:true,logs:{},notes:{},pin:'',likes:[],mode:'avoid',lastBackup:0,ts:0,hideInst:false,prof:{},occ:[],mood:{},ans:{},hd:{},gpos:null,gfs:17};
 const clone=o=>JSON.parse(JSON.stringify(o));
 const isD=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s);
 const clampN=(v,a,b,d)=>{v=Math.round(+v);return isFinite(v)&&v?Math.min(b,Math.max(a,v)):d};
@@ -404,7 +404,7 @@ function norm(o){
  if(!['avoid','conceive','none'].includes(S.mode))S.mode='avoid';
  for(const k of['prof','mood','ans','hd'])if(!S[k]||typeof S[k]!=='object'||Array.isArray(S[k]))S[k]={};
  for(const k in S.hd){const a=S.hd[k];if(!isD(k)||!Array.isArray(a)||a.length!==4)delete S.hd[k];else S.hd[k]=a.map(x=>Math.max(0,Math.min(3,Math.round(+x)||0)))}
- S.gk=typeof S.gk==='string'?S.gk.slice(0,40):'';S.gfs=Math.max(14,Math.min(24,+S.gfs||17));
+ delete S.gk;S.gfs=Math.max(14,Math.min(24,+S.gfs||17));
  S.gpos=S.gpos&&Number.isInteger(S.gpos.c)?{c:S.gpos.c,y:Math.max(0,+S.gpos.y||0)}:null;
  for(const k in S.prof)if(typeof S.prof[k]!=='string'||!S.prof[k].trim())delete S.prof[k];else S.prof[k]=S.prof[k].slice(0,120);
  for(const k in S.mood){const v=+S.mood[k];if(!isD(k)||!(v>=1&&v<=5))delete S.mood[k];else S.mood[k]=Math.round(v)}
@@ -699,22 +699,17 @@ function renderReport(){const st=C.st,n=st.length;if(rpIdx==null||rpIdx>n-1)rpId
  $('rpPrev').disabled=rpIdx===0;$('rpNext').disabled=rpIdx===n-1}
 /* ---------- guide ---------- */
 const GD={d:null,txt:null};let gView='',gCur=-1,gst;
-const normCode=c=>String(c).replace(/[٠-٩]/g,x=>'٠١٢٣٤٥٦٧٨٩'.indexOf(x)).toUpperCase().replace(/[^A-Z0-9]/g,'');
-async function gDecrypt(code){let r;try{r=await fetch('guide.bin',{cache:'no-cache'})}catch(e){throw new Error('net')}if(!r.ok)throw new Error('net');const b=new Uint8Array(await r.arrayBuffer());
- const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(normCode(code)),'PBKDF2',false,['deriveKey']);
- const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b.slice(0,16),iterations:250000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
- const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(16,28)},key,b.slice(28));
- return await new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text()}
+async function gFetch(){let r;try{r=await fetch('guide.dat',{cache:'no-cache'})}catch(e){return null}if(!r.ok)return null;
+ try{return await new Response(r.body.pipeThrough(new DecompressionStream('deflate-raw'))).text()}catch(e){return null}}
 async function gLoad(){if(GD.d)return GD.d;try{const t=await idbGet('guide');if(t){GD.d=JSON.parse(t);return GD.d}}catch(e){}
- if(S.gk){try{const t=await gDecrypt(S.gk);idbSet('guide',t);GD.d=JSON.parse(t);return GD.d}catch(e){}}return null}
+ const t=await gFetch();if(t){try{GD.d=JSON.parse(t);idbSet('guide',t);return GD.d}catch(e){}}return null}
 async function openGuide(prefix){$('gd').hidden=false;document.body.style.overflow='hidden';$('gdBody').innerHTML='<div class="gdc mut">لحظة...</div>';
- const d=await gLoad();if(!d){gLock();return}
+ const d=await gLoad();if(!d){gNoNet();return}
  if(prefix){const i=d.ch.findIndex(c=>c.t.startsWith(prefix+':'));if(i>=0){gChap(i);return}}gToc()}
 function gClose(){$('gd').hidden=true;document.body.style.overflow=''}
-function gLock(){gView='lock';$('gdTitle').textContent='دليل الملچة المشترك';
- $('gdBody').innerHTML=`<div class="gdc"><div class="card"><h2 style="margin-top:0">الدليل مقفول 🔒</h2><p>الدليل محفوظ داخل التطبيق بشكل مشفّر، عشان ما يقدر أحد يقراه غيرك. اكتب رمز الدليل <b>مرة وحدة بس</b>، وبعدها يفتح على طول، حتى بدون نت.</p><label class="lbl" for="gdCode">رمز الدليل</label><input id="gdCode" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" style="width:100%;letter-spacing:.06em"><div style="margin-top:12px"><button class="pri w" id="gdGo">افتح الدليل</button></div><div class="mut" id="gdErr" style="margin-top:8px"></div></div></div>`;
- $('gdGo').onclick=async()=>{const c=$('gdCode').value;if(normCode(c).length<8){$('gdErr').textContent='اكتب الرمز كامل.';return}$('gdGo').disabled=true;$('gdErr').textContent='لحظة...';
-  try{const t=await gDecrypt(c);await idbSet('guide',t);GD.d=JSON.parse(t);S.gk=normCode(c);save();toast('انفتح الدليل 🎉');gToc()}catch(e){$('gdErr').textContent=e&&e.message==='net'?'يحتاج نت أول مرة بس. شيّك على النت وجرّب مرة ثانية.':'الرمز غلط. تأكد منه وجرّب مرة ثانية.';$('gdGo').disabled=false}}}
+function gNoNet(){gView='lock';$('gdTitle').textContent='دليل الملچة المشترك';
+ $('gdBody').innerHTML='<div class="gdc"><div class="card"><h2 style="margin-top:0">يحتاج نت أول مرة بس</h2><p>أول ما تفتحه وإنت متصل بالنت، ينحفظ في جوالك ويشتغل بعدها حتى بدون نت.</p><button class="pri w" id="gdRetry">جرّب مرة ثانية</button></div></div>';
+ $('gdRetry').onclick=()=>openGuide('')}
 const gNorm=t=>t.replace(/[\u064B-\u0652\u0640]/g,'').replace(/[إأآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
 function gListHTML(q){const d=GD.d;q=(q||'').trim();
  if(q.length<2)return d.ch.map((c,i)=>c.p?`<button class="toc-p" data-c="${i}">${esc(c.t)}</button>`:`<button class="toc-i" data-c="${i}">${esc(c.t)}</button>`).join('');
