@@ -1,4 +1,4 @@
-const CACHE='tq-v8-1';
+const CACHE='tq-v9-1';
 const FILES=['./','./index.html','./guide.dat'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(u=>new Request(u,{cache:'reload'})))).catch(()=>{}).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{const ready=caches.keys().then(ks=>{const old=ks.filter(k=>k!==CACHE);return Promise.all(old.map(k=>caches.delete(k))).then(()=>self.clients.claim()).then(()=>old.length)});e.waitUntil(ready);ready.then(n=>{if(!n)return;setTimeout(()=>self.clients.matchAll({type:'window'}).then(cs=>cs.forEach(c=>{if(c.navigate)c.navigate(c.url).catch(()=>{})})),300)})});
@@ -11,3 +11,17 @@ self.addEventListener('fetch',e=>{
   }
   e.respondWith(caches.match(r).then(m=>m||fetch(r)));
 });
+
+/* v9: push notifications. The message only says which one (m/e/test); the text is written here from data kept on the phone. */
+const kvGet=k=>new Promise(res=>{try{const r=indexedDB.open('taqweemi',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onerror=()=>res(null);r.onsuccess=()=>{try{const q=r.result.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)}catch(e){res(null)}}}catch(e){res(null)}});
+const dk=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+self.addEventListener('push',e=>{let p={};try{p=e.data?e.data.json():{}}catch(x){}
+ e.waitUntil((async()=>{let day=null;try{day=(JSON.parse(await kvGet('ntfq')||'null')||{})[dk()]||null}catch(x){}
+  const t=p.t==='e'||p.t==='test'?p.t:'m';let title,body,url,tag;
+  if(t==='e'){title='🌇 أذكار المساء';body=(day&&day.a?'أذان العصر '+day.a+'. ':'')+'اضغط واسمعها بصوت العفاسي';url='./#adhkar-e';tag='adk-e'}
+  else if(t==='test'){title='✅ تقويمي';body='الإشعارات شغالة! تنبيه أذكار الصباح بيوصلك مع أذان الفجر إن شاء الله';url='./#adhkar-m';tag='tq-test'}
+  else{title='🌅 أذكار الصباح';body=(day&&day.f?'أذان الفجر '+day.f+'. ':'')+'اضغط واسمعها بصوت العفاسي';url='./#adhkar-m';tag='adk-m'}
+  if(t==='m'&&day&&day.n&&day.n.length)body+='\n'+day.n.join('\n');
+  await self.registration.showNotification(title,{body,tag,lang:'ar',dir:'rtl',data:{url}})})())});
+self.addEventListener('notificationclick',e=>{e.notification.close();const url=new URL((e.notification.data&&e.notification.data.url)||'./',self.registration.scope).href,go=new URL(url).hash;
+ e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>{for(const c of cs){if('focus'in c){c.postMessage({go});return c.focus()}}return self.clients.openWindow(url)}))});

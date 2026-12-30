@@ -425,6 +425,22 @@ main.enter{animation:appIn .6s var(--ease) both}
 .ntr{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
 .ntr input{width:22px;height:22px;min-height:auto;flex:0 0 auto;margin-top:2px}
 .lnk{background:none;border:0;box-shadow:none;color:var(--acc);text-decoration:underline;font-size:13px;min-height:auto;padding:4px}
+
+/* ---------- v9 push + Alafasy ---------- */
+.adk-au{display:flex;gap:8px;align-items:center;padding:0 12px 10px;background:var(--card)}
+.adk-au button{flex:1}
+.adk-au a{font-size:13px;color:var(--acc);white-space:nowrap;padding:8px 4px}
+#auPlay.on{background:linear-gradient(135deg,#ffb300,#ff4f8b);color:#fff;border-color:transparent}
+#auPlay.pulse{animation:aupulse 1.6s infinite}
+@keyframes aupulse{0%,100%{box-shadow:0 0 0 0 rgba(255,79,139,.55)}50%{box-shadow:0 0 0 12px rgba(255,79,139,0)}}
+.dk.play{outline:3px solid var(--acc);outline-offset:2px}
+.pcode{font-family:ui-monospace,Menlo,monospace;font-size:11px;word-break:break-all;background:var(--line);border-radius:12px;padding:8px 10px;max-height:64px;overflow:hidden;direction:ltr;text-align:left;margin-top:8px;user-select:all;-webkit-user-select:all}
+.pstep{display:flex;gap:10px;align-items:flex-start;margin:12px 0}
+.pstep>i{font-style:normal;flex:0 0 28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:800}
+.pstep.ok>i{background:#2e9d5a}
+.pstep>div{flex:1}
+#ntfDet>summary{cursor:pointer;list-style:none;padding:2px 0}
+#ntfDet>summary::-webkit-details-marker{display:none}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -559,7 +575,8 @@ main.enter{animation:appIn .6s var(--ease) both}
 
 <section id="s-more">
 <div class="phero" data-k="more"><div class="phi">⚙️</div><div><h2>المزيد</h2><div class="phs" id="phs-more"></div></div></div>
-<div class="card" data-seg="set" id="ntfSet"><h3>🔔 التنبيهات</h3><div class="mut">الآيفون ما يخلي التطبيق يرسل إشعارات بنفسه إلا عن طريق سيرفر، فتقويم الجوال يرسلها عنه: بدون نت، وبياناتها ما تطلع من جوالك.</div><div id="ntfOpts"></div><div id="ntfSt" style="margin-top:12px"></div><div class="row" style="margin-top:10px"><button class="pri" id="ntfGo">🔔 فعّل التنبيهات (٣ شهور)</button></div><div class="mut" style="margin-top:8px">بعد ما تضغط يفتح التقويم: اضغط «إضافة الكل». وإذا ما فتح من التطبيق، افتح التطبيق من سفاري وجرّب مرة ثانية.</div></div>
+<div class="card" data-seg="set" id="pushSet"><h3>🔔 إشعارات التطبيق</h3><div id="pushB"></div></div>
+<div class="card" data-seg="set" id="ntfSet"><details id="ntfDet"><summary><b>📅 طريقة احتياطية: تنبيهات تقويم الآيفون</b></summary><div class="mut">الآيفون ما يخلي التطبيق يرسل إشعارات بنفسه إلا عن طريق سيرفر، فتقويم الجوال يرسلها عنه: بدون نت، وبياناتها ما تطلع من جوالك.</div><div id="ntfOpts"></div><div id="ntfSt" style="margin-top:12px"></div><div class="row" style="margin-top:10px"><button class="pri" id="ntfGo">🔔 فعّل التنبيهات (٣ شهور)</button></div><div class="mut" style="margin-top:8px">بعد ما تضغط يفتح التقويم: اضغط «إضافة الكل». وإذا ما فتح من التطبيق، افتح التطبيق من سفاري وجرّب مرة ثانية.</div></details></div>
 <div class="card" data-seg="set"><h3>📖 دليل الملچة المشترك</h3><div class="mut">دليلكم كامل داخل التطبيق: ٣٠ فصل وملحق، مع البحث، ويكمل من وين وقفت، حتى بدون نت.</div><div style="margin-top:10px"><button class="pri" data-g="">افتح الدليل</button></div></div>
 <div class="card" data-seg="set"><h3>🎯 الهدف</h3><div class="chips" id="modeBox">
 <button data-m="avoid">تأجيل الحمل</button><button data-m="conceive">نبي حمل</button><button data-m="none">بدون</button></div>
@@ -591,11 +608,11 @@ main.enter{animation:appIn .6s var(--ease) both}
 <p><b>سؤال اليوم:</b> أزواج غرباء سألوا بعض أسئلة شخصية متدرجة، وحسّوا بقرب أكثر من اللي سألوا أسئلة سطحية. [دليل متوسط] <a href="https://doi.org/10.1177/0146167297234003" target="_blank" rel="noopener">Aron 1997</a></p>
 <p><b>مزاجها:</b> التطبيق ما يفترض شي عن مزاجها. يحسبه من اللي تسجله إنت بس، ويطلع النمط بعد دورتين على الأقل.</p>
 <p><b>الحكم الشرعي:</b> [«اصْنَعُوا كُلَّ شَيْءٍ إِلَّا النِّكَاحَ»] رواه مسلم ٣٠٢. ﴿فَإِذَا تَطَهَّرْنَ فَأْتُوهُنَّ مِنْ حَيْثُ أَمَرَكُمُ اللَّهُ﴾ البقرة ٢٢٢.</p>
-<p><b>اليوم المتوقع والاحتمال:</b> التطبيق يعطيك يوم محدد للدورة الجاية، وهو أرجح يوم. ويحسبه بطريقة إحصائية (Bayesian): يبدأ من الطول اللي دخلته، ويتعدل مع كل دورة تسجلها. الدورات الأحدث وزنها أكبر، والدورة الشاذة ما تخرب الحساب. وجنب اليوم المحدد يعطيك احتمال إنها تبدأ فيه بالضبط، والفترة اللي غالباً تبدأ فيها (٨ من ١٠ مرات). [خبرة عملية] طريقة حساب، مو نتيجة دراسة.</p><p><b>احتمال الحمل لكل يوم:</b> في دراسة على ٢٢١ امرأة، احتمال الحمل من علاقة في يوم واحد كان: قبل الإباضة بـ٥ أيام ١٠٪، بـ٤ أيام ١٦٪، بـ٣ أيام ١٤٪، بيومين ٢٧٪، بيوم ٣١٪، ويوم الإباضة ٣٣٪، وبعدها تقريباً صفر. والتطبيق يضرب هالأرقام في احتمال كل يوم إنه يوم الإباضة. [دليل قوي] <a href="https://pubmed.ncbi.nlm.nih.gov/7477165/" target="_blank" rel="noopener">Wilcox 1995</a></p><p><b>اختبار الإباضة والحرارة:</b> إذا طلع اختبار الإباضة إيجابي، الإباضة غالباً خلال ٢٤ إلى ٣٦ ساعة. وإذا ارتفعت حرارتها الصبح ٣ أيام ورا بعض، فغالباً الإباضة صارت. والارتفاع عادة أقل من ٠٫٣ درجة. التطبيق يقارن كل ٣ أيام بأعلى حرارة في الست أيام اللي قبلها. ومن هالتسجيل يتعلم طول المرحلة بعد الإباضة عندها هي، ويعدّل كل الحسابات عليها. [دليل متوسط] <a href="https://medlineplus.gov/ency/article/007062.htm" target="_blank" rel="noopener">MedlinePlus</a>، <a href="https://my.clevelandclinic.org/health/articles/21065-basal-body-temperature" target="_blank" rel="noopener">Cleveland Clinic</a></p><p><b>«نمط حقيقي ولا صدفة؟»:</b> أيام الدورة تنحسب كدائرة، وتتجمع تسجيلاتها ويطلع اختبار إحصائي (Rayleigh) يقول إذا تجمعها في أيام معينة حقيقي أو ممكن صدفة. والفرق بين قبل الدورة وبعد الطهر ينفحص باختبار تبديل (٢٠٠٠ مرة). [خبرة عملية] طرق إحصائية معروفة.</p><p><b>التوقع:</b> يحسب احتمال كل شي من سجلها في نفس أيام الدورات اللي فاتت. وإذا السجل قليل، يرجع للمعدل العام للمرحلة، وكل ما سجلت أكثر صار التوقع عليها هي أكثر.</p><p><b>بطاقات المراجعة:</b> العبارات من ملحق أ في الدليل، وترجع لك بمواعيد تتباعد كل ما حفظتها (خوارزمية SM-2). [دليل قوي] التكرار المتباعد يثبت الحفظ أكثر من التكرار ورا بعض، في مراجعة لـ٣١٧ تجربة (<a href="https://pubmed.ncbi.nlm.nih.gov/16719566/" target="_blank" rel="noopener">Cepeda وزملاؤه 2006</a>).</p><p><b>مقياس الرضا:</b> ٤ أسئلة من مقياس CSI-4، والمجموع من ٠ إلى ٢١. أقل من ١٣٫٥ يعني فيه عدم رضا واضح. [دليل قوي] Funk و Rogge 2007. الترجمة العربية مو مقننة، فخذه كمؤشر لكم.</p><p><b>اللحظات الحلوة والصعبة:</b> الأزواج المستقرين عندهم حوالي ٥ تفاعلات إيجابية مقابل كل تفاعل سلبي، وهالنسبة أصلاً مقاسة وقت نقاشات الخلاف. [دليل متوسط] أبحاث Gottman</p><p><b>مواقيت الصلاة:</b> تنحسب في جوالك بالحساب الفلكي لإحداثيات المنامة (زاوية الفجر ١٨٫٥ درجة). وطابقت جدول وزارة العدل والشؤون الإسلامية والأوقاف، كما ينشره موقع prayer-times.com، في ٤ تواريخ بفرق أقل من دقيقة. وإذا مسجدكم يختلف، عدّلها من «التنبيهات».</p><p><b>الأذكار:</b> كلها من أحاديث صحيحة أو حسنة، وتحت كل ذكر مصدره ورقمه. وما حطيت الأذكار المشهورة اللي في أسانيدها ضعف عند المحدثين. [شرعي]</p><p class="mut">الجدول تقدير من المتوسطات ومن سجلها. علاماتها وكلامها أصدق من أي حساب.</p>
+<p><b>اليوم المتوقع والاحتمال:</b> التطبيق يعطيك يوم محدد للدورة الجاية، وهو أرجح يوم. ويحسبه بطريقة إحصائية (Bayesian): يبدأ من الطول اللي دخلته، ويتعدل مع كل دورة تسجلها. الدورات الأحدث وزنها أكبر، والدورة الشاذة ما تخرب الحساب. وجنب اليوم المحدد يعطيك احتمال إنها تبدأ فيه بالضبط، والفترة اللي غالباً تبدأ فيها (٨ من ١٠ مرات). [خبرة عملية] طريقة حساب، مو نتيجة دراسة.</p><p><b>احتمال الحمل لكل يوم:</b> في دراسة على ٢٢١ امرأة، احتمال الحمل من علاقة في يوم واحد كان: قبل الإباضة بـ٥ أيام ١٠٪، بـ٤ أيام ١٦٪، بـ٣ أيام ١٤٪، بيومين ٢٧٪، بيوم ٣١٪، ويوم الإباضة ٣٣٪، وبعدها تقريباً صفر. والتطبيق يضرب هالأرقام في احتمال كل يوم إنه يوم الإباضة. [دليل قوي] <a href="https://pubmed.ncbi.nlm.nih.gov/7477165/" target="_blank" rel="noopener">Wilcox 1995</a></p><p><b>اختبار الإباضة والحرارة:</b> إذا طلع اختبار الإباضة إيجابي، الإباضة غالباً خلال ٢٤ إلى ٣٦ ساعة. وإذا ارتفعت حرارتها الصبح ٣ أيام ورا بعض، فغالباً الإباضة صارت. والارتفاع عادة أقل من ٠٫٣ درجة. التطبيق يقارن كل ٣ أيام بأعلى حرارة في الست أيام اللي قبلها. ومن هالتسجيل يتعلم طول المرحلة بعد الإباضة عندها هي، ويعدّل كل الحسابات عليها. [دليل متوسط] <a href="https://medlineplus.gov/ency/article/007062.htm" target="_blank" rel="noopener">MedlinePlus</a>، <a href="https://my.clevelandclinic.org/health/articles/21065-basal-body-temperature" target="_blank" rel="noopener">Cleveland Clinic</a></p><p><b>«نمط حقيقي ولا صدفة؟»:</b> أيام الدورة تنحسب كدائرة، وتتجمع تسجيلاتها ويطلع اختبار إحصائي (Rayleigh) يقول إذا تجمعها في أيام معينة حقيقي أو ممكن صدفة. والفرق بين قبل الدورة وبعد الطهر ينفحص باختبار تبديل (٢٠٠٠ مرة). [خبرة عملية] طرق إحصائية معروفة.</p><p><b>التوقع:</b> يحسب احتمال كل شي من سجلها في نفس أيام الدورات اللي فاتت. وإذا السجل قليل، يرجع للمعدل العام للمرحلة، وكل ما سجلت أكثر صار التوقع عليها هي أكثر.</p><p><b>بطاقات المراجعة:</b> العبارات من ملحق أ في الدليل، وترجع لك بمواعيد تتباعد كل ما حفظتها (خوارزمية SM-2). [دليل قوي] التكرار المتباعد يثبت الحفظ أكثر من التكرار ورا بعض، في مراجعة لـ٣١٧ تجربة (<a href="https://pubmed.ncbi.nlm.nih.gov/16719566/" target="_blank" rel="noopener">Cepeda وزملاؤه 2006</a>).</p><p><b>مقياس الرضا:</b> ٤ أسئلة من مقياس CSI-4، والمجموع من ٠ إلى ٢١. أقل من ١٣٫٥ يعني فيه عدم رضا واضح. [دليل قوي] Funk و Rogge 2007. الترجمة العربية مو مقننة، فخذه كمؤشر لكم.</p><p><b>اللحظات الحلوة والصعبة:</b> الأزواج المستقرين عندهم حوالي ٥ تفاعلات إيجابية مقابل كل تفاعل سلبي، وهالنسبة أصلاً مقاسة وقت نقاشات الخلاف. [دليل متوسط] أبحاث Gottman</p><p><b>مواقيت الصلاة:</b> تنحسب في جوالك بالحساب الفلكي لإحداثيات المنامة (زاوية الفجر ١٨٫٥ درجة). وطابقت جدول وزارة العدل والشؤون الإسلامية والأوقاف، كما ينشره موقع prayer-times.com، في ٤ تواريخ بفرق أقل من دقيقة. وإذا مسجدكم يختلف، عدّلها من «التنبيهات».</p><p><b>الإشعارات:</b> ترسلها خدمة مجدولة في مستودع خاص في حسابك في GitHub. الرسالة نفسها ما فيها أي معلومة عنها، بس «أذكار الصباح»، وباقي التفاصيل يكتبها جوالك من بياناته. ويوم تضغط عليها تفتح الأذكار.</p><p><b>التلاوة:</b> سور الإخلاص والمعوذتين بصوت الشيخ مشاري العفاسي، من خدمة alquran.cloud المجانية. والتسجيل الكامل للأذكار من قناته الرسمية في يوتيوب، وفيه أذكار زيادة ما راجعت أسانيدها.</p><p><b>الأذكار:</b> كلها من أحاديث صحيحة أو حسنة، وتحت كل ذكر مصدره ورقمه. وما حطيت الأذكار المشهورة اللي في أسانيدها ضعف عند المحدثين. [شرعي]</p><p class="mut">الجدول تقدير من المتوسطات ومن سجلها. علاماتها وكلامها أصدق من أي حساب.</p>
 </div>
 </section>
 </main>
-<div id="adk" hidden><div class="adk-top"><button id="adkX" aria-label="سكّر">✕</button><b id="adkT">أذكار الصباح</b><button id="adkR" aria-label="من البداية">↺</button></div><div class="adk-tabs" id="adkTabs"><button data-w="m">🌅 الصباح</button><button data-w="e">🌇 المساء</button></div><div class="adk-pb"><i id="adkPb"></i></div><div class="adk-body" id="adkB"></div></div>
+<div id="adk" hidden><div class="adk-top"><button id="adkX" aria-label="سكّر">✕</button><b id="adkT">أذكار الصباح</b><button id="adkR" aria-label="من البداية">↺</button></div><div class="adk-tabs" id="adkTabs"><button data-w="m">🌅 الصباح</button><button data-w="e">🌇 المساء</button></div><div class="adk-au"><button id="auPlay">▶️ اقرأ معي بصوت العفاسي</button><a id="auFull" target="_blank" rel="noopener">🎧 كاملة</a></div><div class="adk-pb"><i id="adkPb"></i></div><div class="adk-body" id="adkB"></div></div>
 <div id="gd" hidden><div class="gd-top"><button id="gdBack" aria-label="رجوع">→</button><b id="gdTitle">الدليل</b><button id="gdSec" class="gch" aria-label="أقسام الفصل">☰</button><button id="gdAa" class="gch" aria-label="الخط والقراءة">Aa</button><button id="gdBm" class="gch" aria-label="أضف علامة">🔖</button><button id="gdX" aria-label="سكّر">✕</button></div><div class="gd-pb" id="gdPbw"><i id="gdPb"></i></div><div id="gdBody"></div><button id="gdTop" class="gfab" aria-label="فوق" hidden>↑</button><div id="gdSheet" class="gsheet" hidden><div class="gs-in" id="gdSheetIn"></div></div></div>
 
 <nav id="nav">
@@ -612,7 +629,7 @@ main.enter{animation:appIn .6s var(--ease) both}
 <script>
 {
 const K='tq2',KOLD='tq1';
-const DEF={v:3,starts:[],ends:{},L:30,P:7,auto:true,logs:{},notes:{},pin:'',likes:[],mode:'avoid',lastBackup:0,ts:0,hideInst:false,prof:{},occ:[],mood:{},ans:{},hd:{},gpos:null,gfs:17,gread:{},gbm:[],gth:'a',lh:{},bbt:{},srs:{},srsN:null,ii:[],csi:{},pn:{},calL:'ph',ntf:{on:{adk:1,eadk:0,cyc:1,occ:1,ram:1,csi:1,srs:0},off:0,adj:0,until:'',disc:true},adk:{},adkc:null};
+const DEF={v:3,starts:[],ends:{},L:30,P:7,auto:true,logs:{},notes:{},pin:'',likes:[],mode:'avoid',lastBackup:0,ts:0,hideInst:false,prof:{},occ:[],mood:{},ans:{},hd:{},gpos:null,gfs:17,gread:{},gbm:[],gth:'a',lh:{},bbt:{},srs:{},srsN:null,ii:[],csi:{},pn:{},calL:'ph',ntf:{on:{adk:1,eadk:0,cyc:1,occ:1,ram:1,csi:1,srs:0},off:0,adj:0,until:'',disc:true,auto:1},adk:{},adkc:null,push:{c:'',e:'',at:''}};
 const clone=o=>JSON.parse(JSON.stringify(o));
 const isD=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s);
 const clampN=(v,a,b,d)=>{v=Math.round(+v);return isFinite(v)&&v?Math.min(b,Math.max(a,v)):d};
@@ -640,9 +657,10 @@ function norm(o){
  for(const k in S.srs){const c=S.srs[k];if(!c||typeof c!=='object'||!isD(c.due))delete S.srs[k]}
  S.ii=Array.isArray(S.ii)?S.ii.filter(x=>x&&x.a&&x.b).slice(0,30).map(x=>({id:String(x.id||Math.random()),a:String(x.a).slice(0,120),b:String(x.b).slice(0,160),w:['all','hard','pm','good','lu'].includes(x.w)?x.w:'all'})):[];
  S.calL=['ph','st','fe','md'].includes(S.calL)?S.calL:'ph';
- {const d={adk:1,eadk:0,cyc:1,occ:1,ram:1,csi:1,srs:0},n=S.ntf&&typeof S.ntf==='object'?S.ntf:{};S.ntf={on:{...d},off:[0,15,30].includes(n.off)?n.off:0,adj:Math.max(-15,Math.min(15,Math.round(+n.adj)||0)),until:isD(n.until)?n.until:'',disc:n.disc!==false};if(n.on&&typeof n.on==='object')for(const k in d)if(k in n.on)S.ntf.on[k]=n.on[k]?1:0}
+ {const d={adk:1,eadk:0,cyc:1,occ:1,ram:1,csi:1,srs:0},n=S.ntf&&typeof S.ntf==='object'?S.ntf:{};S.ntf={on:{...d},off:[0,15,30].includes(n.off)?n.off:0,adj:Math.max(-15,Math.min(15,Math.round(+n.adj)||0)),until:isD(n.until)?n.until:'',disc:n.disc!==false,auto:n.auto===0?0:1};if(n.on&&typeof n.on==='object')for(const k in d)if(k in n.on)S.ntf.on[k]=n.on[k]?1:0}
  if(!S.adk||typeof S.adk!=='object'||Array.isArray(S.adk))S.adk={};for(const k in S.adk)if(!isD(k))delete S.adk[k];
  if(!S.adkc||typeof S.adkc!=='object'||!isD(S.adkc.d))S.adkc=null;
+ {const p=S.push&&typeof S.push==='object'?S.push:{};S.push={c:typeof p.c==='string'?p.c:'',e:typeof p.e==='string'?p.e:'',at:isD(p.at)?p.at:''}}
  S.gpos=S.gpos&&Number.isInteger(S.gpos.c)?{c:S.gpos.c,y:Math.max(0,+S.gpos.y||0)}:null;
  for(const k in S.prof)if(typeof S.prof[k]!=='string'||!S.prof[k].trim())delete S.prof[k];else S.prof[k]=S.prof[k].slice(0,120);
  for(const k in S.mood){const v=+S.mood[k];if(!isD(k)||!(v>=1&&v<=5))delete S.mood[k];else S.mood[k]=Math.round(v)}
@@ -1252,14 +1270,14 @@ const adkItems=w=>ADK.filter(x=>!x.only||x.only===w);
 function adkCounts(w){const k=ks(today());if(!S.adkc||S.adkc.d!==k)S.adkc={d:k,m:null,e:null};const it=adkItems(w);if(!Array.isArray(S.adkc[w])||S.adkc[w].length!==it.length)S.adkc[w]=it.map(x=>x.n);return S.adkc[w]}
 function adkStreak(){let d=today(),k=0;if(!(S.adk[ks(d)]||{}).m)d=add(d,-1);while((S.adk[ks(d)]||{}).m){k++;d=add(d,-1)}return k}
 function openAdk(w){adkW=w==='e'?'e':'m';renderAdk();$('adk').hidden=false;$('adkB').scrollTop=0;document.documentElement.style.overflow='hidden'}
-function closeAdk(){$('adk').hidden=true;document.documentElement.style.overflow='';renderAdkCard()}
+function closeAdk(){auStop(false);$('adk').hidden=true;document.documentElement.style.overflow='';renderAdkCard()}
 function adkProg(){const it=adkItems(adkW),c=adkCounts(adkW),tot=it.reduce((a,x)=>a+x.n,0),left=c.reduce((a,b)=>a+b,0);$('adkPb').style.width=Math.round((tot-left)/tot*100)+'%';return left}
 function renderAdk(){const w=adkW,it=adkItems(w),c=adkCounts(w),P=pT(today());
- $('adkT').textContent=w==='m'?'أذكار الصباح':'أذكار المساء';document.querySelectorAll('#adkTabs button').forEach(b=>b.classList.toggle('on',b.dataset.w===w));
+ $('adkT').textContent=w==='m'?'أذكار الصباح':'أذكار المساء';$('auFull').href='https://www.youtube.com/@alafasy/search?query='+encodeURIComponent(w==='m'?'أذكار الصباح':'أذكار المساء');document.querySelectorAll('#adkTabs button').forEach(b=>b.classList.toggle('on',b.dataset.w===w));
  let h=`<div class="adk-pt">${w==='m'?`<span>الفجر<b>${fmtT(P.f)}</b></span><span>الشروق<b>${fmtT(P.s)}</b></span>`:`<span>العصر<b>${fmtT(P.a)}</b></span><span>المغرب<b>${fmtT(P.m)}</b></span>`}</div><div class="mut" style="text-align:center;margin:6px 0 2px">اضغط على الذكر كل ما قلته، والعداد ينقص 👆</div>`;
  h+=it.map((x,i)=>{const r=c[i],dn=r===0,p=Math.round((x.n-r)/x.n*100),fd=pick(x.f,w);
   return`<div class="dk${dn?' done':''}${x.q?' q':''}" data-i="${i}" role="button" tabindex="0">${x.h?`<div class="dk-h">${x.h}</div>`:''}<div class="tx">${x.q?`<span class="bs">${BSM}</span>`:''}${pick(x.t,w)}</div>${fd?`<div class="fd">${fd}</div>`:''}<div class="ft"><span class="src">📚 ${pick(x.s,w)}</span>${x.n>=10&&!dn?`<button class="fin" data-fin="${i}">خلصت</button>`:''}<span class="cnt" style="--p:${p}" aria-label="باقي ${r}"><i>${dn?'✓':ar(r)}</i></span></div></div>`}).join('');
- h+=`<div class="adk-end" id="adkEnd" hidden></div><div class="mut" style="margin:16px 4px 0;font-size:12px">الأذكار من أحاديث صحيحة أو حسنة، وتحت كل ذكر مصدره ورقمه.</div>`;
+ h+=`<div class="adk-end" id="adkEnd" hidden></div><div class="mut" style="margin:16px 4px 0;font-size:12px">الأذكار من أحاديث صحيحة أو حسنة، وتحت كل ذكر مصدره ورقمه.<br>🎧 «اقرأ معي»: الإخلاص والمعوذتين بصوت الشيخ مشاري العفاسي (alquran.cloud)، والعداد ينقص بروحه. و«كاملة» تفتح قناته الرسمية في يوتيوب، والتسجيل هناك فيه أذكار زيادة ما راجعت أسانيدها.</div>`;
  $('adkB').innerHTML=h;if(adkProg()===0)adkFin(false)}
 function adkFin(scroll){const w=adkW,k=ks(today()),st=adkStreak(),e=$('adkEnd');
  e.innerHTML=`<div style="font-size:46px">🤍</div><h2 style="margin:6px 0">تقبّل الله</h2><div class="mut">${w==='m'?'خلصت أذكار الصباح':'خلصت أذكار المساء'}${w==='m'&&st>=2?`، و🔥 ${plural(st)} ورا بعض`:''}</div><div class="row" style="justify-content:center;margin-top:12px"><button class="pri" id="adkDone">تمام</button></div>`;
@@ -1311,13 +1329,76 @@ function renderNtf(){const el=$('ntfOpts');if(!el)return;const o=S.ntf,P=pT(toda
   `<label class="ntr"><input type="checkbox" id="ntfDisc" ${o.disc?'checked':''}><span>عناوين الدورة مخفية (رموز بس: 🔴 🟣 💗 🌿)</span></label>`;
  $('ntfSt').innerHTML=o.until?`<span class="cf ok">✓ التنبيهات شغالة لين ${fdw(pd(o.until))}</span><br><button class="lnk" id="ntfReset">حذفتها من التقويم؟ اضغط هني وفعّلها من جديد</button>`:'<span class="cf no">التنبيهات مو مفعّلة للحين</span>';
  $('ntfGo').textContent=o.until?'🔔 مدّد التنبيهات ٣ شهور ثانية':'🔔 فعّل التنبيهات (٣ شهور)'}
-function renderNtfCard(){const el=$('ntfCard');if(!el)return;const o=S.ntf,t=today();
- if(!o.until){el.hidden=false;el.className='card';el.innerHTML='<h3>🔔 خل جوالك ينبهك</h3><div class="mut">أذكار الصباح مع أذان الفجر في البحرين، والدورة، ومناسباتها، ورمضان. كلها توصلك من تقويم الآيفون.</div><div class="row" style="margin-top:10px"><button class="pri" data-ntf="go">فعّل التنبيهات</button><button data-ntf="set">⚙️ اختار التنبيهات</button></div>';return}
- const left=diff(t,pd(o.until));if(left<=7){el.hidden=false;el.className='card alert';el.innerHTML=`<b>🔔 ${left<0?'تنبيهاتك خلصت':left===0?'تنبيهاتك تخلص اليوم':'تنبيهاتك تخلص بعد '+plural(left)}</b><div class="row" style="margin-top:8px"><button class="pri" data-ntf="go">مدّد ٣ شهور</button></div>`;return}
- el.hidden=true}
 function hashRoute(){const h=location.hash,clr=()=>history.replaceState(null,'',location.pathname+location.search);const m=h.match(/^#adhkar(?:-([me]))?$/);
- if(m){clr();openAdk(m[1]||(nowMin()>=pT(today()).a?'e':'m'));return}
- if(h==='#ntf'){clr();goTab('more');setSeg('more','set',false);setTimeout(()=>$('ntfSet').scrollIntoView({behavior:'smooth',block:'start'}),450)}}
+ if(m){clr();openAdk(m[1]||(nowMin()>=pT(today()).a?'e':'m'));if(S.ntf.auto)setTimeout(()=>auStart(true),500);return}
+ if(h==='#push'){clr();goPush();return}
+ if(h==='#ntf'){clr();goTab('more');setSeg('more','set',false);$('ntfDet').open=true;setTimeout(()=>$('ntfSet').scrollIntoView({behavior:'smooth',block:'start'}),450)}}
+
+/* ---------- v9: Alafasy recitation (Quran parts, verified ayah numbering 112-114) ---------- */
+const AUB='https://cdn.islamic.network/quran/audio/128/ar.alafasy/',AYS=[[6222,6225],[6226,6230],[6231,6236]];
+let au=null,auQ=[],auOn=false,auCur=-1;
+function auBuild(){const it=adkItems(adkW),c=adkCounts(adkW),q=[];it.forEach((x,i)=>{if(!x.q||!AYS[i])return;const[a,b]=AYS[i];for(let r=0;r<c[i];r++){q.push({i,u:AUB+'1.mp3'});for(let n=a;n<=b;n++)q.push({i,u:AUB+n+'.mp3',last:n===b})}});return q}
+function auBtn(on){const b=$('auPlay');if(!b)return;b.classList.toggle('on',on);b.textContent=on?'⏸️ وقّف القراءة':'▶️ اقرأ معي بصوت العفاسي'}
+function auNext(){if(!auOn)return;const x=auQ.shift();if(!x){auStop(true);return}
+ if(x.i!==auCur){auCur=x.i;document.querySelectorAll('#adkB .dk.play').forEach(e=>e.classList.remove('play'));const el=document.querySelector(`#adkB .dk[data-i="${x.i}"]`);if(el){el.classList.add('play');el.scrollIntoView({behavior:'smooth',block:'center'})}}
+ au._x=x;au.src=x.u;const p=au.play();if(p&&p.catch)p.catch(err=>{const blocked=err&&err.name==='NotAllowedError';auStop(false);if(blocked)$('auPlay').classList.add('pulse');else toast('صوت العفاسي يحتاج نت')})}
+function auStart(auto){if(auOn)return;if(!au){au=new Audio();au.preload='auto';au.addEventListener('ended',()=>{const x=au._x;if(x&&x.last)adkTap(x.i,false);auNext()});au.addEventListener('error',()=>{if(auOn){auStop(false);toast('صوت العفاسي يحتاج نت')}})}
+ auQ=auBuild();if(!auQ.length){if(!auto)toast('السور الثلاث خلصتها ✓');return}
+ auOn=true;$('auPlay').classList.remove('pulse');auBtn(true);
+ if('mediaSession'in navigator)try{navigator.mediaSession.metadata=new MediaMetadata({title:adkW==='m'?'أذكار الصباح':'أذكار المساء',artist:'مشاري راشد العفاسي',album:'تقويمي'})}catch(e){}
+ auNext()}
+function auStop(done){const was=auOn;auOn=false;auQ=[];auCur=-1;if(au)try{au.pause()}catch(e){}document.querySelectorAll('#adkB .dk.play').forEach(e=>e.classList.remove('play'));auBtn(false);
+ if(done&&was){toast('خلصت السور بصوت العفاسي ✓ كمّل الباقي');const nx=document.querySelector('#adkB .dk:not(.done)');if(nx)setTimeout(()=>nx.scrollIntoView({behavior:'smooth',block:'center'}),300)}}
+/* ---------- v9: Web Push (needs the home-screen app, iOS 16.4+) ---------- */
+const VAPID='BPucEpx7B94DiZaoKdw2UCxLOV5fm1tBDdDUZrsYtZ0FfP3yi_CqpZoR6HUc1RHGH8qL0sfoCyQnzm2I6gOSvII';
+const h32=x=>{let h=2166136261;for(let i=0;i<x.length;i++)h=Math.imul(h^x.charCodeAt(i),16777619);return(h>>>0).toString(36)};
+const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const isStand=()=>navigator.standalone===true||!!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+const pushOK=()=>'serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window;
+const u8=x=>{x=x.replace(/-/g,'+').replace(/_/g,'/');x+='='.repeat((4-x.length%4)%4);return Uint8Array.from(atob(x),c=>c.charCodeAt(0))};
+let pushSub=null,pushChk=false;
+const swReady=()=>Promise.race([navigator.serviceWorker.ready,new Promise(r=>setTimeout(()=>r(null),4000))]);
+function pushCode(){if(!pushSub)return'';const j=pushSub.toJSON();if(!j||!j.keys)return'';return'TQ1.'+b64u(new TextEncoder().encode(JSON.stringify({e:j.endpoint,k:j.keys.p256dh,a:j.keys.auth,o:S.ntf.off,j:S.ntf.adj,v:S.ntf.on.eadk?1:0})))}
+const pushBroken=()=>pushOK()&&pushChk&&!!S.push.c&&(!pushSub||h32(pushSub.endpoint)!==S.push.e);
+async function pushRefresh(){if(!pushOK())return;try{const reg=await swReady();pushSub=reg?await reg.pushManager.getSubscription():null}catch(e){pushSub=null}pushChk=true;renderPush();renderNtfCard()}
+async function pushEnable(){try{const p=await Notification.requestPermission();if(p!=='granted'){toast('لازم تضغط «السماح»');renderPush();return}
+ const reg=await swReady();if(!reg){toast('سكّر التطبيق وافتحه مرة ثانية، وجرّب');return}
+ pushSub=await reg.pushManager.getSubscription()||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(VAPID)});pushChk=true;renderPush();renderNtfCard();toast('✓ تفعّلت. الحين انسخ الرمز')}
+ catch(e){toast('ما تفعّلت: '+((e&&e.message)||e))}}
+async function pushCopy(){const c=pushCode();if(!c)return;let ok=false;try{await navigator.clipboard.writeText(c);ok=true}catch(e){}
+ if(!ok){const t=document.createElement('textarea');t.value=c;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();t.setSelectionRange(0,c.length);try{ok=document.execCommand('copy')}catch(e){}t.remove()}
+ if(ok){S.push.c=h32(c);S.push.e=h32(pushSub.endpoint);S.push.at=ks(today());save();renderPush();renderNtfCard();toast('✓ نسخته. الصقه في المحادثة مع Claude')}else toast('ما قدر ينسخ: اضغط على الرمز مطوّل وانسخه')}
+async function pushTest(){try{const reg=await swReady();if(!reg)throw 0;await reg.showNotification('🌅 أذكار الصباح',{body:'أذان الفجر '+fmtT(pT(today()).f)+'. اضغط واسمعها بصوت العفاسي\n(هذا تجربة من جوالك)',tag:'test',lang:'ar',dir:'rtl',data:{url:'./#adhkar-m'}});toast('شوف الإشعار فوق ⬆️')}catch(e){toast('ما قدر يطلع إشعار')}}
+function goPush(){goTab('more');setSeg('more','set',false);setTimeout(()=>$('pushSet').scrollIntoView({behavior:'smooth',block:'start'}),450)}
+function renderPush(){const el=$('pushB');if(!el)return;const o=S.ntf;let h='';
+ const opts=`<div class="lbl">وقت تنبيه أذكار الصباح</div><div class="chips">${[[0,'مع الأذان'],[15,'بعده بربع ساعة'],[30,'بعده بنص ساعة']].map(([v,n])=>`<button data-poff="${v}" class="${o.off===v?'on':''}">${n}</button>`).join('')}</div>
+  <div class="lbl">الفجر اليوم: <b>${fmtT(pT(today()).f)}</b> <span class="mut">(${o.adj?`معدّل ${o.adj>0?'+':'−'}${ar(Math.abs(o.adj))} دقيقة`:'حسب جدول البحرين'})</span></div><div class="row"><button data-padj="-1" aria-label="دقيقة أقل">− دقيقة</button><button data-padj="1" aria-label="دقيقة أكثر">+ دقيقة</button></div>
+  <label class="ntr"><input type="checkbox" data-pk="eadk" ${o.on.eadk?'checked':''}><span>🌇 وأذكار المساء مع أذان العصر</span></label>
+  <label class="ntr"><input type="checkbox" data-pk="auto" ${o.auto?'checked':''}><span>🎧 إذا فتحت الإشعار، يبدأ صوت العفاسي بروحه (إذا الآيفون سمح، وإلا تضغط ▶️ مرة وحدة)</span></label>
+  <label class="ntr"><input type="checkbox" data-pk="disc" ${o.disc?'checked':''}><span>🔴 أي ملاحظة عن دورتها تطلع في الإشعار برموز بس</span></label>`;
+ if(!pushOK()){h=isIOS&&!isStand()?'<div class="pstep"><i>!</i><div><b>افتح تقويمي من أيقونته في الشاشة الرئيسية</b><div class="mut">الآيفون يسمح بالإشعارات للتطبيق المضاف للشاشة الرئيسية بس، مو من سفاري. افتحه من الأيقونة وارجع هني.</div></div></div>':'<div class="pstep"><i>!</i><div><b>جهازك ما يدعم إشعارات التطبيق</b><div class="mut">تحتاج iOS ١٦٫٤ أو أحدث، وتفتح التطبيق من أيقونته في الشاشة الرئيسية.</div></div></div>';el.innerHTML=h;return}
+ if(Notification.permission==='denied'){el.innerHTML='<div class="pstep"><i>!</i><div><b>الإشعارات مسكّرة</b><div class="mut">افتح «الإعدادات» في الآيفون، ثم «الإشعارات»، ثم «تقويمي»، وشغّل «السماح بالإشعارات». وبعدين ارجع هني.</div></div></div>';return}
+ const c=pushCode(),sent=!!pushSub&&!!S.push.c&&h32(c)===S.push.c,changed=!!pushSub&&!!S.push.c&&!sent;
+ h+=`<div class="pstep${pushSub?' ok':''}"><i>${pushSub?'✓':'١'}</i><div><b>فعّل الإشعارات</b>${pushSub?'<div class="mut">مفعّلة في جوالك ✓</div>':'<div class="mut">بيطلع لك سؤال من الآيفون: اضغط «السماح».</div><div class="row" style="margin-top:8px"><button class="pri" id="pEn">🔔 فعّل الإشعارات</button></div>'}</div></div>`;
+ if(pushSub)h+=`<div class="pstep${sent?' ok':''}"><i>${sent?'✓':'٢'}</i><div><b>${sent?'نسخت الرمز':'انسخ الرمز وأرسله لـ Claude في المحادثة'}</b><div class="mut">${sent?`نسخته ${S.push.at===ks(today())?'اليوم':fdw(pd(S.push.at))}. إذا أرسلته، بيوصلك إشعار تجربة، وبعدها تنبيه الفجر كل يوم.`:changed?'غيّرت وقت التنبيه، أو الآيفون جدّد الاشتراك: انسخ الرمز الجديد وأرسله.':'الرمز يخلي الخدمة توصل لجوالك. ما فيه أي معلومة عنها.'}</div><div class="pcode">${esc(c)}</div><div class="row" style="margin-top:8px"><button class="${sent?'':'pri'}" id="pCp">📋 ${sent?'انسخه مرة ثانية':'انسخ الرمز'}</button><button id="pTs">جرّب إشعار من جوالك</button></div></div></div>`;
+ el.innerHTML=h+opts}
+function renderNtfCard(){const el=$('ntfCard');if(!el)return;const o=S.ntf,t=today();
+ if(pushBroken()){el.hidden=false;el.className='card alert';el.innerHTML='<b>🔔 إشعارات التطبيق وقفت</b><div class="mut">الآيفون جدّد الاشتراك. فعّلها وانسخ الرمز الجديد وأرسله.</div><div class="row" style="margin-top:8px"><button class="pri" data-ntf="push">رتّبها</button></div>';return}
+ if(!S.push.c&&!o.until){el.hidden=false;el.className='card';el.innerHTML='<h3>🔔 خل تقويمي ينبهك</h3><div class="mut">إشعار من التطبيق مع أذان الفجر في البحرين، تضغطه وتسمع الإخلاص والمعوذتين بصوت العفاسي، وتكمّل الأذكار مع العداد.</div><div class="row" style="margin-top:10px"><button class="pri" data-ntf="push">فعّل الإشعارات</button></div>';return}
+ if(o.until){const left=diff(t,pd(o.until));if(left<=7){el.hidden=false;el.className='card alert';el.innerHTML=`<b>📅 ${left<0?'تنبيهات التقويم خلصت':left===0?'تنبيهات التقويم تخلص اليوم':'تنبيهات التقويم تخلص بعد '+plural(left)}</b><div class="row" style="margin-top:8px"><button class="pri" data-ntf="go">مدّد ٣ شهور</button></div>`;return}}
+ el.hidden=true}
+/* notes the service worker shows inside the morning notification (computed here, kept on the phone) */
+let pqT;function pushQueue(){clearTimeout(pqT);pqT=setTimeout(()=>{try{const t=today(),o=S.ntf,disc=o.disc,q={};
+ for(let i=0;i<70;i++){const d=add(t,i),P=pT(d);q[ks(d)]={f:fmtT(P.f),a:fmtT(P.a),n:[]}}
+ const note=(d,x)=>{const k=ks(d);if(q[k])q[k].n.push(x)};
+ if(S.starts.length&&typeof C!=='undefined'&&C){const Ln=C.L,O=Ln-LUT(),nx=nextStart();
+  for(let k=0;k<3;k++){const st=add(nx,k*Ln);note(add(st,-1),disc?'🔴 بكرة':'🔴 بكرة موعد دورتها المتوقع');note(st,disc?'🔴 اليوم':'🔴 اليوم موعد دورتها المتوقع');
+   note(add(st,Ln-8),disc?'🟣':'🟣 بعد يومين تبدأ أيامها الحساسة: خفف عنها، وجهّز شي يريحها');note(add(st,O-6),disc?'💗':'💗 أول أيام ذروتها: وقت حلو لطلعة أو مفاجأة');
+   if(S.mode!=='none'){const a=S.mode==='avoid'?avoidRange(Ln)[0]:O-5;note(add(st,a-1),disc?'🌿':(S.mode==='avoid'?'🌿 أول أيام التجنّب':'🌿 أول أيام الخصوبة'))}}}
+ for(const x of S.occ){const d0=pd(x.d),ds=x.y?[0,1].map(i=>new Date(t.getFullYear()+i,d0.getMonth(),d0.getDate(),12)):[d0];for(const d of ds){note(add(d,-7),'🎂 بعد أسبوع: '+oName(x));note(d,OK[x.k][0]+' اليوم: '+oName(x))}}
+ for(const r of ramadans())note(add(r.a,-3),'🌙 بعد ٣ أيام رمضان (متوقع)');
+ for(let i=0;i<70;i++){const d=add(t,i);if(d.getDate()===1)note(d,'💞 مقياس الرضا الشهري: ٤ أسئلة بس')}
+ idbSet('ntfq',JSON.stringify(q)).catch(()=>{})}catch(e){}},400)}
 
 let C;
 function stats(){
@@ -1461,7 +1542,7 @@ function renderToday(){
  $('countd').innerHTML=countHTML(I,t);
  renderMsg(I.ph);renderIdea(I.ph);renderQ(I.ph);renderSkill(I.ph);renderMood($('todayMood'),ks(t));renderHd($('todayHd'),ks(t));renderLB($('todayLB'),ks(t));renderPN();renderFc();renderSrsCard();
  {const rr=$('ringR');rr.max=Math.max(I.len,I.d);rr.value=I.d;$('scrubI').hidden=true;$('rrH').hidden=false}
- $('alerts').innerHTML=alertsHTML(I,t)+anomHTML(I,t);
+ $('alerts').innerHTML=alertsHTML(I,t)+anomHTML(I,t);pushQueue();
  const M=moodStats(),mp=M.byPh[I.ph];
  $('moodNow').innerHTML=mp&&mp.length>=3?`<b>حسب سجلها:</b> مزاجها في هالمرحلة ${MO[Math.round(avg(mp))-1]} ${ar(avg(mp).toFixed(1))} من ٥.`:'';
  if(M.best)$('phPers').innerHTML+=`<span class="tag">حسب سجلها: مزاجها أحلى في الأيام ${ar(M.best.s)}–${ar(M.best.s+4)}</span>`;
@@ -1598,8 +1679,8 @@ function all(){
  $('setup').hidden=!empty;$('todayMain').hidden=empty;
  $('hdHi').textContent=greet();const hj=hijTxt(today());$('hdDate').textContent=fdw(today())+(hj?'، '+hj:'');
  $('instB').hidden=SA||S.hideInst;
- renderSet();renderNtf();renderAdkCard();renderNtfCard();
- if(empty)return;
+ renderSet();renderNtf();renderPush();renderAdkCard();renderNtfCard();
+ if(empty){pushQueue();return}
  C=stats();renderToday();renderCal();renderNext();renderPat();renderRam();if(plDone)renderPlan(true);renderOcc();renderMoodSum();renderProf();renderAns();renderReport();renderHdSum();renderFtSum();renderHeroes();renderBest();renderII();renderRel();renderTemp();renderLay();
 }
 
@@ -1662,12 +1743,21 @@ $('adkB').addEventListener('click',e=>{const f=e.target.closest('[data-fin]');if
 $('adkX').onclick=closeAdk;$('adkR').onclick=()=>{if(!confirm('ترجع العداد من البداية؟'))return;adkCounts(adkW);S.adkc[adkW]=adkItems(adkW).map(x=>x.n);saveRaw();renderAdk()};
 $('adkTabs').onclick=e=>{const b=e.target.closest('[data-w]');if(b){adkW=b.dataset.w;renderAdk();$('adkB').scrollTop=0}};
 $('adkCard').onclick=e=>{const b=e.target.closest('[data-adk]');if(b)openAdk(b.dataset.adk)};
-$('ntfCard').onclick=e=>{const b=e.target.closest('[data-ntf]');if(!b)return;if(b.dataset.ntf==='go')ntfExport();else{goTab('more');setSeg('more','set',false);setTimeout(()=>$('ntfSet').scrollIntoView({behavior:'smooth',block:'start'}),450)}};
+$('ntfCard').onclick=e=>{const b=e.target.closest('[data-ntf]');if(!b)return;if(b.dataset.ntf==='push'){goPush();return}if(b.dataset.ntf==='go')ntfExport();else{goTab('more');setSeg('more','set',false);setTimeout(()=>$('ntfSet').scrollIntoView({behavior:'smooth',block:'start'}),450)}};
 $('ntfGo').onclick=ntfExport;
 $('ntfOpts').addEventListener('change',e=>{const c=e.target;if(c.dataset.nk){S.ntf.on[c.dataset.nk]=c.checked?1:0;save()}else if(c.id==='ntfDisc'){S.ntf.disc=c.checked;save()}});
 $('ntfOpts').addEventListener('click',e=>{const b=e.target.closest('[data-off],[data-adj]');if(!b)return;if(b.dataset.off!=null)S.ntf.off=+b.dataset.off;else S.ntf.adj=Math.max(-15,Math.min(15,S.ntf.adj+ +b.dataset.adj));save();renderNtf();renderAdkCard()});
 $('ntfSt').addEventListener('click',e=>{if(e.target.id==='ntfReset'){S.ntf.until='';save();renderNtf();renderNtfCard();toast('صفّرتها. اضغط «فعّل التنبيهات»')}});
 window.addEventListener('hashchange',hashRoute);
+$('auPlay').onclick=()=>{if(auOn)auStop(false);else auStart(false)};
+$('adkTabs').addEventListener('click',()=>auStop(false),true);
+$('pushB').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='pEn')pushEnable();else if(b.id==='pCp')pushCopy();else if(b.id==='pTs')pushTest();
+ else if(b.dataset.poff!=null){S.ntf.off=+b.dataset.poff;save();renderPush();renderNtf()}
+ else if(b.dataset.padj!=null){S.ntf.adj=Math.max(-15,Math.min(15,S.ntf.adj+ +b.dataset.padj));save();renderPush();renderNtf();renderAdkCard()}});
+$('pushB').addEventListener('change',e=>{const k=e.target.dataset.pk;if(!k)return;if(k==='eadk')S.ntf.on.eadk=e.target.checked?1:0;else if(k==='auto')S.ntf.auto=e.target.checked?1:0;else if(k==='disc')S.ntf.disc=e.target.checked;save();renderPush();renderNtf()});
+if('serviceWorker'in navigator){navigator.serviceWorker.addEventListener('message',e=>{const g=e.data&&e.data.go;if(typeof g==='string'&&/^#(adhkar(-[me])?|ntf|push)$/.test(g)){if(location.hash===g)hashRoute();else location.hash=g}});pushRefresh();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pushRefresh()})}
+
 setInterval(()=>{try{renderAdkCard()}catch(e){}},60000);
 
 $('ring').addEventListener('click',e=>{const p=e.target.closest('path[data-d]');if(p)scrub(+p.dataset.d)});
@@ -1765,7 +1855,7 @@ function maybeOnb(){if(S.starts.length)return;try{if(localStorage.getItem('tq-on
  let gone=false;const done=()=>{if(gone)return;gone=true;sp.classList.add('out');ringAn=false;
   if(S.starts.length&&C){try{renderToday()}catch(e){}}const mn=document.querySelector('main');mn.classList.add('enter');setTimeout(()=>mn.classList.remove('enter'),700);reveal(document.querySelector('section.on'));setTimeout(()=>renderGdRec(),900);
   setTimeout(()=>{sp.remove();maybeOnb();hashRoute()},600)};
- const tm=setTimeout(done,rm||/^#(adhkar|ntf)/.test(location.hash)?200:1600);sp.onclick=()=>{clearTimeout(tm);done()}})();
+ const tm=setTimeout(done,rm||/^#(adhkar|ntf|push)/.test(location.hash)?200:1600);sp.onclick=()=>{clearTimeout(tm);done()}})();
 if('serviceWorker'in navigator&&location.protocol==='https:'){const sw=navigator.serviceWorker;let had=!!sw.controller,rl=false;sw.addEventListener('controllerchange',()=>{if(!had){had=true;return}if(rl)return;rl=true;try{saveRaw()}catch(e){}setTimeout(()=>location.reload(),1500)});sw.register('sw.js',{updateViaCache:'none'}).then(reg=>{const up=()=>reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')up()});setTimeout(up,3000)}).catch(()=>{})}
 }
 </script>
