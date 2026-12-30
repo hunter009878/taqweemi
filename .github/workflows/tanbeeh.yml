@@ -1,0 +1,85 @@
+name: tanbeeh
+# أذكار الصباح مع أذان الفجر في البحرين (وأذكار المساء مع العصر لمن فعّلها).
+# كل موعد هنا بتوقيت UTC، ويبدأ قبل الأذان بربع ساعة تقريباً، والسكربت ينتظر لين الدقيقة بالضبط.
+on:
+  schedule:
+    - cron: '43 1 1-31 1 *'   # fajr
+    - cron: '36 1 1-15 2 *'   # fajr
+    - cron: '25 1 16-29 2 *'   # fajr
+    - cron: '10 1 1-15 3 *'   # fajr
+    - cron: '52 0 16-31 3 *'   # fajr
+    - cron: '34 0 1-15 4 *'   # fajr
+    - cron: '18 0 16-30 4 *'   # fajr
+    - cron: '5 0 1-15 5 *'   # fajr
+    - cron: '56 23 15-30 5 *'   # fajr
+    - cron: '54 23 31 5 *'   # fajr
+    - cron: '54 23 1-29 6 *'   # fajr
+    - cron: '58 23 30 6 *'   # fajr
+    - cron: '58 23 1-14 7 *'   # fajr
+    - cron: '6 0 16-31 7 *'   # fajr
+    - cron: '17 0 1-15 8 *'   # fajr
+    - cron: '28 0 16-31 8 *'   # fajr
+    - cron: '38 0 1-15 9 *'   # fajr
+    - cron: '46 0 16-30 9 *'   # fajr
+    - cron: '53 0 1-15 10 *'   # fajr
+    - cron: '1 1 16-31 10 *'   # fajr
+    - cron: '8 1 1-15 11 *'   # fajr
+    - cron: '17 1 16-30 11 *'   # fajr
+    - cron: '26 1 1-15 12 *'   # fajr
+    - cron: '35 1 16-31 12 *'   # fajr
+    - cron: '23 11 1-15 1 *'   # asr
+    - cron: '34 11 16-31 1 *'   # asr
+    - cron: '44 11 1-15 2 *'   # asr
+    - cron: '52 11 16-29 2 *'   # asr
+    - cron: '56 11 1-15 3 *'   # asr
+    - cron: '57 11 16-31 3 *'   # asr
+    - cron: '54 11 1-15 4 *'   # asr
+    - cron: '51 11 16-30 4 *'   # asr
+    - cron: '49 11 1-15 5 *'   # asr
+    - cron: '48 11 16-31 5 *'   # asr
+    - cron: '48 11 1-15 6 *'   # asr
+    - cron: '50 11 16-30 6 *'   # asr
+    - cron: '53 11 1-15 7 *'   # asr
+    - cron: '57 11 16-31 7 *'   # asr
+    - cron: '59 11 1-15 8 *'   # asr
+    - cron: '54 11 16-31 8 *'   # asr
+    - cron: '47 11 1-15 9 *'   # asr
+    - cron: '38 11 16-30 9 *'   # asr
+    - cron: '28 11 1-15 10 *'   # asr
+    - cron: '18 11 16-31 10 *'   # asr
+    - cron: '13 11 1-15 11 *'   # asr
+    - cron: '11 11 16-30 11 *'   # asr
+    - cron: '11 11 1-15 12 *'   # asr
+    - cron: '15 11 16-31 12 *'   # asr
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [push/test.txt]
+permissions:
+  contents: write
+concurrency:
+  group: tanbeeh-${{ github.event_name }}
+  cancel-in-progress: false
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    defaults:
+      run:
+        working-directory: push
+    steps:
+      - uses: actions/checkout@v5
+      - run: npm ci --no-audit --no-fund
+      - run: node send.mjs
+        env:
+          EVENT: ${{ github.event_name }}
+          TQ_SECRET: ${{ secrets.TQ_SECRET }}
+      - name: save log
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add log.txt
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -q -m 'سجل الإشعارات'
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done

@@ -1,0 +1,14 @@
+{
+  "name": "taqweemi-push",
+  "version": "1.0.0",
+  "description": "تقويمي: إشعارات أذكار الصباح",
+  "scripts": {},
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "web-push": "^3.6.7"
+  },
+  "private": true,
+  "type": "module"
+}
