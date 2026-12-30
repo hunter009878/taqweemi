@@ -390,6 +390,41 @@ main.enter{animation:appIn .6s var(--ease) both}
 .fc-f small,.fc-b small{opacity:.8;font-size:12px}
 .fc-f b{font-size:20px;margin:6px 0}
 .tchart{width:100%;height:auto;margin-top:6px}
+
+/* ---------- v8 adhkar + notifications ---------- */
+#adk{position:fixed;inset:0;z-index:45;background:var(--bg);display:flex;flex-direction:column}
+#adk[hidden]{display:none}
+.adk-top{display:flex;align-items:center;gap:8px;padding:max(10px,env(safe-area-inset-top,0px)) 12px 8px;background:var(--card);border-bottom:1px solid var(--line)}
+.adk-top b{flex:1;text-align:center;font-size:18px}
+.adk-tabs{display:flex;gap:8px;padding:8px 12px 10px;background:var(--card)}
+.adk-tabs button{flex:1}
+.adk-pb{height:5px;background:var(--line)}.adk-pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffb300,#ff4f8b);transition:width .4s var(--ease)}
+.adk-body{flex:1;overflow:auto;padding:10px 14px max(40px,env(safe-area-inset-bottom,0px));-webkit-overflow-scrolling:touch}
+.adk-pt{display:flex;justify-content:center;gap:12px;margin:6px 0}
+.adk-pt span{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--mut);background:var(--card);border-radius:16px;padding:8px 16px;box-shadow:var(--shadow)}
+.adk-pt b{font-size:17px;color:var(--ink)}
+.dk{position:relative;background:var(--card);border-radius:22px;padding:14px 16px 12px;margin:12px 0;box-shadow:var(--shadow);cursor:pointer;user-select:none;-webkit-user-select:none;transition:opacity .3s,transform .15s}
+.dk:active{transform:scale(.985)}
+.dk-h{font-size:12px;font-weight:700;color:var(--acc);margin-bottom:4px}
+.dk .tx{font-family:"Geeza Pro","Noto Naskh Arabic","Amiri",serif;font-size:21px;line-height:2.05}
+.dk.q .tx{color:var(--ink)}
+.dk .bs{display:block;text-align:center;font-size:15px;color:var(--mut)}
+.dk .fd{font-size:13px;color:var(--mut);margin-top:6px;line-height:1.7}
+.dk .ft{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}
+.dk .src{font-size:12px;color:var(--mut);flex:1}
+.dk .cnt{position:relative;flex:0 0 auto;width:58px;height:58px;border-radius:50%;background:conic-gradient(var(--acc) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center;transition:background .3s}
+.dk .cnt i{font-style:normal;width:46px;height:46px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-weight:800;font-size:17px}
+.dk .fin{font-size:12px;min-height:34px;padding:4px 10px}
+.dk.done{opacity:.5}.dk.done .cnt{background:#2e9d5a}.dk.done .cnt i{background:#2e9d5a;color:#fff}
+.dk.tap .cnt{animation:pop .25s}
+.adk-end{text-align:center;padding:22px 10px;background:var(--card);border-radius:22px;margin:14px 0;box-shadow:var(--shadow);animation:up .4s var(--ease)}
+.adkc{background:linear-gradient(135deg,rgba(255,179,0,.16),rgba(255,79,139,.12)),var(--card)}
+.adkc-in{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.adkc-in b{font-size:17px}
+.adk-st{font-size:13px;margin-top:4px;color:var(--acc);font-weight:700}
+.ntr{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.ntr input{width:22px;height:22px;min-height:auto;flex:0 0 auto;margin-top:2px}
+.lnk{background:none;border:0;box-shadow:none;color:var(--acc);text-decoration:underline;font-size:13px;min-height:auto;padding:4px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -420,6 +455,8 @@ main.enter{animation:appIn .6s var(--ease) both}
 <div class="banner" id="bkBanner" hidden><span id="bkBannerTxt"></span><button id="bkBannerBtn">خذ نسخة</button></div>
 <div id="occSoon"></div>
 <div id="alerts"></div>
+<div class="card adkc" id="adkCard"></div>
+<div class="card" id="ntfCard" hidden></div>
 <div class="hero" id="hero">
 <svg id="ring" viewBox="0 0 300 300" role="img" aria-label="حلقة الدورة الحالية"></svg>
 <div class="rr-w"><input type="range" id="ringR" min="1" max="30" value="1" aria-label="اسحب تشوف أي يوم في الدورة"><div class="rr-h" id="rrH">اسحب أو اضغط على الحلقة تشوف أي يوم 👆</div><div id="scrubI" class="scrubI" hidden></div></div>
@@ -522,6 +559,7 @@ main.enter{animation:appIn .6s var(--ease) both}
 
 <section id="s-more">
 <div class="phero" data-k="more"><div class="phi">⚙️</div><div><h2>المزيد</h2><div class="phs" id="phs-more"></div></div></div>
+<div class="card" data-seg="set" id="ntfSet"><h3>🔔 التنبيهات</h3><div class="mut">الآيفون ما يخلي التطبيق يرسل إشعارات بنفسه إلا عن طريق سيرفر، فتقويم الجوال يرسلها عنه: بدون نت، وبياناتها ما تطلع من جوالك.</div><div id="ntfOpts"></div><div id="ntfSt" style="margin-top:12px"></div><div class="row" style="margin-top:10px"><button class="pri" id="ntfGo">🔔 فعّل التنبيهات (٣ شهور)</button></div><div class="mut" style="margin-top:8px">بعد ما تضغط يفتح التقويم: اضغط «إضافة الكل». وإذا ما فتح من التطبيق، افتح التطبيق من سفاري وجرّب مرة ثانية.</div></div>
 <div class="card" data-seg="set"><h3>📖 دليل الملچة المشترك</h3><div class="mut">دليلكم كامل داخل التطبيق: ٣٠ فصل وملحق، مع البحث، ويكمل من وين وقفت، حتى بدون نت.</div><div style="margin-top:10px"><button class="pri" data-g="">افتح الدليل</button></div></div>
 <div class="card" data-seg="set"><h3>🎯 الهدف</h3><div class="chips" id="modeBox">
 <button data-m="avoid">تأجيل الحمل</button><button data-m="conceive">نبي حمل</button><button data-m="none">بدون</button></div>
@@ -553,10 +591,11 @@ main.enter{animation:appIn .6s var(--ease) both}
 <p><b>سؤال اليوم:</b> أزواج غرباء سألوا بعض أسئلة شخصية متدرجة، وحسّوا بقرب أكثر من اللي سألوا أسئلة سطحية. [دليل متوسط] <a href="https://doi.org/10.1177/0146167297234003" target="_blank" rel="noopener">Aron 1997</a></p>
 <p><b>مزاجها:</b> التطبيق ما يفترض شي عن مزاجها. يحسبه من اللي تسجله إنت بس، ويطلع النمط بعد دورتين على الأقل.</p>
 <p><b>الحكم الشرعي:</b> [«اصْنَعُوا كُلَّ شَيْءٍ إِلَّا النِّكَاحَ»] رواه مسلم ٣٠٢. ﴿فَإِذَا تَطَهَّرْنَ فَأْتُوهُنَّ مِنْ حَيْثُ أَمَرَكُمُ اللَّهُ﴾ البقرة ٢٢٢.</p>
-<p><b>اليوم المتوقع والاحتمال:</b> التطبيق يعطيك يوم محدد للدورة الجاية، وهو أرجح يوم. ويحسبه بطريقة إحصائية (Bayesian): يبدأ من الطول اللي دخلته، ويتعدل مع كل دورة تسجلها. الدورات الأحدث وزنها أكبر، والدورة الشاذة ما تخرب الحساب. وجنب اليوم المحدد يعطيك احتمال إنها تبدأ فيه بالضبط، والفترة اللي غالباً تبدأ فيها (٨ من ١٠ مرات). [خبرة عملية] طريقة حساب، مو نتيجة دراسة.</p><p><b>احتمال الحمل لكل يوم:</b> في دراسة على ٢٢١ امرأة، احتمال الحمل من علاقة في يوم واحد كان: قبل الإباضة بـ٥ أيام ١٠٪، بـ٤ أيام ١٦٪، بـ٣ أيام ١٤٪، بيومين ٢٧٪، بيوم ٣١٪، ويوم الإباضة ٣٣٪، وبعدها تقريباً صفر. والتطبيق يضرب هالأرقام في احتمال كل يوم إنه يوم الإباضة. [دليل قوي] <a href="https://pubmed.ncbi.nlm.nih.gov/7477165/" target="_blank" rel="noopener">Wilcox 1995</a></p><p><b>اختبار الإباضة والحرارة:</b> إذا طلع اختبار الإباضة إيجابي، الإباضة غالباً خلال ٢٤ إلى ٣٦ ساعة. وإذا ارتفعت حرارتها الصبح ٣ أيام ورا بعض، فغالباً الإباضة صارت. والارتفاع عادة أقل من ٠٫٣ درجة. التطبيق يقارن كل ٣ أيام بأعلى حرارة في الست أيام اللي قبلها. ومن هالتسجيل يتعلم طول المرحلة بعد الإباضة عندها هي، ويعدّل كل الحسابات عليها. [دليل متوسط] <a href="https://medlineplus.gov/ency/article/007062.htm" target="_blank" rel="noopener">MedlinePlus</a>، <a href="https://my.clevelandclinic.org/health/articles/21065-basal-body-temperature" target="_blank" rel="noopener">Cleveland Clinic</a></p><p><b>«نمط حقيقي ولا صدفة؟»:</b> أيام الدورة تنحسب كدائرة، وتتجمع تسجيلاتها ويطلع اختبار إحصائي (Rayleigh) يقول إذا تجمعها في أيام معينة حقيقي أو ممكن صدفة. والفرق بين قبل الدورة وبعد الطهر ينفحص باختبار تبديل (٢٠٠٠ مرة). [خبرة عملية] طرق إحصائية معروفة.</p><p><b>التوقع:</b> يحسب احتمال كل شي من سجلها في نفس أيام الدورات اللي فاتت. وإذا السجل قليل، يرجع للمعدل العام للمرحلة، وكل ما سجلت أكثر صار التوقع عليها هي أكثر.</p><p><b>بطاقات المراجعة:</b> العبارات من ملحق أ في الدليل، وترجع لك بمواعيد تتباعد كل ما حفظتها (خوارزمية SM-2). [دليل قوي] التكرار المتباعد يثبت الحفظ أكثر من التكرار ورا بعض، في مراجعة لـ٣١٧ تجربة (<a href="https://pubmed.ncbi.nlm.nih.gov/16719566/" target="_blank" rel="noopener">Cepeda وزملاؤه 2006</a>).</p><p><b>مقياس الرضا:</b> ٤ أسئلة من مقياس CSI-4، والمجموع من ٠ إلى ٢١. أقل من ١٣٫٥ يعني فيه عدم رضا واضح. [دليل قوي] Funk و Rogge 2007. الترجمة العربية مو مقننة، فخذه كمؤشر لكم.</p><p><b>اللحظات الحلوة والصعبة:</b> الأزواج المستقرين عندهم حوالي ٥ تفاعلات إيجابية مقابل كل تفاعل سلبي، وهالنسبة أصلاً مقاسة وقت نقاشات الخلاف. [دليل متوسط] أبحاث Gottman</p><p class="mut">الجدول تقدير من المتوسطات ومن سجلها. علاماتها وكلامها أصدق من أي حساب.</p>
+<p><b>اليوم المتوقع والاحتمال:</b> التطبيق يعطيك يوم محدد للدورة الجاية، وهو أرجح يوم. ويحسبه بطريقة إحصائية (Bayesian): يبدأ من الطول اللي دخلته، ويتعدل مع كل دورة تسجلها. الدورات الأحدث وزنها أكبر، والدورة الشاذة ما تخرب الحساب. وجنب اليوم المحدد يعطيك احتمال إنها تبدأ فيه بالضبط، والفترة اللي غالباً تبدأ فيها (٨ من ١٠ مرات). [خبرة عملية] طريقة حساب، مو نتيجة دراسة.</p><p><b>احتمال الحمل لكل يوم:</b> في دراسة على ٢٢١ امرأة، احتمال الحمل من علاقة في يوم واحد كان: قبل الإباضة بـ٥ أيام ١٠٪، بـ٤ أيام ١٦٪، بـ٣ أيام ١٤٪، بيومين ٢٧٪، بيوم ٣١٪، ويوم الإباضة ٣٣٪، وبعدها تقريباً صفر. والتطبيق يضرب هالأرقام في احتمال كل يوم إنه يوم الإباضة. [دليل قوي] <a href="https://pubmed.ncbi.nlm.nih.gov/7477165/" target="_blank" rel="noopener">Wilcox 1995</a></p><p><b>اختبار الإباضة والحرارة:</b> إذا طلع اختبار الإباضة إيجابي، الإباضة غالباً خلال ٢٤ إلى ٣٦ ساعة. وإذا ارتفعت حرارتها الصبح ٣ أيام ورا بعض، فغالباً الإباضة صارت. والارتفاع عادة أقل من ٠٫٣ درجة. التطبيق يقارن كل ٣ أيام بأعلى حرارة في الست أيام اللي قبلها. ومن هالتسجيل يتعلم طول المرحلة بعد الإباضة عندها هي، ويعدّل كل الحسابات عليها. [دليل متوسط] <a href="https://medlineplus.gov/ency/article/007062.htm" target="_blank" rel="noopener">MedlinePlus</a>، <a href="https://my.clevelandclinic.org/health/articles/21065-basal-body-temperature" target="_blank" rel="noopener">Cleveland Clinic</a></p><p><b>«نمط حقيقي ولا صدفة؟»:</b> أيام الدورة تنحسب كدائرة، وتتجمع تسجيلاتها ويطلع اختبار إحصائي (Rayleigh) يقول إذا تجمعها في أيام معينة حقيقي أو ممكن صدفة. والفرق بين قبل الدورة وبعد الطهر ينفحص باختبار تبديل (٢٠٠٠ مرة). [خبرة عملية] طرق إحصائية معروفة.</p><p><b>التوقع:</b> يحسب احتمال كل شي من سجلها في نفس أيام الدورات اللي فاتت. وإذا السجل قليل، يرجع للمعدل العام للمرحلة، وكل ما سجلت أكثر صار التوقع عليها هي أكثر.</p><p><b>بطاقات المراجعة:</b> العبارات من ملحق أ في الدليل، وترجع لك بمواعيد تتباعد كل ما حفظتها (خوارزمية SM-2). [دليل قوي] التكرار المتباعد يثبت الحفظ أكثر من التكرار ورا بعض، في مراجعة لـ٣١٧ تجربة (<a href="https://pubmed.ncbi.nlm.nih.gov/16719566/" target="_blank" rel="noopener">Cepeda وزملاؤه 2006</a>).</p><p><b>مقياس الرضا:</b> ٤ أسئلة من مقياس CSI-4، والمجموع من ٠ إلى ٢١. أقل من ١٣٫٥ يعني فيه عدم رضا واضح. [دليل قوي] Funk و Rogge 2007. الترجمة العربية مو مقننة، فخذه كمؤشر لكم.</p><p><b>اللحظات الحلوة والصعبة:</b> الأزواج المستقرين عندهم حوالي ٥ تفاعلات إيجابية مقابل كل تفاعل سلبي، وهالنسبة أصلاً مقاسة وقت نقاشات الخلاف. [دليل متوسط] أبحاث Gottman</p><p><b>مواقيت الصلاة:</b> تنحسب في جوالك بالحساب الفلكي لإحداثيات المنامة (زاوية الفجر ١٨٫٥ درجة). وطابقت جدول وزارة العدل والشؤون الإسلامية والأوقاف، كما ينشره موقع prayer-times.com، في ٤ تواريخ بفرق أقل من دقيقة. وإذا مسجدكم يختلف، عدّلها من «التنبيهات».</p><p><b>الأذكار:</b> كلها من أحاديث صحيحة أو حسنة، وتحت كل ذكر مصدره ورقمه. وما حطيت الأذكار المشهورة اللي في أسانيدها ضعف عند المحدثين. [شرعي]</p><p class="mut">الجدول تقدير من المتوسطات ومن سجلها. علاماتها وكلامها أصدق من أي حساب.</p>
 </div>
 </section>
 </main>
+<div id="adk" hidden><div class="adk-top"><button id="adkX" aria-label="سكّر">✕</button><b id="adkT">أذكار الصباح</b><button id="adkR" aria-label="من البداية">↺</button></div><div class="adk-tabs" id="adkTabs"><button data-w="m">🌅 الصباح</button><button data-w="e">🌇 المساء</button></div><div class="adk-pb"><i id="adkPb"></i></div><div class="adk-body" id="adkB"></div></div>
 <div id="gd" hidden><div class="gd-top"><button id="gdBack" aria-label="رجوع">→</button><b id="gdTitle">الدليل</b><button id="gdSec" class="gch" aria-label="أقسام الفصل">☰</button><button id="gdAa" class="gch" aria-label="الخط والقراءة">Aa</button><button id="gdBm" class="gch" aria-label="أضف علامة">🔖</button><button id="gdX" aria-label="سكّر">✕</button></div><div class="gd-pb" id="gdPbw"><i id="gdPb"></i></div><div id="gdBody"></div><button id="gdTop" class="gfab" aria-label="فوق" hidden>↑</button><div id="gdSheet" class="gsheet" hidden><div class="gs-in" id="gdSheetIn"></div></div></div>
 
 <nav id="nav">
@@ -573,7 +612,7 @@ main.enter{animation:appIn .6s var(--ease) both}
 <script>
 {
 const K='tq2',KOLD='tq1';
-const DEF={v:3,starts:[],ends:{},L:30,P:7,auto:true,logs:{},notes:{},pin:'',likes:[],mode:'avoid',lastBackup:0,ts:0,hideInst:false,prof:{},occ:[],mood:{},ans:{},hd:{},gpos:null,gfs:17,gread:{},gbm:[],gth:'a',lh:{},bbt:{},srs:{},srsN:null,ii:[],csi:{},pn:{},calL:'ph'};
+const DEF={v:3,starts:[],ends:{},L:30,P:7,auto:true,logs:{},notes:{},pin:'',likes:[],mode:'avoid',lastBackup:0,ts:0,hideInst:false,prof:{},occ:[],mood:{},ans:{},hd:{},gpos:null,gfs:17,gread:{},gbm:[],gth:'a',lh:{},bbt:{},srs:{},srsN:null,ii:[],csi:{},pn:{},calL:'ph',ntf:{on:{adk:1,eadk:0,cyc:1,occ:1,ram:1,csi:1,srs:0},off:0,adj:0,until:'',disc:true},adk:{},adkc:null};
 const clone=o=>JSON.parse(JSON.stringify(o));
 const isD=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s);
 const clampN=(v,a,b,d)=>{v=Math.round(+v);return isFinite(v)&&v?Math.min(b,Math.max(a,v)):d};
@@ -601,6 +640,9 @@ function norm(o){
  for(const k in S.srs){const c=S.srs[k];if(!c||typeof c!=='object'||!isD(c.due))delete S.srs[k]}
  S.ii=Array.isArray(S.ii)?S.ii.filter(x=>x&&x.a&&x.b).slice(0,30).map(x=>({id:String(x.id||Math.random()),a:String(x.a).slice(0,120),b:String(x.b).slice(0,160),w:['all','hard','pm','good','lu'].includes(x.w)?x.w:'all'})):[];
  S.calL=['ph','st','fe','md'].includes(S.calL)?S.calL:'ph';
+ {const d={adk:1,eadk:0,cyc:1,occ:1,ram:1,csi:1,srs:0},n=S.ntf&&typeof S.ntf==='object'?S.ntf:{};S.ntf={on:{...d},off:[0,15,30].includes(n.off)?n.off:0,adj:Math.max(-15,Math.min(15,Math.round(+n.adj)||0)),until:isD(n.until)?n.until:'',disc:n.disc!==false};if(n.on&&typeof n.on==='object')for(const k in d)if(k in n.on)S.ntf.on[k]=n.on[k]?1:0}
+ if(!S.adk||typeof S.adk!=='object'||Array.isArray(S.adk))S.adk={};for(const k in S.adk)if(!isD(k))delete S.adk[k];
+ if(!S.adkc||typeof S.adkc!=='object'||!isD(S.adkc.d))S.adkc=null;
  S.gpos=S.gpos&&Number.isInteger(S.gpos.c)?{c:S.gpos.c,y:Math.max(0,+S.gpos.y||0)}:null;
  for(const k in S.prof)if(typeof S.prof[k]!=='string'||!S.prof[k].trim())delete S.prof[k];else S.prof[k]=S.prof[k].slice(0,120);
  for(const k in S.mood){const v=+S.mood[k];if(!isD(k)||!(v>=1&&v<=5))delete S.mood[k];else S.mood[k]=Math.round(v)}
@@ -1170,6 +1212,113 @@ function probHTML(dt,I){if(I.ph==='late')return'';const ps=pStart(dt),fe=ferP(dt
  if(f)rows.push(`${moodEm(f.mood)} مزاجها المتوقع: ${ar(f.mood.toFixed(1))} من ٥${f.n>=10?'، و'+FT.map(([id,em,n])=>`${n} ${pct(f.t[id])}`).join('، '):''}`);
  return rows.length?`<div class="prob"><h3>🔮 بالأرقام</h3>${rows.map(r=>`<div style="margin:4px 0">${r}</div>`).join('')}</div>`:''}
 
+/* ---------- v8: Bahrain prayer times (offline) ---------- */
+const PLAT=26.2285,PLON=50.586;
+function pTimes(dt){let Y=dt.getFullYear(),M=dt.getMonth()+1;const d=dt.getDate();if(M<=2){Y--;M+=12}
+ const A=Math.floor(Y/100),B=2-A+Math.floor(A/4),J=Math.floor(365.25*(Y+4716))+Math.floor(30.6001*(M+1))+d+B-1524.5-PLON/360,R=Math.PI/180;
+ const sun=t=>{const D=J+t/24-2451545,g=(357.529+.98560028*D)%360,q=(280.459+.98564736*D)%360,L=(q+1.915*Math.sin(g*R)+.02*Math.sin(2*g*R))%360,e=23.439-.00000036*D;
+  let RA=Math.atan2(Math.cos(e*R)*Math.sin(L*R),Math.cos(L*R))/R/15;RA=(RA+24)%24;const dec=Math.asin(Math.sin(e*R)*Math.sin(L*R))/R;let eq=q/15-RA;eq=((eq+12)%24+24)%24-12;return[dec,eq]};
+ const noon=t=>((12-sun(t)[1])%24+24)%24;
+ const at=(a,t,ccw)=>{const dec=sun(t)[0],n=noon(t),x=(-Math.sin(a*R)-Math.sin(dec*R)*Math.sin(PLAT*R))/(Math.cos(dec*R)*Math.cos(PLAT*R)),h=Math.acos(Math.max(-1,Math.min(1,x)))/R/15;return n+(ccw?-h:h)};
+ const asr=t=>{const dec=sun(t)[0];return at(-Math.atan(1/(1+Math.tan(Math.abs(PLAT-dec)*R)))/R,t,false)};
+ let T={f:5,s:6,z:12,a:13,m:18};for(let i=0;i<2;i++)T={f:at(18.5,T.f,true),s:at(.833,T.s,true),z:noon(T.z),a:asr(T.a),m:at(.833,T.m,false)};
+ const mn=h=>(h+3-PLON/15)*60;
+ return{f:Math.round(mn(T.f)+1.3),s:Math.floor(mn(T.s)),z:Math.round(mn(T.z)+2.2),a:Math.round(mn(T.a)),m:Math.round(mn(T.m)+1)}}
+const pT=d=>{const p=pTimes(d),a=(S.ntf&&S.ntf.adj)||0;return{f:p.f+a,s:p.s+a,z:p.z+a,a:p.a+a,m:p.m+a}};
+const fmtT=m=>{m=((m%1440)+1440)%1440;const h=Math.floor(m/60),mi=m%60;return ar((h%12||12)+':'+String(mi).padStart(2,'0'))+' '+(h<12?'ص':'م')};
+const nowMin=()=>{const n=new Date();return n.getHours()*60+n.getMinutes()};
+/* ---------- adhkar (verified sources only) ---------- */
+const BSM='بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ';
+const ADK=[
+ {h:'سورة الإخلاص',q:1,n:3,t:'قُلْ هُوَ اللَّهُ أَحَدٌ ﴿١﴾ اللَّهُ الصَّمَدُ ﴿٢﴾ لَمْ يَلِدْ وَلَمْ يُولَدْ ﴿٣﴾ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ ﴿٤﴾',f:'الإخلاص والمعوذتين ٣ مرات الصبح والمساء: «تَكْفِيكَ مِنْ كُلِّ شَيْءٍ»',s:'أبو داود ٥٠٨٢، والترمذي ٣٥٧٥، وحسّنه الألباني'},
+ {h:'سورة الفلق',q:1,n:3,t:'قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ﴿١﴾ مِنْ شَرِّ مَا خَلَقَ ﴿٢﴾ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ﴿٣﴾ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ﴿٤﴾ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ ﴿٥﴾',s:'نفس الحديث'},
+ {h:'سورة الناس',q:1,n:3,t:'قُلْ أَعُوذُ بِرَبِّ النَّاسِ ﴿١﴾ مَلِكِ النَّاسِ ﴿٢﴾ إِلَٰهِ النَّاسِ ﴿٣﴾ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ﴿٤﴾ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ﴿٥﴾ مِنَ الْجِنَّةِ وَالنَّاسِ ﴿٦﴾',s:'نفس الحديث'},
+ {n:1,t:{m:'أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ',
+  e:'أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ'},s:'مسلم ٢٧٢٣'},
+ {n:1,t:{m:'اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ',e:'اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ'},s:{m:'أبو داود ٥٠٦٨، وصحّحه الألباني',e:'الترمذي ٣٣٩١، وصحّحه الألباني'}},
+ {h:'سيد الاستغفار',n:1,t:'اللَّهُمَّ أَنْتَ رَبِّي، لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ لَكَ بِذَنْبِي، فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ',
+  f:{m:'«مَنْ قَالَهَا مِنَ النَّهَارِ مُوقِنًا بِهَا، فَمَاتَ مِنْ يَوْمِهِ قَبْلَ أَنْ يُمْسِيَ، فَهُوَ مِنْ أَهْلِ الْجَنَّةِ»',e:'«وَمَنْ قَالَهَا مِنَ اللَّيْلِ وَهُوَ مُوقِنٌ بِهَا، فَمَاتَ قَبْلَ أَنْ يُصْبِحَ، فَهُوَ مِنْ أَهْلِ الْجَنَّةِ»'},s:'البخاري ٦٣٠٦'},
+ {n:1,t:'اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي، وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ، وَمِنْ خَلْفِي، وَعَنْ يَمِينِي، وَعَنْ شِمَالِي، وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي',f:'كان النبي ﷺ ما يترك هالدعوات الصبح والمساء',s:'أبو داود ٥٠٧٤، وصحّحه الألباني'},
+ {n:1,t:'اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ، فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ',f:'علّمها النبي ﷺ لأبي بكر رضي الله عنه، وقال: «قُلْهُ إِذَا أَصْبَحْتَ وَإِذَا أَمْسَيْتَ وَإِذَا أَخَذْتَ مَضْجَعَكَ»',s:'الترمذي ٣٣٩٢، وأبو داود ٥٠٦٧، وصحّحه الألباني'},
+ {n:3,t:'بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ، وَهُوَ السَّمِيعُ الْعَلِيمُ',f:{m:'«وَمَنْ قَالَهَا حِينَ يُصْبِحُ ثَلَاثَ مَرَّاتٍ لَمْ تُصِبْهُ فَجْأَةُ بَلَاءٍ حَتَّى يُمْسِيَ»',e:'«مَنْ قَالَ… ثَلَاثَ مَرَّاتٍ لَمْ تُصِبْهُ فَجْأَةُ بَلَاءٍ حَتَّى يُصْبِحَ»'},s:'أبو داود ٥٠٨٨، والترمذي ٣٣٨٨، وصحّحه الألباني'},
+ {only:'e',n:3,t:'أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ',f:'«مَنْ قَالَ حِينَ يُمْسِي ثَلَاثَ مَرَّاتٍ… لَمْ يَضُرَّهُ حُمَةٌ تِلْكَ اللَّيْلَةَ»',s:'مسلم ٢٧٠٩، و«ثلاث مرات» في الترمذي ٣٦٠٤ (وقال: حسن)'},
+ {only:'m',n:3,t:'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ',f:'قالها النبي ﷺ بعد صلاة الصبح: «لَوْ وُزِنَتْ بِمَا قُلْتِ مُنْذُ الْيَوْمِ لَوَزَنَتْهُنَّ»',s:'مسلم ٢٧٢٦'},
+ {n:100,t:'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ',f:'«لَمْ يَأْتِ أَحَدٌ يَوْمَ الْقِيَامَةِ بِأَفْضَلَ مِمَّا جَاءَ بِهِ، إِلَّا أَحَدٌ قَالَ مِثْلَ مَا قَالَ أَوْ زَادَ عَلَيْهِ»',s:'مسلم ٢٦٩٢'},
+ {only:'m',h:'مئة مرة في اليوم',n:100,t:'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ',f:'«…وَكَانَتْ لَهُ حِرْزًا مِنَ الشَّيْطَانِ يَوْمَهُ ذَلِكَ حَتَّى يُمْسِيَ»',s:'البخاري ٣٢٩٣، ومسلم ٢٦٩١'},
+ {only:'m',h:'مئة مرة في اليوم',n:100,t:'أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ',f:'«يَا أَيُّهَا النَّاسُ تُوبُوا إِلَى اللَّهِ، فَإِنِّي أَتُوبُ فِي الْيَوْمِ إِلَيْهِ مِائَةَ مَرَّةٍ»',s:'مسلم ٢٧٠٢'}];
+const pick=(v,w)=>v&&typeof v==='object'?v[w]:v;
+let adkW='m';
+const adkItems=w=>ADK.filter(x=>!x.only||x.only===w);
+function adkCounts(w){const k=ks(today());if(!S.adkc||S.adkc.d!==k)S.adkc={d:k,m:null,e:null};const it=adkItems(w);if(!Array.isArray(S.adkc[w])||S.adkc[w].length!==it.length)S.adkc[w]=it.map(x=>x.n);return S.adkc[w]}
+function adkStreak(){let d=today(),k=0;if(!(S.adk[ks(d)]||{}).m)d=add(d,-1);while((S.adk[ks(d)]||{}).m){k++;d=add(d,-1)}return k}
+function openAdk(w){adkW=w==='e'?'e':'m';renderAdk();$('adk').hidden=false;$('adkB').scrollTop=0;document.documentElement.style.overflow='hidden'}
+function closeAdk(){$('adk').hidden=true;document.documentElement.style.overflow='';renderAdkCard()}
+function adkProg(){const it=adkItems(adkW),c=adkCounts(adkW),tot=it.reduce((a,x)=>a+x.n,0),left=c.reduce((a,b)=>a+b,0);$('adkPb').style.width=Math.round((tot-left)/tot*100)+'%';return left}
+function renderAdk(){const w=adkW,it=adkItems(w),c=adkCounts(w),P=pT(today());
+ $('adkT').textContent=w==='m'?'أذكار الصباح':'أذكار المساء';document.querySelectorAll('#adkTabs button').forEach(b=>b.classList.toggle('on',b.dataset.w===w));
+ let h=`<div class="adk-pt">${w==='m'?`<span>الفجر<b>${fmtT(P.f)}</b></span><span>الشروق<b>${fmtT(P.s)}</b></span>`:`<span>العصر<b>${fmtT(P.a)}</b></span><span>المغرب<b>${fmtT(P.m)}</b></span>`}</div><div class="mut" style="text-align:center;margin:6px 0 2px">اضغط على الذكر كل ما قلته، والعداد ينقص 👆</div>`;
+ h+=it.map((x,i)=>{const r=c[i],dn=r===0,p=Math.round((x.n-r)/x.n*100),fd=pick(x.f,w);
+  return`<div class="dk${dn?' done':''}${x.q?' q':''}" data-i="${i}" role="button" tabindex="0">${x.h?`<div class="dk-h">${x.h}</div>`:''}<div class="tx">${x.q?`<span class="bs">${BSM}</span>`:''}${pick(x.t,w)}</div>${fd?`<div class="fd">${fd}</div>`:''}<div class="ft"><span class="src">📚 ${pick(x.s,w)}</span>${x.n>=10&&!dn?`<button class="fin" data-fin="${i}">خلصت</button>`:''}<span class="cnt" style="--p:${p}" aria-label="باقي ${r}"><i>${dn?'✓':ar(r)}</i></span></div></div>`}).join('');
+ h+=`<div class="adk-end" id="adkEnd" hidden></div><div class="mut" style="margin:16px 4px 0;font-size:12px">الأذكار من أحاديث صحيحة أو حسنة، وتحت كل ذكر مصدره ورقمه.</div>`;
+ $('adkB').innerHTML=h;if(adkProg()===0)adkFin(false)}
+function adkFin(scroll){const w=adkW,k=ks(today()),st=adkStreak(),e=$('adkEnd');
+ e.innerHTML=`<div style="font-size:46px">🤍</div><h2 style="margin:6px 0">تقبّل الله</h2><div class="mut">${w==='m'?'خلصت أذكار الصباح':'خلصت أذكار المساء'}${w==='m'&&st>=2?`، و🔥 ${plural(st)} ورا بعض`:''}</div><div class="row" style="justify-content:center;margin-top:12px"><button class="pri" id="adkDone">تمام</button></div>`;
+ e.hidden=false;$('adkDone').onclick=closeAdk;if(scroll)e.scrollIntoView({behavior:'smooth',block:'center'})}
+function adkTap(i,all){const w=adkW,c=adkCounts(w),it=adkItems(w);if(!c[i])return;c[i]=all?0:c[i]-1;
+ const card=document.querySelector(`#adkB .dk[data-i="${i}"]`),r=c[i],p=Math.round((it[i].n-r)/it[i].n*100);
+ if(card){const cn=card.querySelector('.cnt');cn.style.setProperty('--p',p);cn.querySelector('i').textContent=r?ar(r):'✓';card.classList.remove('tap');void card.offsetWidth;card.classList.add('tap');
+  if(!r){card.classList.add('done');const fb=card.querySelector('.fin');if(fb)fb.remove();const nx=[...document.querySelectorAll('#adkB .dk:not(.done)')][0];if(nx)setTimeout(()=>nx.scrollIntoView({behavior:'smooth',block:'center'}),250)}}
+ try{navigator.vibrate&&navigator.vibrate(r?8:30)}catch(e){}
+ const left=adkProg();if(left===0){const k=ks(today());S.adk[k]={...(S.adk[k]||{}),[w]:1};save();adkFin(true)}else saveRaw()}
+function renderAdkCard(){const el=$('adkCard');if(!el)return;const t=today(),P=pT(t),n=nowMin(),d=S.adk[ks(t)]||{};let w,h;
+ const prog=w=>{const c=S.adkc&&S.adkc.d===ks(t)&&S.adkc[w];if(!c)return'';const it=adkItems(w),tot=it.reduce((a,x)=>a+x.n,0),left=c.reduce((a,b)=>a+b,0);return left&&left<tot?`<div class="adk-st">كملت ${ar(Math.round((tot-left)/tot*100))}٪</div>`:''};
+ if(n<P.f){w='m';h=`<b>🌙 الفجر الساعة ${fmtT(P.f)}</b><div class="mut">وبعده أذكار الصباح</div>`}
+ else if(n<P.z){w='m';h=d.m?'<b>🌅 أذكار الصباح ✓</b><div class="mut">قريتها اليوم، الله يتقبل منك</div>':`<b>🌅 وقت أذكار الصباح</b><div class="mut">الفجر ${fmtT(P.f)}، والشروق ${fmtT(P.s)}</div>${prog('m')}`}
+ else if(n<P.a){w='e';h=`<b>🌇 أذكار المساء بعد العصر</b><div class="mut">العصر الساعة ${fmtT(P.a)}</div>`}
+ else{w='e';h=d.e?'<b>🌇 أذكار المساء ✓</b><div class="mut">قريتها اليوم، الله يتقبل منك</div>':`<b>🌇 وقت أذكار المساء</b><div class="mut">العصر ${fmtT(P.a)}، والمغرب ${fmtT(P.m)}</div>${prog('e')}`}
+ const st=adkStreak();el.innerHTML=`<div class="adkc-in"><div>${h}${st>=2?`<div class="adk-st">🔥 ${plural(st)} ورا بعض على أذكار الصباح</div>`:''}</div><button class="${(w==='m'?d.m:d.e)?'':'pri'}" data-adk="${w}">${(w==='m'?d.m:d.e)?'افتح':'ابدأ'}</button></div>`}
+/* ---------- notifications through the iPhone calendar ---------- */
+const NTO=[['adk','🌅 أذكار الصباح مع أذان الفجر'],['eadk','🌇 أذكار المساء مع أذان العصر'],['cyc','🔴 الدورة: قبلها بليلة، وقبل أيامها الحساسة بيومين، وأول أيام ذروتها'],['occ','🎂 مناسباتها: قبلها بأسبوع، ويومها'],['ram','🌙 رمضان: قبله بثلاث أيام'],['csi','💞 مقياس الرضا أول كل شهر'],['srs','🧠 بطاقات المراجعة كل يوم الساعة ٩ الليل']];
+const icsEsc=x=>String(x).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
+function icsFold(l){const en=new TextEncoder();if(en.encode(l).length<=74)return l;let out='',cur='',n=0;for(const ch of l){const b=en.encode(ch).length;if(n+b>73){out+=cur+'\r\n ';cur='';n=1}cur+=ch;n+=b}return out+cur}
+const zt=(d,min)=>new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),0,min-180)).toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+const APPU='https://hunter009878.github.io/taqweemi/';
+function ntfIcs(from,to){const o=S.ntf,on=o.on,U=APPU,stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',D=d=>ks(d).replace(/-/g,''),E=icsEsc,inW=d=>d>=from&&d<=to;
+ const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//taqweemi//ar','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
+ const timed=(id,d,min,dur,ttl,desc,url)=>L.push('BEGIN:VEVENT','UID:'+id+'-'+D(d)+'@taqweemi','DTSTAMP:'+stamp,'DTSTART:'+zt(d,min),'DTEND:'+zt(d,min+dur),'SUMMARY:'+E(ttl),'DESCRIPTION:'+E(desc),...(url?['URL:'+url]:[]),'TRANSP:TRANSPARENT','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+E(ttl),'TRIGGER:PT0S','END:VALARM','END:VEVENT');
+ const allday=(id,d,ttl,trig,desc,url)=>{L.push('BEGIN:VEVENT','UID:'+id+'-'+D(d)+'@taqweemi','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+D(d),'DTEND;VALUE=DATE:'+D(add(d,1)),'SUMMARY:'+E(ttl),...(desc?['DESCRIPTION:'+E(desc)]:[]),...(url?['URL:'+url]:[]),'TRANSP:TRANSPARENT');for(const tr of trig)L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+E(ttl),'TRIGGER:'+tr,'END:VALARM');L.push('END:VEVENT')};
+ for(let d=new Date(from);d<=to;d=add(d,1)){const P=pT(d);
+  if(on.adk)timed('adkm',d,P.f+o.off,20,'🌅 أذكار الصباح','الفجر '+fmtT(P.f)+'. اضغط الرابط تفتح الأذكار مع العداد:\n'+U+'#adhkar-m',U+'#adhkar-m');
+  if(on.eadk)timed('adke',d,P.a,20,'🌇 أذكار المساء','العصر '+fmtT(P.a)+'. اضغط الرابط تفتح الأذكار مع العداد:\n'+U+'#adhkar-e',U+'#adhkar-e');
+  if(on.srs)timed('srs',d,21*60,10,'🧠 بطاقات المراجعة','دقيقة وحدة: افتح تقويمي وراجع عبارات اليوم',U);
+  if(on.csi&&d.getDate()===1)allday('csi',d,'💞 مقياس الرضا الشهري',['PT20H'],'٤ أسئلة بس: نمطها ثم العلاقة',U)}
+ if(on.cyc&&S.starts.length&&C){const disc=o.disc,Ln=C.L,O=Ln-LUT(),nx=nextStart();
+  for(let k=0;k<6;k++){const st=add(nx,k*Ln),ev=[[st,'cs',disc?'🔴':'🔴 بداية الدورة المتوقعة','-PT3H'],[add(st,Ln-8),'cm',disc?'🟣':'🟣 بعد يومين تبدأ أيامها الحساسة: خفف عنها، وجهّز شي يريحها','PT20H'],[add(st,O-6),'cp',disc?'💗':'💗 أول أيام ذروتها: وقت حلو لطلعة أو مفاجأة','PT9H']];
+   if(S.mode!=='none'){const a=S.mode==='avoid'?avoidRange(Ln)[0]:O-5;ev.push([add(st,a-1),'cf',disc?'🌿':(S.mode==='avoid'?'🌿 أول أيام التجنّب':'🌿 أول أيام الخصوبة'),'PT8H'])}
+   for(const[d,id,t,tr]of ev)if(inW(d))allday(id,d,t,[tr])}}
+ if(on.occ)for(const x of S.occ){const d0=pd(x.d),ds=x.y?[0,1].map(i=>new Date(from.getFullYear()+i,d0.getMonth(),d0.getDate(),12)):[d0];for(const d of ds)if(inW(d))allday('occ'+x.id,d,OK[x.k][0]+' '+oName(x),['-P7D','PT9H'])}
+ if(on.ram)for(const r of ramadans())if(inW(r.a))allday('ram',r.a,'🌙 رمضان (متوقع)',['-P2DT4H']);
+ allday('ref',add(to,-4),'🔔 حدّث تنبيهات تقويمي',['PT20H'],'تنبيهاتك تخلص بعد ٥ أيام. افتح تقويمي واضغط «مدّد التنبيهات»:\n'+U+'#ntf',U+'#ntf');
+ L.push('END:VCALENDAR');return L.map(icsFold).join('\r\n')}
+async function ntfExport(){const o=S.ntf;if(!Object.values(o.on).some(Boolean)){toast('اختار تنبيه واحد على الأقل');return}
+ const t=today(),from=o.until&&pd(o.until)>=t?add(pd(o.until),1):t,to=add(from,89);
+ const ok=await giveFile(ntfIcs(from,to),'taqweemi-tanbeehat.ics','text/calendar',true);
+ if(ok!==false){o.until=ks(to);save();renderNtf();renderNtfCard();toast('بيفتح التقويم: اضغط «إضافة الكل» ✓')}}
+function renderNtf(){const el=$('ntfOpts');if(!el)return;const o=S.ntf,P=pT(today());
+ el.innerHTML=NTO.map(([k,n])=>`<label class="ntr"><input type="checkbox" data-nk="${k}" ${o.on[k]?'checked':''}><span>${n}</span></label>`).join('')+
+  `<div class="lbl">تنبيه أذكار الصباح</div><div class="chips" id="ntfOff">${[[0,'مع الأذان'],[15,'بعده بربع ساعة'],[30,'بعده بنص ساعة']].map(([v,n])=>`<button data-off="${v}" class="${o.off===v?'on':''}">${n}</button>`).join('')}</div>`+
+  `<div class="lbl">الفجر اليوم في البحرين: <b>${fmtT(P.f)}</b></div><div class="row"><button data-adj="-1" aria-label="دقيقة أقل">−</button><span style="min-width:8em;text-align:center">${o.adj?`${o.adj>0?'+':'−'}${ar(Math.abs(o.adj))} دقيقة`:'بدون تعديل'}</span><button data-adj="1" aria-label="دقيقة أكثر">+</button></div><div class="mut" style="margin-top:4px">إذا أذان مسجدكم يختلف دقيقة أو دقيقتين، عدّله من هني.</div>`+
+  `<label class="ntr"><input type="checkbox" id="ntfDisc" ${o.disc?'checked':''}><span>عناوين الدورة مخفية (رموز بس: 🔴 🟣 💗 🌿)</span></label>`;
+ $('ntfSt').innerHTML=o.until?`<span class="cf ok">✓ التنبيهات شغالة لين ${fdw(pd(o.until))}</span><br><button class="lnk" id="ntfReset">حذفتها من التقويم؟ اضغط هني وفعّلها من جديد</button>`:'<span class="cf no">التنبيهات مو مفعّلة للحين</span>';
+ $('ntfGo').textContent=o.until?'🔔 مدّد التنبيهات ٣ شهور ثانية':'🔔 فعّل التنبيهات (٣ شهور)'}
+function renderNtfCard(){const el=$('ntfCard');if(!el)return;const o=S.ntf,t=today();
+ if(!o.until){el.hidden=false;el.className='card';el.innerHTML='<h3>🔔 خل جوالك ينبهك</h3><div class="mut">أذكار الصباح مع أذان الفجر في البحرين، والدورة، ومناسباتها، ورمضان. كلها توصلك من تقويم الآيفون.</div><div class="row" style="margin-top:10px"><button class="pri" data-ntf="go">فعّل التنبيهات</button><button data-ntf="set">⚙️ اختار التنبيهات</button></div>';return}
+ const left=diff(t,pd(o.until));if(left<=7){el.hidden=false;el.className='card alert';el.innerHTML=`<b>🔔 ${left<0?'تنبيهاتك خلصت':left===0?'تنبيهاتك تخلص اليوم':'تنبيهاتك تخلص بعد '+plural(left)}</b><div class="row" style="margin-top:8px"><button class="pri" data-ntf="go">مدّد ٣ شهور</button></div>`;return}
+ el.hidden=true}
+function hashRoute(){const h=location.hash,clr=()=>history.replaceState(null,'',location.pathname+location.search);const m=h.match(/^#adhkar(?:-([me]))?$/);
+ if(m){clr();openAdk(m[1]||(nowMin()>=pT(today()).a?'e':'m'));return}
+ if(h==='#ntf'){clr();goTab('more');setSeg('more','set',false);setTimeout(()=>$('ntfSet').scrollIntoView({behavior:'smooth',block:'start'}),450)}}
+
 let C;
 function stats(){
  const st=S.starts,iv=[];
@@ -1449,7 +1598,7 @@ function all(){
  $('setup').hidden=!empty;$('todayMain').hidden=empty;
  $('hdHi').textContent=greet();const hj=hijTxt(today());$('hdDate').textContent=fdw(today())+(hj?'، '+hj:'');
  $('instB').hidden=SA||S.hideInst;
- renderSet();
+ renderSet();renderNtf();renderAdkCard();renderNtfCard();
  if(empty)return;
  C=stats();renderToday();renderCal();renderNext();renderPat();renderRam();if(plDone)renderPlan(true);renderOcc();renderMoodSum();renderProf();renderAns();renderReport();renderHdSum();renderFtSum();renderHeroes();renderBest();renderII();renderRel();renderTemp();renderLay();
 }
@@ -1509,6 +1658,18 @@ function goTab(k){if(!TABS.includes(k))return;if(k===curTab){scrollTo({top:0,beh
  document.querySelectorAll('section').forEach(sec=>{const on=sec.id==='s-'+k;sec.classList.toggle('on',on);sec.classList.remove('pg-l','pg-r');if(on){void sec.offsetWidth;sec.classList.add(dir);reveal(sec);requestAnimationFrame(()=>segInd(sec))}});
  scrollTo(0,0)}
 $('nav').onclick=e=>{const b=e.target.closest('button');if(b)goTab(b.dataset.s)};
+$('adkB').addEventListener('click',e=>{const f=e.target.closest('[data-fin]');if(f){e.stopPropagation();adkTap(+f.dataset.fin,true);return}const c=e.target.closest('.dk');if(c&&!c.classList.contains('done'))adkTap(+c.dataset.i,false)});
+$('adkX').onclick=closeAdk;$('adkR').onclick=()=>{if(!confirm('ترجع العداد من البداية؟'))return;adkCounts(adkW);S.adkc[adkW]=adkItems(adkW).map(x=>x.n);saveRaw();renderAdk()};
+$('adkTabs').onclick=e=>{const b=e.target.closest('[data-w]');if(b){adkW=b.dataset.w;renderAdk();$('adkB').scrollTop=0}};
+$('adkCard').onclick=e=>{const b=e.target.closest('[data-adk]');if(b)openAdk(b.dataset.adk)};
+$('ntfCard').onclick=e=>{const b=e.target.closest('[data-ntf]');if(!b)return;if(b.dataset.ntf==='go')ntfExport();else{goTab('more');setSeg('more','set',false);setTimeout(()=>$('ntfSet').scrollIntoView({behavior:'smooth',block:'start'}),450)}};
+$('ntfGo').onclick=ntfExport;
+$('ntfOpts').addEventListener('change',e=>{const c=e.target;if(c.dataset.nk){S.ntf.on[c.dataset.nk]=c.checked?1:0;save()}else if(c.id==='ntfDisc'){S.ntf.disc=c.checked;save()}});
+$('ntfOpts').addEventListener('click',e=>{const b=e.target.closest('[data-off],[data-adj]');if(!b)return;if(b.dataset.off!=null)S.ntf.off=+b.dataset.off;else S.ntf.adj=Math.max(-15,Math.min(15,S.ntf.adj+ +b.dataset.adj));save();renderNtf();renderAdkCard()});
+$('ntfSt').addEventListener('click',e=>{if(e.target.id==='ntfReset'){S.ntf.until='';save();renderNtf();renderNtfCard();toast('صفّرتها. اضغط «فعّل التنبيهات»')}});
+window.addEventListener('hashchange',hashRoute);
+setInterval(()=>{try{renderAdkCard()}catch(e){}},60000);
+
 $('ring').addEventListener('click',e=>{const p=e.target.closest('path[data-d]');if(p)scrub(+p.dataset.d)});
 $('ringR').addEventListener('input',e=>scrub(+e.target.value));
 $('fcG').onclick=e=>{const b=e.target.closest('.fct');if(!b)return;const i=+b.dataset.i;fcSel=fcSel===i?-1:i;renderFc()};
@@ -1603,8 +1764,8 @@ function maybeOnb(){if(S.starts.length)return;try{if(localStorage.getItem('tq-on
  try{if(S.starts.length&&C){const I=info(today());$('spSub').textContent='اليوم: '+PH[I.ph].n+(S.prof.nick?'، '+S.prof.nick+' 💗':'')}else $('spSub').textContent='هلا فيك 👋'}catch(e){}
  let gone=false;const done=()=>{if(gone)return;gone=true;sp.classList.add('out');ringAn=false;
   if(S.starts.length&&C){try{renderToday()}catch(e){}}const mn=document.querySelector('main');mn.classList.add('enter');setTimeout(()=>mn.classList.remove('enter'),700);reveal(document.querySelector('section.on'));setTimeout(()=>renderGdRec(),900);
-  setTimeout(()=>{sp.remove();maybeOnb()},600)};
- const tm=setTimeout(done,rm?350:1600);sp.onclick=()=>{clearTimeout(tm);done()}})();
+  setTimeout(()=>{sp.remove();maybeOnb();hashRoute()},600)};
+ const tm=setTimeout(done,rm||/^#(adhkar|ntf)/.test(location.hash)?200:1600);sp.onclick=()=>{clearTimeout(tm);done()}})();
 if('serviceWorker'in navigator&&location.protocol==='https:'){const sw=navigator.serviceWorker;let had=!!sw.controller,rl=false;sw.addEventListener('controllerchange',()=>{if(!had){had=true;return}if(rl)return;rl=true;try{saveRaw()}catch(e){}setTimeout(()=>location.reload(),1500)});sw.register('sw.js',{updateViaCache:'none'}).then(reg=>{const up=()=>reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')up()});setTimeout(up,3000)}).catch(()=>{})}
 }
 </script>
