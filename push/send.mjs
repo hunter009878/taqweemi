@@ -8,13 +8,18 @@ const T0=Date.now(),now=()=>(process.env.NOW?Date.parse(process.env.NOW):T0)+(Da
 const ev=process.env.EVENT||'schedule';
 const bh=new Date(now()+3*3600e3),y=bh.getUTCFullYear(),mo=bh.getUTCMonth(),d=bh.getUTCDate();
 const key=`${y}-${String(mo+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-const mode=process.env.MODE||(ev==='schedule'?(bh.getUTCHours()<10?'m':'e'):'test');
+const mode=process.env.MODE||(ev==='schedule'?(bh.getUTCHours()<10?'m':'e'):(fs.readFileSync('test.txt','utf8').includes('send')?'test':'check'));
 const LOG='log.txt',log=fs.existsSync(LOG)?fs.readFileSync(LOG,'utf8'):'';const out=[];
 const save=()=>{if(out.length){const all=(log+out.join('\n')+'\n').split('\n').filter(Boolean).slice(-300);fs.writeFileSync(LOG,all.join('\n')+'\n')}};
 const VAPID_PUBLIC='BPucEpx7B94DiZaoKdw2UCxLOV5fm1tBDdDUZrsYtZ0FfP3yi_CqpZoR6HUc1RHGH8qL0sfoCyQnzm2I6gOSvII',VAPID_SUBJECT='https://hunter009878.github.io/taqweemi/';
-const parts=String(process.env.TQ_SECRET||'').trim().split(/\s+/).filter(Boolean);
-if(parts.length<2||parts[0].length<40){console.log('no secret');if(mode==='test'||!log.includes(`NO-KEY ${key}`))out.push(`${new Date(now()).toISOString()} NO-KEY ${key} ${mode}`);save();process.exit(0)}
-const cfg={vapid:{publicKey:VAPID_PUBLIC,privateKey:parts[0],subject:VAPID_SUBJECT},subs:parts.slice(1)};
+// يقبل الرمز حتى لو انلصق بسطر جديد أو بدون مسافة: المفتاح ٤٣ حرف، والرمز يبدأ بـ TQ1.
+const raw=String(process.env.TQ_SECRET||''),CODE_RE=/TQ1\.[A-Za-z0-9_-]{40,}/g;
+const codes=raw.match(CODE_RE)||[],km=raw.replace(CODE_RE,' ').match(/[A-Za-z0-9_-]{43}/);
+const diag=`len=${raw.length} codes=${codes.length} key=${km?km[0].length:0}`;
+console.log('secret check:',diag);
+if(!km||!codes.length){if(mode==='test'||mode==='check'||!log.includes(`NO-KEY ${key}`))out.push(`${new Date(now()).toISOString()} NO-KEY ${key} ${mode} ${diag}`);save();process.exit(0)}
+const cfg={vapid:{publicKey:VAPID_PUBLIC,privateKey:km[0],subject:VAPID_SUBJECT},subs:codes};
+if(mode==='check'){out.push(`${new Date(now()).toISOString()} CHECK-OK ${key} ${diag}`);save();process.exit(0)}
 webpush.setVapidDetails(cfg.vapid.subject,cfg.vapid.publicKey,cfg.vapid.privateKey);
 const dec=c=>{try{const j=JSON.parse(Buffer.from(String(c).trim().replace(/^TQ1\./,'').replace(/-/g,'+').replace(/_/g,'/'),'base64').toString('utf8'));return j&&j.e&&j.k&&j.a?j:null}catch(e){return null}};
 const subs=(cfg.subs||[]).map(dec).filter(Boolean);
