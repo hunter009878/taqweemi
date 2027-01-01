@@ -1,5 +1,7 @@
 name: tanbeeh
 # أذكار الصباح مع أذان الفجر في البحرين (وأذكار المساء مع العصر لمن فعّلها).
+# ورسائلها المجدولة (push/times.txt: ساعة وأيام بس، بدون أي نص).
+# GitHub يأخر المواعيد أحياناً ساعات، فكل نص ساعة فيه تشغيل يشيّك بالساعة الحقيقية ويرسل اللي موعده قريب أو فاته من شوي.
 # كل موعد هنا بتوقيت UTC، ويبدأ قبل الأذان بربع ساعة تقريباً، والسكربت ينتظر لين الدقيقة بالضبط.
 on:
   schedule:
@@ -51,6 +53,7 @@ on:
     - cron: '11 11 16-30 11 *'   # asr
     - cron: '11 11 1-15 12 *'   # asr
     - cron: '15 11 16-31 12 *'   # asr
+    - cron: '11,41 * * * *'   # فحص كل نص ساعة
   workflow_dispatch:
   push:
     branches: [main]
@@ -79,7 +82,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add log.txt
+          git add log*.txt
           if git diff --cached --quiet; then exit 0; fi
           git commit -q -m 'سجل الإشعارات'
           for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
