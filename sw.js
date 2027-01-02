@@ -1,4 +1,4 @@
-const CACHE='tq-v10-2';
+const CACHE='tq-v10-3';
 const FILES=['./','./index.html','./guide.dat','./fonts/plex-ar-400.woff2','./fonts/plex-ar-600.woff2','./fonts/plex-ar-700.woff2','./fonts/plex-la-400.woff2','./fonts/ruqaa-ar-700.woff2','./fonts/amiri-ar-400.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(u=>new Request(u,{cache:'reload'})))).catch(()=>{}).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{const ready=caches.keys().then(ks=>{const old=ks.filter(k=>k!==CACHE);return Promise.all(old.map(k=>caches.delete(k))).then(()=>self.clients.claim()).then(()=>old.length)});e.waitUntil(ready);ready.then(n=>{if(!n)return;setTimeout(()=>self.clients.matchAll({type:'window'}).then(cs=>cs.forEach(c=>{if(c.navigate)c.navigate(c.url).catch(()=>{})})),300)})});
@@ -29,9 +29,9 @@ self.addEventListener('push',e=>{let p={};try{p=e.data?e.data.json():{}}catch(x)
  e.waitUntil((async()=>{let day=null;try{day=(JSON.parse(await kvGet('ntfq')||'null')||{})[dk()]||null}catch(x){}
   const t=p.t==='e'||p.t==='test'||p.t==='w'?p.t:'m';let title,body,url,tag;
   if(t==='w'){const w=await waPick();title=w.title;body=w.body;url='./#wa';tag='wa'}
-  else if(t==='e'){title='🌇 أذكار المساء';body=(day&&day.a?'أذان العصر '+day.a+'. ':'')+'اضغط واسمعها بصوت العفاسي';url='./#adhkar-e';tag='adk-e'}
+  else if(t==='e'){title='🌇 أذكار المساء';body=(day&&day.a?'أذان العصر '+day.a+'. ':'')+'ابدأ ولو بذكر واحد، واضغط تسمعها بصوت العفاسي';url='./#adhkar-e';tag='adk-e'}
   else if(t==='test'){title='✅ تقويمي';body='الإشعارات شغالة! تنبيه أذكار الصباح بيوصلك مع أذان الفجر إن شاء الله';url='./#adhkar-m';tag='tq-test'}
-  else{title='🌅 أذكار الصباح';body=(day&&day.f?'أذان الفجر '+day.f+'. ':'')+'اضغط واسمعها بصوت العفاسي';url='./#adhkar-m';tag='adk-m'}
+  else{title='🌅 أذكار الصباح';body=(day&&day.f?'أذان الفجر '+day.f+'. ':'')+'ابدأ ولو بذكر واحد، واضغط تسمعها بصوت العفاسي';url='./#adhkar-m';tag='adk-m'}
   if(t==='m'&&day&&day.n&&day.n.length)body+='\n'+day.n.join('\n');
   await self.registration.showNotification(title,{body,tag,lang:'ar',dir:'rtl',data:{url}});
   if(t==='m'||t==='e')await Promise.race([badge(1),new Promise(r=>setTimeout(r,1500))])})())});

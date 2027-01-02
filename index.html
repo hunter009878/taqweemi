@@ -591,6 +591,21 @@ dialog::backdrop{background:rgba(14,24,40,.5)}
 #profF.wiz .pf.cur{display:block}
 #profF.wiz .pf label{display:block;font-size:19px;font-weight:700;margin:6px 0 10px}
 #profF.wiz .pf input{font-size:17px;min-height:50px}
+
+/* v10.2: شريط الأذكار فوق */
+#nagS0{height:1px;margin-bottom:-1px}
+#adkNag{position:sticky;top:0;z-index:45;display:flex;align-items:center;gap:10px;margin:2px 0 12px;padding:10px 12px;background:var(--ink);color:var(--bg);border-radius:18px;box-shadow:0 6px 18px rgba(14,24,40,.18)}
+#adkNag[hidden]{display:none}
+#adkNag.stuck{border-radius:0 0 18px 18px;margin-inline:-16px;padding-top:calc(env(safe-area-inset-top,0px) + 10px);padding-inline:16px}
+#adkNag .nagI{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(127,127,127,.18)}
+#adkNag .nagI svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#adkNag .nagT{flex:1;min-width:0;line-height:1.35}
+#adkNag .nagT b{display:block;font-size:15px}
+#adkNag .nagT span{font-size:13px;opacity:.82}
+#adkNag button{flex:none;min-height:40px;padding:0 14px;border-radius:14px;font-weight:700}
+#adkNag #nagGo{background:var(--acc);color:var(--card);border:0}
+#adkNag #nagLater{background:transparent;color:var(--bg);border:1px solid rgba(127,127,127,.5);font-weight:600;padding:0 10px}
+@media (prefers-reduced-motion:no-preference){#adkNag .nagI{animation:nagP 2.4s ease-in-out infinite}@keyframes nagP{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -607,6 +622,7 @@ dialog::backdrop{background:rgba(14,24,40,.5)}
 <div id="toast" role="status" aria-live="polite"></div>
 <main>
 <header><div><div class="hi" id="hdHi"></div><h1>تقويمي</h1><span class="mut" id="hdDate"></span></div><div class="hd-act"><button class="ib" id="bell" aria-label="التنبيهات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>التنبيهات</span><em id="bellN" hidden></em></button><button class="ib" id="gdOpen" aria-label="دليل الملچة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5z"/><path d="M12 6.5v13"/></svg><span>الدليل</span></button></div></header>
+<div id="nagS0" aria-hidden="true"></div><div id="adkNag" role="status" hidden><i class="nagI" aria-hidden="true"></i><div class="nagT"><b id="nagH">حان وقت أذكار الصباح</b><span id="nagSub">ابدأ ولو بذكر واحد</span></div><button id="nagGo">ابدأ</button><button id="nagLater" aria-label="ذكّرني بعد ربع ساعة">بعدين</button></div>
 
 <section id="s-today" class="on">
 <div class="banner" id="instB" hidden><span>إنت فاتحه من المتصفح. عشان يتذكر بياناتك دايماً: زر المشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية»، وبعدها افتحه من الأيقونة بس.</span><button id="instX">تمام</button></div>
@@ -1464,7 +1480,7 @@ const adkItems=w=>ADK.filter(x=>!x.only||x.only===w);
 function adkCounts(w){const k=ks(today());if(!S.adkc||S.adkc.d!==k)S.adkc={d:k,m:null,e:null};const it=adkItems(w);if(!Array.isArray(S.adkc[w])||S.adkc[w].length!==it.length)S.adkc[w]=it.map(x=>x.n);return S.adkc[w]}
 function adkStreak(){let d=today(),k=0;if(!(S.adk[ks(d)]||{}).m)d=add(d,-1);while((S.adk[ks(d)]||{}).m){k++;d=add(d,-1)}return k}
 function openAdk(w){adkW=w==='e'?'e':'m';renderAdk();$('adk').hidden=false;$('adkB').scrollTop=0;document.documentElement.style.overflow='hidden'}
-function closeAdk(){auStop(false);$('adk').hidden=true;document.documentElement.style.overflow='';renderAdkCard()}
+function closeAdk(){auStop(false);$('adk').hidden=true;document.documentElement.style.overflow='';renderAdkCard();renderNag()}
 function adkProg(){const it=adkItems(adkW),c=adkCounts(adkW),tot=it.reduce((a,x)=>a+x.n,0),left=c.reduce((a,b)=>a+b,0);$('adkPb').style.width=Math.round((tot-left)/tot*100)+'%';return left}
 function renderAdk(){const w=adkW,it=adkItems(w),c=adkCounts(w),P=pT(today());
  $('adkT').textContent=w==='m'?'أذكار الصباح':'أذكار المساء';$('auFull').href='https://www.youtube.com/@alafasy/search?query='+encodeURIComponent(w==='m'?'أذكار الصباح':'أذكار المساء');document.querySelectorAll('#adkTabs button').forEach(b=>b.classList.toggle('on',b.dataset.w===w));
@@ -1476,12 +1492,12 @@ function renderAdk(){const w=adkW,it=adkItems(w),c=adkCounts(w),P=pT(today());
 function adkFin(scroll){const w=adkW,k=ks(today()),st=adkStreak(),e=$('adkEnd');
  e.innerHTML=`<div style="font-size:46px">🤍</div><h2 style="margin:6px 0">تقبّل الله</h2><div class="mut">${w==='m'?'خلصت أذكار الصباح':'خلصت أذكار المساء'}${w==='m'&&st>=2?`، و🔥 ${plural(st)} ورا بعض`:''}</div><div class="row" style="justify-content:center;margin-top:12px"><button class="pri" id="adkDone">تمام</button></div>`;
  e.hidden=false;$('adkDone').onclick=closeAdk;if(scroll)e.scrollIntoView({behavior:'smooth',block:'center'})}
-function adkTap(i,all){const w=adkW,c=adkCounts(w),it=adkItems(w);if(!c[i])return;c[i]=all?0:c[i]-1;
+function adkTap(i,all){const w=adkW,c=adkCounts(w),it=adkItems(w);if(!c[i])return;const was=adkStarted(w);c[i]=all?0:c[i]-1;
  const card=document.querySelector(`#adkB .dk[data-i="${i}"]`),r=c[i],p=Math.round((it[i].n-r)/it[i].n*100);
  if(card){const cn=card.querySelector('.cnt');cn.style.setProperty('--p',p);cn.querySelector('i').textContent=r?ar(r):'✓';card.classList.remove('tap');void card.offsetWidth;card.classList.add('tap');
   if(!r){card.classList.add('done');const fb=card.querySelector('.fin');if(fb)fb.remove();const nx=[...document.querySelectorAll('#adkB .dk:not(.done)')][0];if(nx)setTimeout(()=>nx.scrollIntoView({behavior:'smooth',block:'center'}),250)}}
  try{navigator.vibrate&&navigator.vibrate(r?8:30)}catch(e){}
- const left=adkProg();if(left===0){const k=ks(today());S.adk[k]={...(S.adk[k]||{}),[w]:1};save();adkFin(true)}else saveRaw()}
+ const left=adkProg();if(left===0){const k=ks(today());S.adk[k]={...(S.adk[k]||{}),[w]:1};save();adkFin(true)}else{saveRaw();if(!was&&adkStarted(w))toast('الله يتقبل 🤍 بديت، وكمّل إذا تقدر')}if(!was){renderNag();badge()}}
 function renderAdkCard(){const el=$('adkCard');if(!el)return;const t=today(),P=pT(t),n=nowMin(),d=S.adk[ks(t)]||{};let w,h;
  const prog=w=>{const c=S.adkc&&S.adkc.d===ks(t)&&S.adkc[w];if(!c)return'';const it=adkItems(w),tot=it.reduce((a,x)=>a+x.n,0),left=c.reduce((a,b)=>a+b,0);return left&&left<tot?`<div class="adk-st">كملت ${ar(Math.round((tot-left)/tot*100))}٪</div>`:''};
  if(n<P.f){w='m';h=`<b>🌙 الفجر الساعة ${fmtT(P.f)}</b><div class="mut">وبعده أذكار الصباح</div>`}
@@ -1730,7 +1746,7 @@ function nxRows(I,t){const rows=[];
  else rows.push({k:0,i:'🔴',b:'الدورة متأخرة عن موعدها',s:'إذا بدت، سجّلها من «سجّل اليوم»',w:'',go:'log'});
  return rows.sort((a,b)=>a.k-b.k).slice(0,3)}
 function inboxN(){let n=0;if(!$('bkBanner').hidden)n++;if($('alerts').innerHTML.trim())n++;if(!$('ntfCard').hidden)n++;return n}
-function adkDue(){const t=today(),P=pT(t),n=nowMin(),d=S.adk[ks(t)]||{};return(n>=P.f&&n<P.z&&!d.m)||(S.ntf.on.eadk&&n>=P.a&&n<P.m&&!d.e)?1:0}
+function adkDue(){const w=adkNow();return w&&!adkStarted(w)?1:0}
 function badge(){if(!('setAppBadge'in navigator))return;try{const n=S.ntf.badge&&S.starts.length?inboxN()+adkDue():0;(n?navigator.setAppBadge(n):navigator.clearAppBadge()).catch(()=>{})}catch(e){}}
 function renderBell(){const n=inboxN(),e=$('bellN');e.hidden=!n;e.textContent=ar(n);$('bell').setAttribute('aria-label',n?`التنبيهات: ${ar(n)}`:'التنبيهات');$('inboxE').hidden=!!(n||$('occSoon').innerHTML.trim())}
 let carIO=null;
@@ -2008,7 +2024,7 @@ function renderSet(){
  $('bkState').textContent=S.lastBackup?'آخر نسخة: '+fd(new Date(S.lastBackup))+'. خذ نسخة مرة بالشهر على الأقل.':'ما خذيت نسخة للحين. البيانات في هالجوال بس، فلو انحذف التطبيق تضيع بدون نسخة.';
 }
 
-function all(){
+function all(){setTimeout(renderNag,0);
  const empty=!S.starts.length;
  document.body.classList.toggle('empty',empty);
  $('setup').hidden=!empty;$('todayMain').hidden=empty;
@@ -2085,6 +2101,17 @@ $('ntfOpts').addEventListener('change',e=>{const c=e.target;if(c.dataset.nk){S.n
 $('ntfOpts').addEventListener('click',e=>{const b=e.target.closest('[data-off],[data-adj]');if(!b)return;if(b.dataset.off!=null)S.ntf.off=+b.dataset.off;else S.ntf.adj=Math.max(-15,Math.min(15,S.ntf.adj+ +b.dataset.adj));save();renderNtf();renderAdkCard()});
 $('ntfSt').addEventListener('click',e=>{if(e.target.id==='ntfReset'){S.ntf.until='';save();renderNtf();renderNtfCard();toast('صفّرتها. اضغط «فعّل التنبيهات»')}});
 window.addEventListener('hashchange',hashRoute);
+/* ---------- v10.2: شريط الأذكار فوق، يبقى لين تقرا ذكر واحد على الأقل ---------- */
+function adkStarted(w){const k=ks(today()),d=S.adk[k]||{};if(d[w])return true;const c=S.adkc&&S.adkc.d===k&&S.adkc[w];return Array.isArray(c)&&c.some(x=>x===0)}
+function adkNow(){const t=today(),P=pT(t),n=nowMin();if(n>=P.f&&n<P.z)return'm';if(S.ntf.on.eadk&&n>=P.a&&n<P.m)return'e';return''}
+function renderNag(){const el=$('adkNag');if(!el)return;const w=adkNow(),snz=+(localStorage.getItem('tqSnz')||0),show=!!w&&!adkStarted(w)&&Date.now()>=snz&&$('adk').hidden;
+ if(show&&el.dataset.w!==w){el.dataset.w=w;$('nagH').textContent=w==='m'?'حان وقت أذكار الصباح':'حان وقت أذكار المساء';el.querySelector('.nagI').innerHTML='<svg viewBox="0 0 24 24">'+(w==='m'?ICO.sunrise:ICO.sunset)+'</svg>'}
+ if(!show)el.dataset.w='';$('nagSub').textContent='ابدأ ولو بذكر واحد، والباقي يجي';el.hidden=!show}
+$('nagGo').onclick=()=>{const w=$('adkNag').dataset.w||'m';openAdk(w);renderNag();if(S.ntf.auto)setTimeout(()=>auStart(true),300)};
+$('nagLater').onclick=()=>{localStorage.setItem('tqSnz',String(Date.now()+15*60000));renderNag();toast('بذكّرك بعد ربع ساعة')};
+if('IntersectionObserver'in window)new IntersectionObserver(([e])=>$('adkNag').classList.toggle('stuck',!e.isIntersecting&&e.boundingClientRect.top<0)).observe($('nagS0'));
+setInterval(()=>{if(document.visibilityState==='visible'){renderNag();badge()}},30000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){renderNag();badge()}});
 ['m','e'].forEach(k=>{const b=$(k==='m'?'scCopyM':'scCopyE');if(b)b.onclick=()=>copyTxt(new URL('./',location.href).href+'#adhkar-'+k)});
 $('auPlay').onclick=()=>{if(auOn)auStop(false);else auStart(false)};
 $('adkTabs').addEventListener('click',()=>auStop(false),true);
